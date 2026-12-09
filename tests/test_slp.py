@@ -8,11 +8,11 @@ from open_grid_fees.parsers.slp import SlpPrices, is_gross, parse_slp_prices
 from tests.sheets import (
     SLP_ARTICLE_IDS,
     SLP_ARTICLE_IDS_DAILY,
+    SLP_BASE_AMOUNT,
     SLP_ENERGY_FIRST,
     SLP_NET_AND_GROSS,
     SLP_NO_BASE_PRICE,
     SLP_ROWS,
-    SLP_BASE_AMOUNT,
     SLP_ROWS_PRICES_BELOW,
     SLP_SPECIAL_ROWS_FIRST,
     SLP_WRAPPED_LABEL,

@@ -51,7 +51,9 @@ def test_voltage_level(label, level):
 
 def test_numbers_join_a_split_last_digit():
     # SWKiel 2012: the text extraction splits 14,14 into "14,1 4"
-    line = "Umspannung (HSP/MSP)    2,73 /€ kW/a      0,66 Cent/kWh        14,1 4 /€ kW/a"
+    line = (
+        "Umspannung (HSP/MSP)    2,73 /€ kW/a      0,66 Cent/kWh        14,1 4 /€ kW/a"
+    )
     assert numbers(line) == [2.73, 0.66, 14.14]
 
 
