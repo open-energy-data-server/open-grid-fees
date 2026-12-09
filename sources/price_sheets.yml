@@ -172,6 +172,11 @@
   price_sheets:
     2026: https://www.stadtwerke-flensburg.de/fileadmin/user_upload/PDFs/1.2_Service/1.2.7_Downloads/Netze/netzentgelte_strom_2026_barrierefrei.pdf
 
+- mastr_number: SNB973672371320
+  name: Stadtwerke Jülich GmbH
+  price_sheets:
+    2026: https://netz.stadtwerke-juelich.de/fileadmin/SW-Juelich/user_upload/Netze/NNE_S_2026.pdf
+
 - mastr_number: SNB953132482766
   name: Stadtwerke Mühlacker GmbH
   price_sheets:
