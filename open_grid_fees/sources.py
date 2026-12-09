@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: Open Grid Fees Contributors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""The list of price sheets, sources/price_sheets.yml, which is maintained by hand."""
+
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+
+MASTR_NUMBER = re.compile(r"SNB\d{12}")
+FIRST_YEAR = 2016
+REQUIRED_KEYS = {"mastr_number", "name", "price_sheets"}
+OPTIONAL_KEYS = {"note"}
+
+
+@dataclass(frozen=True)
+class PriceSheet:
+    """The price sheet of one DSO for one year."""
+
+    operator_mastr_number: str
+    operator_name: str
+    year: int
+    url: str
+
+
+class SourceError(ValueError):
+    """The list of price sheets is invalid."""
+
+
+def load_price_sheets(path: Path) -> list[PriceSheet]:
+    """Reads and validates the list of price sheets.
+
+    Raises:
+        SourceError: naming every invalid entry.
+    """
+    operators = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    errors = []
+    sheets = []
+    seen = set()
+    for index, operator in enumerate(operators):
+        where = f"entry {index + 1} ({operator.get('name', '?')})"
+        missing = REQUIRED_KEYS - operator.keys()
+        unknown = operator.keys() - REQUIRED_KEYS - OPTIONAL_KEYS
+        if missing or unknown:
+            errors.append(
+                f"{where}: missing {sorted(missing)}, unknown {sorted(unknown)}"
+            )
+            continue
+        number = operator["mastr_number"]
+        if not MASTR_NUMBER.fullmatch(str(number)):
+            errors.append(f"{where}: {number} is no MaStR number of a DSO (SNB...)")
+        if number in seen:
+            errors.append(f"{where}: {number} is listed twice")
+        seen.add(number)
+        for year, url in (operator["price_sheets"] or {}).items():
+            if not isinstance(year, int) or year < FIRST_YEAR:
+                errors.append(f"{where}: {year} is no year from {FIRST_YEAR}")
+            elif not str(url).startswith("https://"):
+                errors.append(f"{where}: {year}: {url} is no https URL")
+            else:
+                sheets.append(PriceSheet(number, operator["name"], year, url))
+    if errors:
+        raise SourceError("\n".join(errors))
+    return sheets
