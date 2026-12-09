@@ -78,3 +78,21 @@ The DSOs of each postcode, counted from the grid connection points of its solar 
 | `units` | solar units of the postcode connected to the DSO |
 | `share` | `units` / all units of the postcode |
 | `main_operator` | `1` for the DSO with the most units (the lower MaStR number on a tie) |
+
+## Reading the MaStR
+
+`open-grid-fees mastr` reads the export with `open_grid_fees/mastr.py`, which streams the
+XML files and keeps only the seven fields it needs. It does not use
+[open-mastr](https://github.com/OpenEnergyPlatform/open-MaStR), which builds a complete,
+cleansed database of the export: the right tool for working with the MaStR as a whole,
+but a detour for counting solar units per postcode and DSO. On the export of
+9 December 2026:
+
+| | time | result |
+|---|---|---|
+| `mastr.py` | 7.5 min | the two CSV files |
+| open-mastr 1.1.0, `data=["solar", "market", "grid"]`, default settings | stopped after 25 min at about 60 % | SQLite database of 5.4 GB so far |
+
+The price: field names of the export are maintained here, e.g. `LokationMaStRNummer`, which
+open-mastr normalises. `mastr` fails if no solar unit can be assigned to a DSO, so that a
+renamed field does not go unnoticed.
