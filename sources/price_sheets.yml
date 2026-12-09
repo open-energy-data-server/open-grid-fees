@@ -53,6 +53,23 @@
     2026: https://www.bielefelder-netz.de/fileadmin/user_upload/Preisblatt_Strom_2026.pdf
     2027: https://www.bielefelder-netz.de/fileadmin/user_upload/Preisblatt_Strom_2027_vorlaeufig.pdf
 
+- mastr_number: SNB981060961299
+  name: Dortmunder Netz GmbH
+  price_sheets:
+    2015: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2015/Dortmunder_Netz_GmbH_Preisblatt_1_Strom_2015.pdf
+    2016: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2016/Dortmunder_Netz_GmbH_Preisblatt_1_Strom_2016.pdf
+    2017: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2017/Dortmunder_Netz_GmbH_Preisblatt_1_Strom_2017.pdf
+    2018: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2018/Dortmunder_Netz_GmbH_Preisblatt_1_Strom_2018.pdf
+    2019: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2019/Dortmunder_Netz_GmbH_Preisblatt_1_Strom_2019.pdf
+    2020: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2020/Dortmunder_Netz_GmbH_Preisblatt_1_Strom_2020_.pdf
+    2021: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2021/Dortmunder_Netz_GmbH__Preisblatt_1_Strom_2021.pdf
+    2022: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2022_2/Dortmunder_Netz_GmbH_Preisblatt_1_Strom_2022.pdf
+    2023: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2023/Dortmunder_Netz_GmbH_Preisblatt_1_Strom_2023.pdf
+    2024: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2024/Preisblatt_1_-_Entgelte_fuer_Netznutzung_Strom.pdf
+    2025: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2025/241220_DONETZ_Preisblatt_1_Strom.pdf
+    2026: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2026/NNE_Final_2026/251222_DONETZ_Preisblatt_1_NNE_Strom_2026.pdf
+    2027: https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2027/Vorlaeufige_Preisblaetter/261014_DONETZ_Vorlaeufiges_Preisblatt_1_Strom.pdf
+
 - mastr_number: SNB956958990736
   name: e-netz Südhessen AG
   price_sheets:
@@ -141,6 +158,21 @@
     2025: https://www.energis-netzgesellschaft.de/fileadmin/dokumente/energie_beziehen/Preise/S_eNetz_Preisblatt_NNE_2025.pdf
     2026: https://www.energis-netzgesellschaft.de/fileadmin/dokumente/energie_beziehen/Preise/S_eNetz_Preisblatt_NNE_2026.pdf
     2027: https://www.energis-netzgesellschaft.de/fileadmin/dokumente/energie_beziehen/Preise/S_eNetz_Preisblatt_NNE_2027_vorl%C3%A4ufig.pdf
+
+- mastr_number: SNB921319639913
+  name: ENERVIE Vernetzt GmbH
+  price_sheets:
+    2017: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/offizielles_Preisblatt_Strom_2017.pdf
+    2018: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_der_ENERVIE_Vernetzt_GmbH2018.pdf
+    2019: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2019_der_ENERVIE_Vernetzt_GmbH.pdf
+    2020: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2020_der_ENERVIE_Vernetzt_GmbH.pdf
+    2021: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2021_der_ENERVIE_Vernetzt_GmbH.pdf
+    2022: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2022_der_ENERVIE_Vernetzt_GmbH.pdf
+    2023: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2023_der_ENERVIE_Vernetzt_GmbH.pdf
+    2024: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2024_der_ENERVIE_Vernetzt_GmbH.pdf
+    2025: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2025_der_ENERVIE_Vernetzt_GmbH_barrierefrei.pdf
+    2026: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2026_der_ENERVIE_Vernetzt_GmbH.pdf
+    2027: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_vorlaeufig_2027.pdf
 
 - mastr_number: SNB951051725711
   name: EWE NETZ GmbH
@@ -428,6 +460,11 @@
     2025: https://www.stromnetz.berlin/files/globalassets/dokumente/entgelte/zugang/Entgelte-01-01-2025/NNE-B-2025_20250528.pdf
     2026: https://www.stromnetz.berlin/files/globalassets/dokumente/entgelte/zugang/entgelte-01-01-2026/nne-b-2026_20260522.pdf
     2027: https://www.stromnetz.berlin/files/globalassets/dokumente/entgelte/zugang/entgelte-01-01-2027/voraussichtliche-nne-b-2027_20261014.pdf
+
+- mastr_number: SNB947592865054
+  name: Stuttgart Netze GmbH
+  price_sheets:
+    2025: https://www.stuttgart-netze.de/media/filer_public/68/43/6843a795-e2cf-4080-b70b-0b73111f62a0/preise_und_regelungen_2025_v11.pdf
 
 - mastr_number: SNB955238223991
   name: SVO Netz GmbH
