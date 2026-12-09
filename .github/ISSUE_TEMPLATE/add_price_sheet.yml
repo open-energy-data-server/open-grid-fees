@@ -1,0 +1,34 @@
+name: Add or update a price sheet
+description: Point us to the price sheet of a DSO that is missing or outdated
+labels: ["price sheet"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! You can also add the sheet yourself with a pull request, see CONTRIBUTING.md.
+  - type: input
+    id: operator
+    attributes:
+      label: DSO
+      description: Name of the DSO, ideally with its MaStR number (SNB...) from data/operators.csv
+      placeholder: Netze Duisburg GmbH, SNB916123648602
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      placeholder: "2027"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL of the price sheet (PDF)
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Notes
+      description: e.g. preliminary or final fees, the page that links the sheet
