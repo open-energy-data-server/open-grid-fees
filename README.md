@@ -75,7 +75,7 @@ The 20 DSOs that are the main DSO of the most postcodes (MaStR export of 9 Decem
 | 7 | LEW Verteilnetz GmbH | 238 | 2.9 % | 39.1 % | site blocks automated downloads (Cloudflare) |
 | 8 | Avacon Netz GmbH | 215 | 2.6 % | 41.7 % | listed, download blocked (Cloudflare) |
 | 9 | EWE NETZ GmbH | 211 | 2.6 % | 44.3 % | read: RLM (4 voltage levels), SLP |
-| 10 | N-ERGIE Netz GmbH | 209 | 2.6 % | 46.9 % | read: RLM (5 voltage levels) |
+| 10 | N-ERGIE Netz GmbH | 209 | 2.6 % | 46.9 % | read: RLM (5 voltage levels), SLP |
 | 11 | Stromnetz Berlin GmbH | 190 | 2.3 % | 49.2 % | read: RLM (5 voltage levels), SLP |
 | 12 | EAM Netz GmbH | 177 | 2.2 % | 51.4 % | read: RLM (4 voltage levels), SLP |
 | 13 | Syna GmbH | 174 | 2.1 % | 53.5 % | site blocks automated downloads (Cloudflare) |
