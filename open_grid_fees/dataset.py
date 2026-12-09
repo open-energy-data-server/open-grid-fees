@@ -13,6 +13,7 @@ from open_grid_fees.extract import pdf_text
 from open_grid_fees.fetch import cache_path
 from open_grid_fees.parsers.common import VOLTAGE_LEVELS
 from open_grid_fees.parsers.rlm import parse_rlm_prices
+from open_grid_fees.parsers.slp import parse_slp_prices
 
 log = logging.getLogger(__name__)
 
@@ -29,7 +30,14 @@ FEE_COLUMNS = [
     "value",
     "source_sha256",
 ]
-COVERAGE_COLUMNS = ["year", "operators", "zip_codes", "zip_code_share"]
+COVERAGE_COLUMNS = [
+    "year",
+    "customer_group",
+    "operators",
+    "zip_codes",
+    "zip_code_share",
+]
+CUSTOMER_GROUPS = ("rlm", "slp")
 
 # (component, utilisation, unit, field of RlmPrices)
 RLM_FEES = (
@@ -37,6 +45,11 @@ RLM_FEES = (
     ("energy_price", "below_2500h", "ct/kWh", "energy_price_below_ct_per_kwh"),
     ("power_price", "from_2500h", "EUR/kW/a", "power_price_from_eur_per_kw"),
     ("energy_price", "from_2500h", "ct/kWh", "energy_price_from_ct_per_kwh"),
+)
+# (component, unit, field of SlpPrices)
+SLP_FEES = (
+    ("base_price", "EUR/a", "base_price_eur_per_year"),
+    ("energy_price", "ct/kWh", "energy_price_ct_per_kwh"),
 )
 
 
@@ -51,8 +64,9 @@ def build_fees(
 
     Returns:
         The rows of data/grid_fees.csv (one per price) and the rows of
-        data/price_sheets.csv with the number of voltage levels read. levels stays
-        empty for sheets that were never downloaded.
+        data/price_sheets.csv with the number of RLM voltage levels read and whether
+        the SLP prices were read. Both stay empty for sheets that were never
+        downloaded.
     """
     fees = []
     updated = []
@@ -60,23 +74,29 @@ def build_fees(
         sheet = dict(row)
         path = cache_path(cache_dir, sheet["sha256"]) if sheet["sha256"] else None
         if path is None or not path.exists():
-            sheet["levels"] = ""
+            sheet["rlm_levels"] = sheet["slp"] = ""
             updated.append(sheet)
             continue
         try:
-            prices = parse_rlm_prices(pdf_text(path.read_bytes()))
+            text = pdf_text(path.read_bytes())
+            prices = parse_rlm_prices(text)
+            slp = parse_slp_prices(text)
         except Exception:
             log.exception("cannot read %s", sheet["url"])
-            prices = {}
-        sheet["levels"] = str(len(prices))
+            prices, slp = {}, None
+        sheet["rlm_levels"] = str(len(prices))
+        sheet["slp"] = "0" if slp is None else "1"
         updated.append(sheet)
+        source = {
+            "operator_mastr_number": sheet["operator_mastr_number"],
+            "operator_name": sheet["operator_name"],
+            "year": sheet["year"],
+        }
         for level, reading in prices.items():
             for component, utilisation, unit, field in RLM_FEES:
                 fees.append(
                     {
-                        "operator_mastr_number": sheet["operator_mastr_number"],
-                        "operator_name": sheet["operator_name"],
-                        "year": sheet["year"],
+                        **source,
                         "customer_group": "rlm",
                         "voltage_level": level,
                         "voltage_level_name": VOLTAGE_LEVELS[level],
@@ -87,14 +107,43 @@ def build_fees(
                         "source_sha256": sheet["sha256"],
                     }
                 )
-    fees.sort(key=lambda r: (r["operator_mastr_number"], r["year"], r["voltage_level"]))
+        for component, unit, field in SLP_FEES if slp is not None else ():
+            fees.append(
+                {
+                    **source,
+                    "customer_group": "slp",
+                    "voltage_level": "",
+                    "voltage_level_name": "",
+                    "component": component,
+                    "utilisation": "",
+                    "unit": unit,
+                    "value": getattr(slp, field),
+                    "source_sha256": sheet["sha256"],
+                }
+            )
+    fees.sort(
+        key=lambda r: (
+            r["operator_mastr_number"],
+            r["year"],
+            r["customer_group"],
+            r["voltage_level"] or 0,
+        )
+    )
     return fees, updated
+
+
+def has_fees(sheet: dict[str, str], customer_group: str) -> bool:
+    """Tells whether fees of the customer group were read from a sheet."""
+    if customer_group == "rlm":
+        return sheet["rlm_levels"] not in ("", "0")
+    return sheet["slp"] == "1"
 
 
 def coverage(
     postcodes: list[dict[str, str]], sheets: list[dict[str, str]]
 ) -> list[dict]:
-    """Returns for each year the share of postcodes whose main DSO has fees.
+    """Returns for each year and customer group the share of postcodes whose main
+    DSO has fees.
 
     Args:
         postcodes: rows of data/postcode_operators.csv
@@ -108,21 +157,23 @@ def coverage(
     years = sorted({sheet["year"] for sheet in sheets})
     rows = []
     for year in years:
-        with_fees = {
-            sheet["operator_mastr_number"]
-            for sheet in sheets
-            if sheet["year"] == year and sheet["levels"] not in ("", "0")
-        }
-        covered = sum(1 for nr in main_operator.values() if nr in with_fees)
-        share = covered / len(main_operator) if main_operator else 0
-        rows.append(
-            {
-                "year": year,
-                "operators": len(with_fees),
-                "zip_codes": covered,
-                "zip_code_share": round(share, 4),
+        for group in CUSTOMER_GROUPS:
+            with_fees = {
+                sheet["operator_mastr_number"]
+                for sheet in sheets
+                if sheet["year"] == year and has_fees(sheet, group)
             }
-        )
+            covered = sum(1 for nr in main_operator.values() if nr in with_fees)
+            share = covered / len(main_operator) if main_operator else 0
+            rows.append(
+                {
+                    "year": year,
+                    "customer_group": group,
+                    "operators": len(with_fees),
+                    "zip_codes": covered,
+                    "zip_code_share": round(share, 4),
+                }
+            )
     return rows
 
 
@@ -155,10 +206,11 @@ def ranking(
         elif sheet["fetch_error"] and not sheet["sha256"]:
             # e.g. "403 Client Error: Forbidden for url: ..." -> "403 Client Error: Forbidden"
             status = f"download failed: {sheet['fetch_error'].split(' for url')[0]}"
-        elif sheet["levels"] in ("", "0"):
+        elif not any(has_fees(sheet, group) for group in CUSTOMER_GROUPS):
             status = "not readable"
         else:
-            status = f"{sheet['levels']} voltage levels"
+            status = f"RLM: {sheet['rlm_levels'] or 0} voltage levels"
+            status += ", SLP" if has_fees(sheet, "slp") else ""
         rows.append(
             {
                 "rank": rank,

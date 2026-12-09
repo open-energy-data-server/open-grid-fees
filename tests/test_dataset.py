@@ -5,10 +5,10 @@
 import pytest
 from open_grid_fees import dataset
 
-from tests.sheets import ROWS_WRAPPED
+from tests.sheets import ROWS_WRAPPED, SLP_NET_AND_GROSS
 
 
-def _sheet(number="SNB916123648602", year="2026", sha256="abc", levels=""):
+def _sheet(number="SNB916123648602", year="2026", sha256="abc", rlm_levels="", slp=""):
     return {
         "operator_mastr_number": number,
         "operator_name": "Netze Duisburg GmbH",
@@ -17,7 +17,8 @@ def _sheet(number="SNB916123648602", year="2026", sha256="abc", levels=""):
         "sha256": sha256,
         "fetched_at": "2026-12-09T10:00:00+00:00",
         "fetch_error": "",
-        "levels": levels,
+        "rlm_levels": rlm_levels,
+        "slp": slp,
     }
 
 
@@ -26,13 +27,14 @@ def cache(tmp_path, monkeypatch):
     # the cached test "PDFs" hold the text of the sheet
     monkeypatch.setattr(dataset, "pdf_text", lambda content: content.decode())
     (tmp_path / "abc.pdf").write_text(ROWS_WRAPPED)
+    (tmp_path / "slp.pdf").write_text(ROWS_WRAPPED + SLP_NET_AND_GROSS)
     (tmp_path / "gas.pdf").write_text("Preisblatt Gas")
     return tmp_path
 
 
 def test_build_fees_writes_one_row_per_price(cache):
     fees, sheets = dataset.build_fees([_sheet()], cache)
-    assert sheets[0]["levels"] == "3"
+    assert (sheets[0]["rlm_levels"], sheets[0]["slp"]) == ("3", "0")
     assert len(fees) == 3 * 4
     medium = [f for f in fees if f["voltage_level_name"] == "MS"]
     assert {
@@ -50,7 +52,19 @@ def test_unreadable_and_missing_sheets(cache):
         [_sheet(sha256="gas"), _sheet(number="SNB940437318166", sha256="")], cache
     )
     assert fees == []
-    assert [s["levels"] for s in sheets] == ["0", ""]
+    assert [(s["rlm_levels"], s["slp"]) for s in sheets] == [("0", "0"), ("", "")]
+
+
+def test_build_fees_writes_the_slp_prices(cache):
+    fees, sheets = dataset.build_fees([_sheet(sha256="slp")], cache)
+    assert (sheets[0]["rlm_levels"], sheets[0]["slp"]) == ("3", "1")
+    slp = [f for f in fees if f["customer_group"] == "slp"]
+    assert [(f["component"], f["unit"], f["value"]) for f in slp] == [
+        ("base_price", "EUR/a", 41.65),
+        ("energy_price", "ct/kWh", 9.32),
+    ]
+    assert {(f["voltage_level"], f["utilisation"]) for f in slp} == {("", "")}
+    assert fees[-2:] == slp
 
 
 POSTCODES = [
@@ -73,9 +87,25 @@ POSTCODES = [
 
 
 def test_coverage_counts_the_main_operators():
-    sheets = [_sheet(levels="3"), _sheet(number="SNB940437318166", levels="0")]
+    sheets = [
+        _sheet(rlm_levels="3", slp="0"),
+        _sheet(number="SNB940437318166", rlm_levels="0", slp="1"),
+    ]
     assert dataset.coverage(POSTCODES, sheets) == [
-        {"year": "2026", "operators": 1, "zip_codes": 1, "zip_code_share": 0.5}
+        {
+            "year": "2026",
+            "customer_group": "rlm",
+            "operators": 1,
+            "zip_codes": 1,
+            "zip_code_share": 0.5,
+        },
+        {
+            "year": "2026",
+            "customer_group": "slp",
+            "operators": 1,
+            "zip_codes": 1,
+            "zip_code_share": 0.5,
+        },
     ]
 
 
@@ -94,7 +124,10 @@ def test_ranking_states_the_sheet():
             "main_zip_code_share": "0.3",
         },
     ]
-    rows = dataset.ranking(operators, [_sheet(levels="5")], 2026, top=2)
+    rows = dataset.ranking(operators, [_sheet(rlm_levels="5", slp="1")], 2026, top=2)
     assert [r["operator"] for r in rows] == ["Netze Duisburg GmbH", "NEW Netz GmbH"]
-    assert [r["status"] for r in rows] == ["5 voltage levels", "no sheet listed"]
+    assert [r["status"] for r in rows] == [
+        "RLM: 5 voltage levels, SLP",
+        "no sheet listed",
+    ]
     assert rows[1]["cumulative"] == pytest.approx(0.5)

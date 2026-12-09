@@ -27,7 +27,8 @@ SHEET_COLUMNS = [
     "sha256",
     "fetched_at",
     "fetch_error",
-    "levels",
+    "rlm_levels",
+    "slp",
 ]
 
 
@@ -82,7 +83,8 @@ def fetch_sheets(
             "sha256": last.get("sha256", "") if cached else "",
             "fetched_at": last.get("fetched_at", "") if cached else "",
             "fetch_error": "",
-            "levels": "",
+            "rlm_levels": "",
+            "slp": "",
         }
         try:
             content = download(http, sheet.url)

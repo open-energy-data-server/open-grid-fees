@@ -4,19 +4,19 @@ All files are CSV, UTF-8, comma-separated, with a header. Missing values are emp
 
 ## grid_fees.csv
 
-One row per price. Sorted by DSO, year and voltage level.
+One row per price. Sorted by DSO, year, customer group and voltage level.
 
 | column | content |
 |---|---|
 | `operator_mastr_number` | MaStR number of the DSO (`SNB...`) |
 | `operator_name` | name of the DSO |
 | `year` | year the fees apply to |
-| `customer_group` | `rlm`: consumers with load profile metering |
-| `voltage_level` | 1 = HöS, 2 = HöS/HS, 3 = HS, 4 = HS/MS, 5 = MS, 6 = MS/NS, 7 = NS |
+| `customer_group` | `rlm`: consumers with load profile metering; `slp`: consumers without, with a standard load profile (households, small businesses) |
+| `voltage_level` | 1 = HöS, 2 = HöS/HS, 3 = HS, 4 = HS/MS, 5 = MS, 6 = MS/NS, 7 = NS; empty for `slp` |
 | `voltage_level_name` | short name of the voltage level, e.g. `MS/NS` |
-| `component` | `power_price` or `energy_price` |
-| `utilisation` | annual utilisation time: `below_2500h` or `from_2500h` |
-| `unit` | `EUR/kW/a` (power price) or `ct/kWh` (energy price) |
+| `component` | `power_price`, `energy_price` or `base_price` (`slp` only) |
+| `utilisation` | annual utilisation time: `below_2500h` or `from_2500h`; empty for `slp` |
+| `unit` | `EUR/kW/a` (power price), `ct/kWh` (energy price) or `EUR/a` (base price) |
 | `value` | net price |
 | `source_sha256` | SHA-256 of the price sheet, see `price_sheets.csv` |
 
@@ -28,6 +28,16 @@ power_price * peak load [kW] + energy_price / 100 * energy [kWh]
 
 with the prices of its utilisation time (energy / peak load). Sheets with daily power prices
 (EUR/kW/d) are converted to annual ones (* 365, rounded to cents).
+
+The annual grid fee of an SLP consumer is
+
+```
+base_price + energy_price / 100 * energy [kWh]
+```
+
+These are the prices of the standard SLP tariff, which nearly all SLP consumers connected to
+the low voltage grid pay. Special tariffs (storage heaters, heat pumps, § 14a EnWG modules,
+low and high tariffs) are not included. Base prices per day are converted to annual ones.
 
 Not included: surcharges (KWKG, § 19 StromNEV, offshore), concession fees, metering, taxes.
 
@@ -41,14 +51,16 @@ One row per listed sheet, i.e. per DSO and year in `sources/price_sheets.yml`.
 | `sha256` | SHA-256 of the downloaded file, empty if it was never downloaded |
 | `fetched_at` | when this file was first downloaded (UTC) |
 | `fetch_error` | error of the last download; the last file is kept if the URL is unchanged |
-| `levels` | number of voltage levels read; `0`: the parsers do not know the layout |
+| `rlm_levels` | number of RLM voltage levels read; `0`: none, e.g. the parsers do not know the layout |
+| `slp` | `1`: the SLP prices were read, `0`: not |
 
 ## coverage.csv
 
 | column | content |
 |---|---|
 | `year` | year |
-| `operators` | DSOs with fees for the year |
+| `customer_group` | `rlm` or `slp` |
+| `operators` | DSOs with fees of the customer group for the year |
 | `zip_codes` | postcodes whose main DSO has fees |
 | `zip_code_share` | share of all postcodes in `postcode_operators.csv` |
 

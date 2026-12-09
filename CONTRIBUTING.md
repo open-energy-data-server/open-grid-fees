@@ -35,9 +35,10 @@ contributions, from easy to involved.
    open-grid-fees build
    ```
 
-   `data/price_sheets.csv` shows for your sheet the voltage levels read (`levels`).
+   `data/price_sheets.csv` shows for your sheet the RLM voltage levels read (`rlm_levels`)
+   and whether the SLP prices were read (`slp`).
    Compare one or two values in `data/grid_fees.csv` with the sheet.
-5. Open a pull request. If `levels` is `0` or levels are missing, add the sheet anyway and
+5. Open a pull request. If levels or the SLP prices are missing, add the sheet anyway and
    say so in the pull request: it shows a layout the parsers do not know yet.
 
 No time for a pull request? Open an issue with the template "Add or update a price sheet".
@@ -48,15 +49,16 @@ The parsers are in `open_grid_fees/parsers/`, one module per customer group with
 function per table layout. See [docs/parsers.md](docs/parsers.md).
 
 1. Add an excerpt of the sheet, as extracted by `open_grid_fees.extract.pdf_text`, to
-   `tests/sheets.py` and a case to `test_parse_rlm_prices` in `tests/test_parsers.py`.
+   `tests/sheets.py` and a case to `test_parse_rlm_prices` in `tests/test_parsers.py` or
+   `test_parse_slp_prices` in `tests/test_slp.py`.
 2. Extend a parser or add one to `PARSERS`. Keep the rule: a value that fails the checks is
    dropped, never guessed.
 3. Run `pytest`: the excerpts of all known layouts must still be read.
 
 ## 3. Read more fees
 
-Fees without load profile metering (SLP), monthly power prices, metering or gas need a new
-module in `open_grid_fees/parsers/` and new values of `customer_group` and `component` in
+Monthly power prices, SLP special tariffs, metering or gas need a new module in
+`open_grid_fees/parsers/` and new values of `customer_group` and `component` in
 `data/grid_fees.csv`. Please open an issue first to agree on the columns.
 
 ## Development

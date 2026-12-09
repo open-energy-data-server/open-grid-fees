@@ -74,8 +74,9 @@ def cmd_build(paths: Paths, args: argparse.Namespace) -> None:
     write_csv(paths.data("coverage"), dataset.COVERAGE_COLUMNS, coverage)
     for row in coverage:
         log.info(
-            "%s: %s DSOs, %.1f %% of the postcodes",
+            "%s %s: %s DSOs, %.1f %% of the postcodes",
             row["year"],
+            row["customer_group"].upper(),
             row["operators"],
             100 * row["zip_code_share"],
         )

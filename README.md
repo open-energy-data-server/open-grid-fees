@@ -29,14 +29,19 @@ All files are in [`data/`](data/), as CSV (UTF-8, comma-separated). See
 | file | content | licence |
 |---|---|---|
 | `grid_fees.csv` | one row per price: DSO, year, customer group, voltage level, component, unit, value | CC BY 4.0 |
-| `price_sheets.csv` | each listed price sheet with URL, SHA-256 and the number of voltage levels read | CC BY 4.0 |
-| `coverage.csv` | share of the postcodes whose main DSO has fees, per year | CC BY 4.0 |
+| `price_sheets.csv` | each listed price sheet with URL, SHA-256 and which fees were read | CC BY 4.0 |
+| `coverage.csv` | share of the postcodes whose main DSO has fees, per year and customer group | CC BY 4.0 |
 | `operators.csv` | every electricity DSO in the MaStR with its postcodes | DL-DE-BY-2.0 |
 | `postcode_operators.csv` | the DSOs of each postcode and their share | DL-DE-BY-2.0 |
 
-Currently read: the fees for consumers with load profile metering (RLM): power price
-(EUR/kW/a) and energy price (ct/kWh) per voltage level, below and from an annual
-utilisation time of 2,500 h. All prices are net.
+Currently read:
+
+- consumers with load profile metering (RLM): power price (EUR/kW/a) and energy price
+  (ct/kWh) per voltage level, below and from an annual utilisation time of 2,500 h;
+- consumers with a standard load profile (SLP), e.g. households: base price (EUR/a) and
+  energy price (ct/kWh) of the standard tariff.
+
+All prices are net.
 
 Grid fees of the main DSO of each postcode, e.g. with pandas:
 
@@ -101,10 +106,11 @@ MaStR export ──mastr──> data/operators.csv, data/postcode_operators.csv
    years are downloaded again on every run, as DSOs publish preliminary fees until
    15 October and final fees in January.
 3. `build` reads the fees, offline and deterministic: the same files give the same data.
-   The sheets have no common layout, so several parsers try the known layouts. A value is
-   kept only if it passes the check of Anlage 4 StromNEV: both price pairs of a voltage
-   level must cost the same at 2,500 h. An unknown layout leads to missing values, not to
-   wrong ones. See [docs/parsers.md](docs/parsers.md).
+   The sheets have no common layout, so several parsers try the known layouts. An RLM
+   value is kept only if it passes the check of Anlage 4 StromNEV: both price pairs of a
+   voltage level must cost the same at 2,500 h. SLP prices must lie within plausible
+   bounds, match their gross prices and agree between the parsers. An unknown layout
+   leads to missing values, not to wrong ones. See [docs/parsers.md](docs/parsers.md).
 4. `mastr` derives the DSOs and their postcodes from the MaStR: the DSO of the grid
    connection point of each solar unit, counted per postcode.
 
@@ -133,8 +139,8 @@ code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Some DSOs block automated downloads (e.g. Avacon Netz with a Cloudflare challenge).
   Their sheets are listed with a `note`, and the failed download is shown in
   `data/price_sheets.csv`.
-- Not read yet: fees without load profile metering (SLP), monthly power prices, metering,
-  § 14a EnWG modules, gas.
+- Not read yet: monthly power prices, SLP special tariffs and § 14a EnWG modules,
+  metering, gas.
 - The DSOs of a postcode are counted from its solar units: postcodes without solar units
   are missing, and a postcode served by several DSOs is assigned to the one with the most
   units (`main_operator`). `share` gives the split.

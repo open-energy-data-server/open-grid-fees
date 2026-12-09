@@ -38,7 +38,8 @@ def test_build_and_ranking(tmp_path, monkeypatch, capsys):
             "sha256",
             "fetched_at",
             "fetch_error",
-            "levels",
+            "rlm_levels",
+            "slp",
         ],
         [
             {
@@ -49,7 +50,8 @@ def test_build_and_ranking(tmp_path, monkeypatch, capsys):
                 "sha256": "abc",
                 "fetched_at": "",
                 "fetch_error": "",
-                "levels": "",
+                "rlm_levels": "",
+                "slp": "",
             }
         ],
     )
