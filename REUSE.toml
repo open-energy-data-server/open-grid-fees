@@ -1,0 +1,22 @@
+version = 1
+SPDX-PackageName = "open-grid-fees"
+
+# the dataset: CC BY 4.0
+[[annotations]]
+path = ["data/grid_fees.csv", "data/price_sheets.csv", "data/coverage.csv"]
+precedence = "override"
+SPDX-FileCopyrightText = "Open Grid Fees Contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# derived from the Marktstammdatenregister: Datenlizenz Deutschland – Namensnennung – 2.0
+[[annotations]]
+path = ["data/operators.csv", "data/postcode_operators.csv"]
+precedence = "override"
+SPDX-FileCopyrightText = "Bundesnetzagentur, Marktstammdatenregister (www.marktstammdatenregister.de), Open Grid Fees Contributors"
+SPDX-License-Identifier = "DL-DE-BY-2.0"
+
+[[annotations]]
+path = ["docs/**", ".github/**/*.md", ".github/ISSUE_TEMPLATE/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Open Grid Fees Contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
