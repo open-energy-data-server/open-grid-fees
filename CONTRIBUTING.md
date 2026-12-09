@@ -29,6 +29,15 @@ contributions, from easy to involved.
    If a DSO publishes final fees after preliminary ones, replace the URL of that year.
    Sheets of past years are welcome too. Prefer URLs that contain the year: a URL of
    the "current" sheet serves another sheet next year, which `build` then rejects.
+   If a DSO publishes a file per voltage level, list the files of the year:
+
+   ```yaml
+       2026:
+         - https://www.example.de/.../Preise-Mittelspannung-2026.pdf
+         - https://www.example.de/.../Preise-Niederspannung-2026.pdf
+   ```
+
+   Their fees are merged. If two files disagree on a voltage level, it is dropped.
 4. Check it:
 
    ```bash

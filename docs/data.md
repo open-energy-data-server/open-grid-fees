@@ -43,7 +43,10 @@ Not included: surcharges (KWKG, § 19 StromNEV, offshore), concession fees, mete
 
 ## price_sheets.csv
 
-One row per listed sheet, i.e. per DSO and year in `sources/price_sheets.yml`.
+One row per listed file in `sources/price_sheets.yml`: mostly one per DSO and year,
+several if a DSO publishes a file per voltage level. The fees of the files of one year
+are merged; a voltage level on which they disagree is dropped. `source_sha256` in
+`grid_fees.csv` names the file each price comes from.
 
 | column | content |
 |---|---|
