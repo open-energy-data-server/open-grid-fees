@@ -10,7 +10,8 @@ from pathlib import Path
 import yaml
 
 MASTR_NUMBER = re.compile(r"SNB\d{12}")
-FIRST_YEAR = 2016
+# grid fees are regulated by the StromNEV of July 2005
+FIRST_YEAR = 2005
 REQUIRED_KEYS = {"mastr_number", "name", "price_sheets"}
 OPTIONAL_KEYS = {"note"}
 
