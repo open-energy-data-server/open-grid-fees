@@ -53,6 +53,29 @@
     2026: https://www.bielefelder-netz.de/fileadmin/user_upload/Preisblatt_Strom_2026.pdf
     2027: https://www.bielefelder-netz.de/fileadmin/user_upload/Preisblatt_Strom_2027_vorlaeufig.pdf
 
+- mastr_number: SNB927498960503
+  name: Bonn-Netz GmbH
+  price_sheets:
+    2025: https://www.bonn-netz.de/fileadmin/dokumente/Unser_Netz/Preisblatt_Strom_2025_final_01.pdf
+    2026: https://www.bonn-netz.de/fileadmin/dokumente/Unser_Netz/Preisblatt_Strom_2026_final.pdf
+    2027: https://www.bonn-netz.de/fileadmin/dokumente/Weitere_Downloads/Preisblaetter/Preisblatt_Strom_2027_vorlaeufig_.pdf
+
+- mastr_number: SNB926644622999
+  name: Braunschweiger Netz GmbH
+  price_sheets:
+    2024: https://www.bs-netz.de/fileadmin/BSNetz/Main_Menu/Partner/Stromlieferanten/Download___Links/Preisblatt_Strom_2024_-final.pdf
+    2025: https://www.bs-netz.de/fileadmin/BSNetz/Main_Menu/Partner/Stromlieferanten/Download___Links/Preisblatt-Strom-2025-Final-Stand-19.12.2024.pdf
+    2026: https://www.bs-netz.de/fileadmin/BSNetz/Main_Menu/Partner/Stromlieferanten/Download___Links/Preisblatt-Strom-2026-Stand-19.12.2025-BSNETZ.pdf
+    2027: https://www.bs-netz.de/fileadmin/2026-10-15_vorlaeufiges_Preisblatt_Strom_2027_Braunschweiger_Netz_GmbH_FINAL.pdf
+
+- mastr_number: SNB954281375657
+  name: Dessauer Stromversorgung GmbH
+  price_sheets:
+    2024: https://www.dvv-dessau.de/wp-content/uploads/2024/04/Anlage-1-Preisblaetter-fuer-den-Netzzugang-gueltig-ab-01.01.2024.pdf?ver=1
+    2025: https://www.dvv-dessau.de/wp-content/uploads/2024/10/Preisblatt-Netznutzungsentgelte-ab-01.01.2025.pdf?ver=1
+    2026: https://www.dvv-dessau.de/wp-content/uploads/2025/10/Preisblaetter-NNE-Strom-ab-01.01.2026-1.pdf
+    2027: https://www.dvv-dessau.de/wp-content/uploads/2026/10/Preisblaetter-NNE-Strom-ab-01.01.2027.pdf
+
 - mastr_number: SNB981060961299
   name: Dortmunder Netz GmbH
   price_sheets:
@@ -75,6 +98,12 @@
   price_sheets:
     2025: https://www.e-netz-suedhessen.de/fileadmin/download/preisblatt_strom_2025.pdf
     2027: https://www.e-netz-suedhessen.de/fileadmin/download/preisblatt_strom_voraussichtlich_2027.pdf
+
+- mastr_number: SNB992632801288
+  name: e-regio Netz GmbH
+  price_sheets:
+    2026: https://cms.e-regio.de/assets/global/Dokumente/Netznutzungsentgelte/2025-12-19-Netzentgelte-Strom-e-regio-Netz-2026.pdf
+    2027: https://cms.e-regio.de/assets/global/Dokumente/Netznutzungsentgelte/2026-10-15-vorl%C3%A4ufige-Netzentgelte-Strom-2027.pdf
 
 - mastr_number: SNB913992545742
   name: E-Werk Netze GmbH & Co. KG
@@ -106,6 +135,27 @@
     2026: https://www.eam-netz.de/fileadmin/user_upload/Ueber_Uns/Netzinformation/Netzentgelte/strom/251215_Preisblatt_EAM_Netz_Strom_2026_-_final.pdf
     2027: https://www.eam-netz.de/fileadmin/user_upload/Ueber_Uns/Netzinformation/Netzentgelte/strom/261008_Preisblatt_EAM_Netz_Strom_2027_-_unter_Vorbehalt.pdf
 
+- mastr_number: SNB979557818782
+  name: EGT Energie GmbH
+  price_sheets:
+    2018: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/Preisblatt_fuer_den_Netzzugang_2018_EGT_Strom_01.pdf
+    2019: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/2019_EGT_Strom_01.pdf
+    2020: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/2020_EGT_Strom_01.pdf
+    2021: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/2021_NNE_EGT_Strom_01.pdf
+    2022: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/2022_NNE_EGT_Strom.pdf
+    2023: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/2023_NNE_EGT_Strom_02.pdf
+    2024: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/2024_NNE_EGT_Strom.pdf
+    2025: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/2025_NNE_EGT_Strom.pdf
+    2026: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/2026_NNE_EGT_Strom.pdf
+    2027: https://www.egt-energie.de/fileadmin/egt/EGT_Energie/Veroeffentlichungspflichten/Strom/2027_NNE_EGT_Strom_vorlaeufig.pdf
+
+- mastr_number: SNB969483935394
+  name: Elektrizitätswerke Reutte GmbH & Co. KG
+  price_sheets:
+    2025: https://www.ewr-energie.com/fileadmin/user_data/energie/Netz/Strom/Downloads/Deutschland/Preisblatt/netzentgelte-ewr-2025.pdf
+    2026: https://www.ewr-energie.com/fileadmin/user_data/energie/Netz/Strom/Downloads/Deutschland/Preisblatt/preisblatt-stromnetz-de-2026.pdf
+    2027: https://www.ewr-energie.com/fileadmin/user_data/energie/Netz/Strom/Downloads/Deutschland/Preisblatt/preisblatt-vorlaeufige-netzentgelte-bayern-2027.pdf
+
 - mastr_number: SNB971746988153
   name: enercity Netz GmbH
   price_sheets:
@@ -128,6 +178,20 @@
     2026: https://www.ewf.de/fileadmin/user_upload/netz/strom/20251231_EWF_Strom_01_Netznutzungsentgelte_2026_final.pdf
     2027: https://www.ewf.de/fileadmin/user_upload/netz/strom/20261013_EWF_STROM_01_Netznutzungsentgelte_2027_vorlaeufig.pdf
 
+- mastr_number: SNB912743424114
+  name: Energie- und Wasserversorgung Hamm GmbH
+  price_sheets:
+    2009: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_Netznutzungsentgelte_Strom_2009.pdf
+    2010: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_Netznutzungsentgelte_Strom_2010.pdf
+    2011: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_Netznutzungsentgelte_Strom_2011.pdf
+    2012: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_Netznutzungsentgelte_Strom_2012.pdf
+    2013: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_Netznutzungsentgelte_Strom_2013.pdf
+    2016: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_Netznutzungsentgelte_Strom_2016.pdf
+    2024: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_Netznutzungsentgelte_Strom_2024.pdf
+    2025: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_Netznutzungsentgelte_Strom_2025.pdf
+    2026: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_Netznutzungsentgelte_Strom_2026.pdf
+    2027: https://www.ewv-hamm-netz.de/fileadmin/04-Partnerfirmen/Downloads/Preisblatt_vorl%C3%A4ufige_Netznutzungsentgelte_Strom_2027.pdf
+
 - mastr_number: SNB980055629275
   name: Energienetze Mittelrhein GmbH & Co. KG
   price_sheets:
@@ -149,6 +213,32 @@
     2025: https://www.energienetze-mittelrhein.de/mediendateien/downloads/stromnetz/netzzugang-und-netzentgelte/2024-12-31-preisblatt-1-endgueltige-entgelte-2025.pdf?cid=259
     2026: https://www.energienetze-mittelrhein.de/mediendateien/downloads/stromnetz/netzzugang-und-netzentgelte/2025-12-31-preisblatt-1-endgueltige-entgelte-2026.pdf
     2027: https://www.energienetze-mittelrhein.de/mediendateien/downloads/stromnetz/netzzugang-und-netzentgelte/2026-10-15-preisblatt-1-voraussichtliche-entgelte-2027-v1.pdf
+
+- mastr_number: SNB915100694458
+  name: Energienetze Offenbach GmbH
+  price_sheets:
+    2016: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/Preisblaetter_gueltig_vom_01.01.2016_bis_31.12.2016.pdf
+    2017: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/Preisblaetter_gueltig_vom_01.01.2017_bis_31.12.2017.pdf
+    2018: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/Preisblaetter_gueltig_vom_01.01.2018_bis_31.12.2018.pdf
+    2019: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/Preisblaetter_gueltig_vom_01.01.2019_bis_31.12.2019.pdf
+    2020: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/Preisblaetter_gueltig_vom_01.01.2020_bis_31.12.2020.pdf
+    2021: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/Preisblaetter_gueltig_vom_01.01.2021_bis_31.12.2021.pdf
+    2022: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/220330_ENO_endgueltigePreisblaetter_Strom_2022_Of.pdf
+    2023: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/221220_ENO_endgueltigePreisblaetter_Strom_2023.pdf
+    2024: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/240312_ENO_finale_Preisblaetter_Strom_2024_Of.pdf
+    2025: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/241219_ENO_finale_Preisblaetter_Strom_2025_Of__1_.pdf
+    2026: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/251219_ENO_finale_Preisblaetter_Strom_2026_Of_ohneUmlagen.pdf
+    2027: https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/20261009_ENO_vorlaeufige_Preisblaetter_Strom_2027_Of_ohneUmlagen.pdf
+
+- mastr_number: SNB932388577952
+  name: Energieversorgung Dahlenburg-Bleckede AG
+  price_sheets:
+    2022: https://www.evdbag.de/wp-content/uploads/2023/09/Netznutzungsentgelte-2022.pdf
+    2023: https://www.evdbag.de/wp-content/uploads/2023/08/Netznutzungsentgelte-2023.pdf
+    2024: https://www.evdbag.de/wp-content/uploads/2023/12/Netznutzungsentgelte-2024.pdf
+    2025: https://www.evdbag.de/wp-content/uploads/2024/12/Netznutzungsentgelte-2025.pdf
+    2026: https://www.evdbag.de/wp-content/uploads/2026/05/Netznutzungsentgelte-2026_Korrektur.pdf
+    2027: https://www.evdbag.de/wp-content/uploads/2026/10/2026-10-14-1-vorlaeufige-Netzentgelte-zum-01.01.2027.pdf
 
 - mastr_number: SNB976379598847
   name: energis-Netzgesellschaft mbH
@@ -173,6 +263,14 @@
     2025: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2025_der_ENERVIE_Vernetzt_GmbH_barrierefrei.pdf
     2026: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2026_der_ENERVIE_Vernetzt_GmbH.pdf
     2027: https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_vorlaeufig_2027.pdf
+
+- mastr_number: SNB985172238775
+  name: EVE Netz GmbH
+  price_sheets:
+    2023: https://www.eve-netz.de/fileadmin/Content/Netz/Strom/Veroeffentlichungsdaten/Netzentgelte/EVE-Netz_Preisblatt_2023.pdf
+    2024: https://www.eve-netz.de/fileadmin/Content/Netz/Strom/Veroeffentlichungsdaten/Netzentgelte/EVE-Netz_Preisblatt_2024_Strom.pdf
+    2025: https://www.eve-netz.de/fileadmin/Content/Netz/Strom/Veroeffentlichungsdaten/Netzentgelte/EVE-Netz_Preisblatt_2025_Strom.pdf
+    2026: https://www.eve-netz.de/fileadmin/Content/Netz/Strom/Veroeffentlichungsdaten/Netzentgelte/Netznutzungsentgelte_2026.pdf
 
 - mastr_number: SNB951051725711
   name: EWE NETZ GmbH
@@ -201,6 +299,35 @@
     2026: https://www.ewr-netz.de/fileadmin/data/downloads/Unternehmen/Veroeffentlichungspflichten/Netzkosten/Preisblaetter/Strom/EWR_Netz_GmbH_Preisblatt_NE-Strom_26_endültig_20260507.pdf
     2027: https://www.ewr-netz.de/fileadmin/data/downloads/Unternehmen/Veroeffentlichungspflichten/Netzkosten/Preisblaetter/Strom/2027/20261015_EWR_Netz_GmbH_Preisblatt_NE-Strom_27_vorläufig.pdf
 
+- mastr_number: SNB991882909515
+  name: FairNetz GmbH
+  price_sheets:
+    2022: https://www.fairnetzgmbh.de/Downloads/PDF/Strom/Preise-Preisbl%C3%A4tter/2022/Preisblatt%20Strom%20NN_01.2022.pdf
+    2023: https://www.fairnetzgmbh.de/Downloads/PDF/Strom/Preise-Preisbl%C3%A4tter/2023/Preisblatt%20Strom%20NN_01.2023.pdf
+    2024: https://www.fairnetzgmbh.de/Downloads/PDF/Strom/Preise-Preisbl%C3%A4tter/2024/Preisblatt%20Strom%20NN_01.2024.pdf
+    2025: https://www.fairnetzgmbh.de/Downloads/PDF/Strom/Preise-Preisbl%C3%A4tter/2025/Preisblatt%20Strom%20NN_01.2025.pdf
+    2026: https://www.fairnetzgmbh.de/Downloads/PDF/Strom/Preise-Preisbl%C3%A4tter/2026/Preisblatt%20Strom%20NN_01.2026.pdf
+    2027: https://www.fairnetzgmbh.de/Downloads/PDF/Strom/Preise-Preisbl%C3%A4tter/2027/vorl%C3%A4ufiges%20Preisblatt_Netznutzung%20Strom_01.2027.pdf
+
+- mastr_number: SNB961497906636
+  name: GELSENWASSER Energienetze GmbH
+  price_sheets:
+    2024: https://www.gw-energienetze.de/fileadmin/gw-energienetze/30_marktpartner/30.2_netznutzungsentgelte/2023-12-31_preisblatt_gwn_strom_2024_2_final.pdf
+    2025: https://www.gw-energienetze.de/fileadmin/gw-energienetze/30_marktpartner/30.2_netznutzungsentgelte/2024-12-31_preisblatt_gwn_strom_2025_endfassung.pdf
+    2026: https://www.gw-energienetze.de/fileadmin/gw-energienetze/30_marktpartner/30.2_netznutzungsentgelte/preisblatt_gwn_strom_2026.pdf
+    2027: https://www.gw-energienetze.de/fileadmin/gw-energienetze/30_marktpartner/30.2_netznutzungsentgelte/2026-10-15_preisblatt_gwn_strom_2027_vorl%C3%A4ufig.pdf
+
+- mastr_number: SNB948816192529
+  name: GeraNetz GmbH
+  price_sheets:
+    2020: https://www.geranetz.de/fileadmin/user_upload/strom/Netznutzung-Lieferant-Letztverbraucher/Preisblaetter/2020/Preisblatt_1_Leistungspreissystem_Entnahme_mit_LM_Stand_01.01.20.pdf
+    2021: https://www.geranetz.de/fileadmin/user_upload/strom/Netznutzung-Lieferant-Letztverbraucher/Preisblaetter/2021/Preisblatt_1_Leistungspreissystem_Entnahme_mit_LM_Stand_01.01.21.pdf
+    2022: https://www.geranetz.de/fileadmin/user_upload/strom/Netznutzung-Lieferant-Letztverbraucher/Preisblaetter/2022/Preisblatt_1_Leistungspreissystem_Entnahme_mit_LM_Stand_01.01.22.pdf
+    2023: https://www.geranetz.de/fileadmin/user_upload/strom/Netznutzung-Lieferant-Letztverbraucher/Preisblaetter/2023/Preisblatt_1_Leistungspreissystem_Entnahme_mit_LM_Stand_01.01.23.pdf
+    2024: https://www.geranetz.de/fileadmin/user_upload/strom/Netznutzung-Lieferant-Letztverbraucher/Preisblaetter/2024/Preisblatt_1_Leistungspreissystem_Entnahme_mit_LM_Stand_01.01.24.pdf
+    2025: https://www.geranetz.de/fileadmin/user_upload/strom/Netznutzung-Lieferant-Letztverbraucher/Preisblaetter/2025/Preisblatt_1_Leistungspreissystem_Entnahme_mit_LM_Stand_01.01.25.pdf
+    2026: https://www.geranetz.de/fileadmin/user_upload/strom/Netznutzung-Lieferant-Letztverbraucher/Preisblaetter/2026/Preisblatt_1_Leistungspreissystem_Entnahme_mit_LM_Stand_01.01.26.pdf
+
 - mastr_number: SNB968295079586
   name: Hamburger Energienetze GmbH
   price_sheets:
@@ -216,6 +343,24 @@
     2025: https://www.harzenergie-netz.de/de/Ueber-uns/Veroeffentlichungen-EnWG-Veroeffentlichungen-/Stromnetz/Netzzugang-Entgelte/20241220-Strom-Preisblatt-Harz-Energie-Netz-GmbH-2025-endgueltig.pdf
     2026: https://www.harzenergie-netz.de/de/Ueber-uns/Veroeffentlichungen-EnWG-Veroeffentlichungen-/Stromnetz/Netzzugang-Entgelte/20251222-Strom-Preisblatt-Harz-Energie-Netz-GmbH-2026-endgueltig.pdf
     2027: https://www.harzenergie-netz.de/de/Ueber-uns/Veroeffentlichungen-EnWG-Veroeffentlichungen-/Stromnetz/Netzzugang-Entgelte/20261014-Strom-Preisblatt-Harz-Energie-Netz-GmbH-2027-vorlaeufig.pdf
+
+- mastr_number: SNB916663914472
+  name: inetz GmbH
+  price_sheets:
+    2022: https://www.inetz.de/fileadmin/dokumente/02_Netzzugang/01_Netzentgelte/Strom/20211221_S_Preisblatt_2022.pdf
+    2023: https://www.inetz.de/fileadmin/dokumente/02_Netzzugang/01_Netzentgelte/Strom/20221221_S_Preisblatt_2023.pdf
+    2024: https://www.inetz.de/fileadmin/dokumente/02_Netzzugang/01_Netzentgelte/Strom/20231222_S_Preisblatt_2024.pdf
+    2025: https://www.inetz.de/fileadmin/dokumente/02_Netzzugang/01_Netzentgelte/Strom/20241220_S_Preisblatt_2025.pdf
+    2026: https://www.inetz.de/fileadmin/dokumente/02_Netzzugang/01_Netzentgelte/Strom/inetz_S_NNE_e2026.pdf
+    2027: https://www.inetz.de/fileadmin/dokumente/02_Netzzugang/01_Netzentgelte/Strom/20261015_S_Preisblatt_v_2027.pdf
+
+- mastr_number: SNB937858140285
+  name: Kreiswerke Main-Kinzig GmbH
+  price_sheets:
+    2024: https://www.kwmk-netz.de/fileadmin/user_upload/Netzbetrieb/Marktpartner/Stromlieferanten/Netzentgelte/preisblatt-strom-2024-kw-main-kinzig_endgueltig_final.pdf
+    2025: https://www.kwmk-netz.de/fileadmin/user_upload/Netzbetrieb/Marktpartner/Stromlieferanten/Netzentgelte/preisblatt_strom_2025-kw_main-kinzig_endgueltig.pdf
+    2026: https://www.kwmk-netz.de/fileadmin/user_upload/Netzbetrieb/Marktpartner/Stromlieferanten/Netzentgelte/preisblatt_strom_2026_kw-main-kinzig_netzentgelte_endgueltig_gesamt.pdf
+    2027: https://www.kwmk-netz.de/fileadmin/user_upload/Netzbetrieb/Marktpartner/Stromlieferanten/Netzentgelte/preisblatt_strom_2027-kw_main-kinzig-vorlaeufig.pdf
 
 - mastr_number: SNB977443469322
   name: LokalWerke GmbH
@@ -271,6 +416,31 @@
     2026: https://www.mitnetz-strom.de/Media/docs/default-source/datei-ablage/2026_mns_pb_endg%C3%BCltig_12-12-2025_neuescd.pdf
     2027: https://www.mitnetz-strom.de/Media/docs/default-source/datei-ablage/2027_mns_pb_vorläufig.pdf?sfvrsn=465af8_3
 
+- mastr_number: SNB906862380628
+  name: Mittelhessen Netz GmbH
+  price_sheets:
+    2023: https://www.mit-n.de/fileadmin/user_upload/Dateien/Marktpartner/Strom/Netzentgelte/MIT.N_Preisblatt_Strom_2023_01_01.pdf
+    2024: https://www.mit-n.de/fileadmin/user_upload/Dateien/Marktpartner/Strom/Netzentgelte/MIT.N_Preisblatt_Strom_2024_01_01.pdf
+    2025: https://www.mit-n.de/fileadmin/user_upload/Dateien/Marktpartner/Strom/Netzentgelte/MIT.N_Preisblatt_Strom_2025_01_01.pdf
+    2026: https://www.mit-n.de/fileadmin/user_upload/Dateien/Marktpartner/Strom/Netzentgelte/MIT.N_Preisblatt_Strom_2026_01_01.pdf
+
+- mastr_number: SNB985472799266
+  name: MVV Netze GmbH
+  price_sheets:
+    2015: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/endgueltigePreisblaetterStrom2015MAOf.pdf
+    2016: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/Preisblaetter_Strom_2016_MaOf.pdf
+    2017: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/Preisblaetter_Strom_2017_Ma_2.pdf
+    2018: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/MVV_Netze_endgueltigePreisblaetter_Strom_2018_Ma.pdf
+    2019: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/PreisblaetterStrom_2019_final.pdf
+    2020: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/20191219_MVV_Netze_endgueltigePreisblaetter_Strom_2020_Ma_2.pdf
+    2021: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/20201216_MVV_Netze_endgueltigePreisblaetter_Strom_2021_Ma.pdf
+    2022: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/220330_MVV_Netze_endgueltigePreisblaetter_Strom_2022_Ma.pdf
+    2023: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/221220_MVV_Netze_endgueltigePreisblaetter_Strom_2023.pdf
+    2024: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/231222_MVV_Netze_finale_Preisblaetter_Strom_2024_Ma.pdf
+    2025: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/241219_MVV_Netze_finale_Preisblaetter_Strom_2025_Ma.pdf
+    2026: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/251218_MVV_Netze_finale_Preisblaetter_Strom_2026_Ma_ohneUmlagen.pdf
+    2027: https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/20261012_MVV_Netze_vorlaeufige_Preisblaetter_Strom_2027_Ma_ohneUmlagen.pdf
+
 - mastr_number: SNB973875583315
   name: N-ERGIE Netz GmbH
   price_sheets:
@@ -310,6 +480,13 @@
     2026: https://www.netze-duisburg.de/fileadmin/user_upload/Netz_nutzen/Netzentgelte/Strom/251215_Netze_Duisburg_-_Preisblatt_Strom_2026_Final.pdf
     2027: https://www.netze-duisburg.de/fileadmin/user_upload/Netz_nutzen/Netzentgelte/Strom/261012_Netze_Duisburg_Preisblatt_Strom_2027_Vorl%C3%A4ufig.pdf
 
+- mastr_number: SNB933459598975
+  name: Netze Magdeburg GmbH
+  price_sheets:
+    2025: https://www.netze-magdeburg.de/wp-content/uploads/pdf/2025_preisblatt_Strom.pdf
+    2026: https://www.netze-magdeburg.de/wp-content/uploads/pdf/2026_preisblatt_strom.pdf
+    2027: https://www.netze-magdeburg.de/wp-content/uploads/pdf/2027_voraussichtliches_preisblatt_strom.pdf
+
 - mastr_number: SNB935556509052
   name: Netze ODR GmbH
   price_sheets:
@@ -331,6 +508,15 @@
     2025: https://www.new-netz.de/mediathek/Preisblatt_NN_Strom_2025.pdf
     2026: https://www.new-netz.de/mediathek/Preisblatt_NN_Strom_2026.pdf
     2027: https://www.new-netz.de/mediathek/Preisblatt_NN_Strom_2027_vorläufig.pdf
+
+- mastr_number: SNB911144461377
+  name: NGN Netzgesellschaft Niederrhein mbH
+  price_sheets:
+    2023: https://cdn.swk.de/assets/download/Preisblatt_NNE_Strom_2023.pdf
+    2024: https://cdn.swk.de/assets/download/Preisblatt_Strom_2024.pdf
+    2025: "https://cdn.swk.de/assets/download/Preisblatt Netzentgelte Strom 2025  gueltig ab 01.01.2025.pdf"
+    2026: "https://cdn.swk.de/assets/download/Preisblatt Netznutzung Strom 2026.pdf"
+    2027: "https://cdn.swk.de/assets/download/Preisblatt vorläufige Netzentgelte Strom 2027.pdf"
 
 - mastr_number: SNB921899277833
   name: NRM Netzdienste Rhein-Main GmbH
@@ -436,6 +622,19 @@
       - https://www.sachsen-netze.de/dam/jcr:da7fe7c5-6f26-4bd2-8ef2-43775961802a/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2027.pdf
       - https://www.sachsen-netze.de/dam/jcr:220586c9-3595-4b01-830c-46fdec94ee9c/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2027.pdf
 
+- mastr_number: SNB980883363112
+  name: Stadtnetze Münster GmbH
+  price_sheets:
+    2018: "https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner Strom/Netzentgelte/02_Preisblatt_Netznutzungsentgelte_Strom_2018_endgültig.pdf"
+    2019: "https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner Strom/Netzentgelte/181219_Preisblatt_Netznutzungsentgelte_Strom_ab_01-01-2019.pdf"
+    2020: "https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner Strom/Netzentgelte/191219_Netznutzungsentgelte_Strom_ab_01-01-2020.pdf"
+    2021: "https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner Strom/Netzentgelte/Netznutzungsentgelte_Strom_ab_01-01-2021_endgültig.pdf"
+    2022: "https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner Strom/Netzentgelte/Netznutzungsentgelte-Strom-2022.pdf"
+    2023: "https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner Strom/Netzentgelte/Netznutzungsentgelte Strom 2023.pdf"
+    2024: https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner%20Strom/Netzentgelte/Netznutzungsentgelte%20Strom%202024.pdf
+    2025: "https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner%20Strom/Netzentgelte/Netznutzungsentgelte Strom 2025.pdf"
+    2026: https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner%20Strom/Netzentgelte/Netznutzungsentgelte%20Strom%202026.pdf
+
 - mastr_number: SNB931622346583
   name: Stadtwerke Baden-Baden
   price_sheets:
@@ -483,6 +682,22 @@
   price_sheets:
     2026: https://www.stadtwerke-flensburg.de/fileadmin/user_upload/PDFs/1.2_Service/1.2.7_Downloads/Netze/netzentgelte_strom_2026_barrierefrei.pdf
 
+- mastr_number: SNB938476571321
+  name: Stadtwerke Heidelberg Netze GmbH
+  price_sheets:
+    2024: https://www.netze-heidelberg.de/de/Veroeffentlichungspflichten/Stromnetz/Netzzugang-Entgelte/Preisblatt-Netznutzung-Strom-2024.pdf
+    2025: https://www.netze-heidelberg.de/de/Veroeffentlichungspflichten/Stromnetz/Netzzugang-Entgelte/Preisblatt-Netznutzung-Strom-2025.pdf
+    2026: https://www.netze-heidelberg.de/de/Veroeffentlichungspflichten/Stromnetz/Preisblatt-Netznutzung-Strom-2026-1-.pdf
+    2027: https://www.netze-heidelberg.de/de/Veroeffentlichungspflichten/Stromnetz/Vorlaeufiges-Preisblatt-Netznutzung-Strom-2027.pdf
+
+- mastr_number: SNB945861817537
+  name: Stadtwerke Jena Netze GmbH
+  price_sheets:
+    2024: https://www.stadtwerke-jena-netze.de/dam/jcr:30c58190-7150-4e62-9a9d-943c8454b40b/Preisbl%C3%A4tter%202024%20Archiv.pdf
+    2025: https://www.stadtwerke-jena-netze.de/dam/jcr:f81efe8f-1416-4825-add2-a0da835053fb/Preisbl%C3%A4tter%202025%20Archiv.pdf
+    2026: https://www.stadtwerke-jena-netze.de/dam/jcr:e088d2e4-6d4c-407a-b333-a940cdbf30d2/NBS_2026_Pb1_NNEmrLM.pdf
+    2027: https://www.stadtwerke-jena-netze.de/dam/jcr:7ad12646-1c9a-4f45-9cdf-72b8cd3cc2e0/NBS_2027_vorl_Pb1_NNEmrLM.pdf
+
 - mastr_number: SNB973672371320
   name: Stadtwerke Jülich GmbH
   price_sheets:
@@ -492,6 +707,15 @@
     2025: https://netz.stadtwerke-juelich.de/fileadmin/SW-Juelich/user_upload/Netze/NNE_S_2025.pdf
     2026: https://netz.stadtwerke-juelich.de/fileadmin/SW-Juelich/user_upload/Netze/NNE_S_2026.pdf
 
+- mastr_number: SNB971087047229
+  name: Stadtwerke Karlsruhe Netzservice GmbH
+  price_sheets:
+    2023: https://www.netzservice-swka.de/netze-wAssets/docs/downloads/preisblatt-strom-2023.pdf
+    2024: https://www.netzservice-swka.de/netze-wAssets/docs/downloads/preisblatt-strom-2024.pdf
+    2025: https://www.netzservice-swka.de/netze-wAssets/docs/downloads/preisblatt-strom-2025.pdf
+    2026: https://www.netzservice-swka.de/netze-wAssets/docs/downloads/preisblatt-strom-2026.pdf
+    2027: https://www.netzservice-swka.de/netze-wAssets/docs/downloads/vorlaeufige-preisblaetter-strom-2027.pdf
+
 - mastr_number: SNB953132482766
   name: Stadtwerke Mühlacker GmbH
   price_sheets:
@@ -499,6 +723,15 @@
     2025: https://stadtwerke-muehlacker.de/sw-wAssets/docs/download/01Strom/12Netznutzungsentgelte/02-Preisblatt-SWM-NNE-Strom-2025.pdf
     2026: https://stadtwerke-muehlacker.de/sw-wAssets/docs/download/01Strom/12Netznutzungsentgelte/01-Preisblatt-SWM-NNE-Strom-2026.pdf
     2027: https://stadtwerke-muehlacker.de/sw-wAssets/docs/download/01Strom/12Netznutzungsentgelte/00-vorlaeufiges-preisblatt-swm-nne-strom-2027-2026-10-21.pdf
+
+- mastr_number: SNB939724292715
+  name: Stadtwerke Rostock Netzgesellschaft mbH
+  price_sheets:
+    2023: https://www.swrng.de/INTERSHOP/static/WFS/SWR-PortalNg-Site/-/SWR-PortalNg/de_DE/Downloads/Preisblatt-Netzentgelte-2023-Rostock.pdf
+    2024: https://www.swrng.de/INTERSHOP/static/WFS/SWR-PortalNg-Site/-/SWR-PortalNg/de_DE/Downloads/Preisblatt-Strom-2024-lang.pdf
+    2025: https://www.swrng.de/INTERSHOP/static/WFS/SWR-PortalNg-Site/-/SWR-PortalNg/de_DE/Downloads/endg%c3%bcltiges%20Preisblatt%202025%20HRO_23122024.pdf
+    2026: https://www.swrng.de/INTERSHOP/static/WFS/SWR-PortalNg-Site/-/SWR-PortalNg/de_DE/Downloads/0010_2025-12-14_endg%c3%bcltiges%20Preisblatt%202026%20HRO.pdf
+    2027: https://www.swrng.de/INTERSHOP/static/WFS/SWR-PortalNg-Site/-/SWR-PortalNg/de_DE/Downloads/0010_2026-10-07_vorl%c3%a4ufiges%20Preisblatt%202027%20HRO.pdf
 
 - mastr_number: SNB985382489820
   name: Stadtwerke Saarbrücken Netz AG
@@ -515,6 +748,43 @@
   name: Stadtwerke Stade GmbH
   price_sheets:
     2026: https://www.stadtwerke-stade.de/fileadmin/Assets/Downloads/Netzdaten/Netzdaten_Strom/Netzentgelte_Strom/Preisbl%C3%A4tter/0Preisblatt_Netzentgelte_Strom_ab_01.01.2026.pdf
+
+- mastr_number: SNB921695080347
+  name: Stadtwerke Tübingen GmbH
+  price_sheets:
+    2020: https://www.swtue.de/fileadmin/user_upload/5Netze/Netznutzung/Netzentgelte_Strom/Preisblatt_Netzentgelte_Strom_2020.pdf
+    2021: https://www.swtue.de/fileadmin/user_upload/5Netze/Netznutzung/Netzentgelte_Strom/Preisblatt_Netzentgelte_Strom_2021.pdf
+    2022: https://www.swtue.de/fileadmin/user_upload/5Netze/Netznutzung/Netzentgelte_Strom/220329_Preisblatt_Netzentgelte_Strom_2022a.pdf
+    2023: https://www.swtue.de/fileadmin/user_upload/5Netze/Netznutzung/Netzentgelte_Strom/Preisblatt_Netzentgelte_Strom_2023-03.pdf
+    2024: https://www.swtue.de/fileadmin/user_upload/5Netze/Netznutzung/Netzentgelte_Strom/Preisblatt_Netzentgelte_Strom_2024.pdf
+    2025: https://www.swtue.de/fileadmin/user_upload/5Netze/Netznutzung/Netzentgelte_Strom/Preisblatt_Netzentgelte_Strom_2025_v2.pdf
+    2026: https://www.swtue.de/fileadmin/user_upload/5Netze/Netznutzung/Netzentgelte_Strom/Preisblatt_Netzentgelte_Strom_2026_260303.pdf
+    2027: https://www.swtue.de/fileadmin/user_upload/5Netze/Netznutzung/Netzentgelte_Strom/Preisblatt_Netzentgelte_Strom_2027__vorl%C3%A4ufig_.pdf
+
+- mastr_number: SNB934068635945
+  name: Stadtwerke Ulm/Neu-Ulm Netze GmbH
+  price_sheets:
+    2016: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2016.pdf
+    2017: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2017.pdf
+    2018: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2018.pdf
+    2019: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2019.pdf
+    2020: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2020.pdf
+    2021: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2021.pdf
+    2022: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2022.pdf
+    2023: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2023.pdf
+    2024: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2024.pdf
+    2025: https://www.ulm-netze.de/fileadmin/content/Archiv-downloadcenter/Strom/Ulm-Netze-Strom-Netznutzungspreise-2025.pdf
+    2026: https://www.ulm-netze.de/fileadmin/content/downloadcenter/Strom/Preisblaetter/Ulm-Netze-Strom-Netznutzungspreise-2026.pdf
+    2027: https://www.ulm-netze.de/fileadmin/content/downloadcenter/Strom/Preisblaetter/ulm-netze-strom-netznutzungspreise-vorlaeufig-2027.pdf
+
+- mastr_number: SNB950584553167
+  name: Stadtwerke Wiesbaden Netz GmbH
+  price_sheets:
+    2023: https://www.sw-netz.de/wp-content/uploads/Preisblatt-ab-01.01.2023-Internet-1.pdf
+    2024: https://www.sw-netz.de/wp-content/uploads/Preisblatt-Netzentgelt-ab-01.01.2024-Internet.pdf
+    2025: https://www.sw-netz.de/wp-content/uploads/Preisblatt-ab-01.01.2025-Internet.pdf
+    2026: https://www.sw-netz.de/wp-content/uploads/Preisblatt-ab-01.01.2026-Internet.pdf
+    2027: https://www.sw-netz.de/wp-content/uploads/Preisblatt-ab-01.01.2027-Internet_Vorlaeufig.pdf
 
 - mastr_number: SNB979269087643
   name: Stromnetz Berlin GmbH
@@ -535,11 +805,46 @@
   price_sheets:
     2025: https://www.stuttgart-netze.de/media/filer_public/68/43/6843a795-e2cf-4080-b70b-0b73111f62a0/preise_und_regelungen_2025_v11.pdf
 
+- mastr_number: SNB935482852901
+  name: Städtische Werke Netz+Service GmbH
+  price_sheets:
+    2024: https://www.netzplusservice.de/fileadmin/netzplusservice/docs/fuer-partner_netzentgelte-netzzugang/Netzentgelte_Strom/Preisblatt_Strom_2024.pdf
+    2025: https://www.netzplusservice.de/fileadmin/netzplusservice/docs/fuer-partner_netzentgelte-netzzugang/Netzentgelte_Strom/Preisblatt_Strom_2025.pdf
+    2026: https://www.netzplusservice.de/fileadmin/netzplusservice/docs/fuer-partner_netzentgelte-netzzugang/Netzentgelte_Strom/Preisblatt_Strom_2026.pdf
+    2027: https://www.netzplusservice.de/fileadmin/netzplusservice/docs/fuer-partner_netzentgelte-netzzugang/Netzentgelte_Strom/Preisblatt_Strom_vorlNE_2027_NSG.pdf
+
 - mastr_number: SNB955238223991
   name: SVO Netz GmbH
   price_sheets:
     2026: https://www.svo-netz.de/downloads/cun/_pdf/finale-pb-nne-strom-zum-01.01.2026-stand-12.12.2025.pdf
     2027: https://www.svo-netz.de/downloads/cun/_pdf/vorl.-pb-svo-netz-nne-strom-zum-01.01.2027-stand-08.10.2026.pdf
+
+- mastr_number: SNB958077102830
+  name: swa Netze GmbH
+  price_sheets:
+    2015: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2015.pdf
+    2016: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2016.pdf
+    2017: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2017.pdf
+    2018: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2018.pdf
+    2019: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2019.pdf
+    2020: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2020.pdf
+    2021: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2021.pdf
+    2022: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2022.pdf
+    2023: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2023.pdf
+    2024: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2024.pdf
+    2025: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2025.pdf
+    2026: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2026.pdf
+    2027: https://www.swa-netze.de/fileadmin/content/17_swa_Netze/Downloads/Strom/02_Netzzugang_und_Entgelte/04_Preisblaetter/Preisblatt_2027_vorl%C3%A4ufig.pdf
+
+- mastr_number: SNB950262883869
+  name: SWE Netz GmbH (Erfurt)
+  price_sheets:
+    2022: https://www.swe-netz.de/pb/site/netz/get/documents_E-1863221661/netz/documents/stromnetz/netzentgelte_strom/ab_2022/Strom_Preisblatt_2022_endgueltig.pdf
+    2023: https://www.swe-netz.de/pb/site/netz/get/documents_E-873210690/netz/documents/stromnetz/netzentgelte_strom/ab_2023/Strom_Preisblatt_2023_endgueltig.pdf
+    2024: https://www.swe-netz.de/pb/site/netz/get/documents_E-1915147106/netz/documents/stromnetz/netzentgelte_strom/ab_2024/Strom_Preisblatt_2024_endg%C3%BCltig.pdf
+    2025: https://www.swe-netz.de/pb/site/netz/get/documents_E217614073/netz/documents/stromnetz/netzentgelte_strom/ab_2025/Strom_Preisblatt_2025_endg%C3%BCltig.pdf
+    2026: https://www.swe-netz.de/pb/site/netz/get/documents_E-1362349375/netz/documents/stromnetz/netzentgelte_strom/ab_2026/Strom_Preisblatt_2026_endgueltig.pdf
+    2027: https://www.swe-netz.de/pb/site/netz/get/documents_E-1791480046/netz/documents/stromnetz/netzentgelte_strom/ab_2027/Strom_Preisblatt_2027_vorlaeufig.pdf
 
 - mastr_number: SNB973742186519
   name: SWKiel Netz GmbH
@@ -576,10 +881,44 @@
   price_sheets:
     2026: https://netze.stadtwerke-northeim.de/fileadmin/user_upload/Northeim_Download/Netze_Strom_Entgelte/Preisblatt_NNStrom_SWN_20260101_WEB.pdf
 
+- mastr_number: SNB929168402344
+  name: SWP Stadtwerke Pforzheim GmbH & Co. KG
+  price_sheets:
+    2025: https://www.stadtwerke-pforzheim.de/fileadmin/user_upload/Downloads/Netze/Netznutzung_Strom/SWP_Strom_endgueltiges_Preisblatt_2025_neu.pdf
+    2026: https://www.stadtwerke-pforzheim.de/fileadmin/user_upload/Downloads/Netze/Netznutzung_Strom/SWP_Preisblatt_2026_Strom.pdf
+    2027: https://www.stadtwerke-pforzheim.de/fileadmin/user_upload/Downloads/Netze/Netznutzung_Strom/SWP_vorlaeufiges_Preisblatt_2027_Strom.pdf
+
+- mastr_number: SNB969362778135
+  name: SWS Netze Solingen GmbH
+  price_sheets:
+    2024: https://www.netze-solingen.de/fileadmin/SWS_Netze/Marktpartner/Veroeffentlichungspflichten_Strom/Netzengelte_Strom_Preisblaetter/2023_12_22_Endgueltige_Entgelte_fuer_Netznutzung_Strom_gueltig_ab_01-01-2024_2212.pdf
+    2025: https://www.netze-solingen.de/fileadmin/SWS_Netze/Marktpartner/Veroeffentlichungspflichten_Strom/Netzengelte_Strom_Preisblaetter/2024_01_06_Endgueltige_Entgelte_fuer_Netznutzung_Strom_gueltig_ab_01-01-2025.pdf
+    2026: https://www.netze-solingen.de/fileadmin/SWS_Netze/Marktpartner/Veroeffentlichungspflichten_Strom/Netzengelte_Strom_Preisblaetter/2025_12_16_Endgueltige_Entgelte_fuer_Netznutzung_Strom_gueltig_ab_01-01-2026.pdf
+    2027: https://www.netze-solingen.de/fileadmin/SWS_Netze/Marktpartner/Veroeffentlichungspflichten_Strom/Netzengelte_Strom_Preisblaetter/2026_10_15_VORLAEUFIGE_Entgelte_fuer_Netznutzung_Strom_gueltig_ab_01-01-2027.pdf
+
 - mastr_number: SNB970821959712
   name: TEN Thüringer Energienetze GmbH & Co. KG
   price_sheets:
     2026: https://www.thueringer-energienetze.com/Content/Documents/Energiepartner/TEN_NNE_Strom_2026.pdf
+
+- mastr_number: SNB935578300972
+  name: TWL Netze GmbH
+  price_sheets:
+    2013: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2013_endg.pdf
+    2014: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2014_endg.pdf
+    2015: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2015_endg.pdf
+    2016: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2016_endg.pdf
+    2017: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2017_endg.pdf
+    2018: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2018_endg.pdf
+    2019: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2019_endg.pdf
+    2020: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2020_endg.pdf
+    2021: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2021_endg.pdf
+    2022: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2022endg_.pdf
+    2023: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2023_endg.pdf
+    2024: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2024_endg.pdf
+    2025: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2025_endg.pdf
+    2026: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2026_endg.pdf
+    2027: https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2027_vorl.pdf
 
 - mastr_number: SNB928759560869
   name: WEMAG Netz GmbH
@@ -595,6 +934,13 @@
     2025: https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/stromentgelte/hb/nenu_hb_104_118_preisblatt_1_strom_netznutzung_2025_web.pdf
     2026: https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/stromentgelte/hb/nenu_hb_104_119_preisblatt_1_strom_netznutzung_2026_web.pdf
     2027: https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/stromentgelte/hb/nenu_hb_104_121_preisblatt_1_strom_netznutzung_2027_web.pdf
+
+- mastr_number: SNB985704986426
+  name: wesernetz Bremerhaven GmbH
+  price_sheets:
+    2025: https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/stromentgelte/bhv/nenu_bhv_104_117_preisblatt_1_strom_netznutzung_2025_web.pdf
+    2026: https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/stromentgelte/bhv/nenu_bhv_104_119_preisblatt_1_strom_netznutzung_2026_web.pdf
+    2027: https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/stromentgelte/bhv/nenu_bhv_104_120_preisblatt_1_strom_netznutzung_2027_web.pdf
 
 - mastr_number: SNB929881052512
   name: Westfalen Weser Netz GmbH
@@ -629,6 +975,21 @@
     2025: https://www.wsw-netz.de/fileadmin/wsw-netz/Dokumente/durchsuchbar/Stromnetz/Netzzugang/WSW-Netz-S-101_Preisblatt_Strom_2025_01.pdf
     2026: https://www.wsw-netz.de/fileadmin/wsw-netz/Dokumente/durchsuchbar/Stromnetz/Netzzugang/WSW-Netz-S-101_Preisblatt_Strom_2026.pdf
     2027: https://www.wsw-netz.de/fileadmin/wsw-netz/Dokumente/durchsuchbar/Stromnetz/Netzzugang/WSW-Netz-S-101_vorl%C3%A4ufiges_Preisblatt_Strom_2027.pdf
+
+- mastr_number: SNB910956210043
+  name: Überlandwerk Leinetal GmbH
+  price_sheets:
+    2017: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2017-10-12_LiF_NB_Preisblatt_2017.pdf
+    2018: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2017-12-18_LiF_NB_endgueltiges_Preisblatt_2018.pdf
+    2019: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2018-12-21_NNE_Preisblatt_2019.pdf
+    2020: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/NNE_Preisblatt_2020.pdf
+    2021: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2020-12-28_PrO_NNE_Preisblatt_2021.pdf
+    2022: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2021-12-22_PrO_NNE_Preisblatt_2022.pdf
+    2023: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2022-12-21_NNE_Preisblatt_2023.pdf
+    2024: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/Preisblatt_endgueltige_Netzentgelte_2024.pdf
+    2025: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2024-12-27_NNE_Preisblatt_2025_endgueltig.pdf
+    2026: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2025-12-19_NNE_Preisblatt_2026_endgueltig.pdf
+    2027: https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2026-10-13_NNE_Preisblatt_2027_vorlaeufig.pdf
 
 - mastr_number: SNB936940951426
   name: Überlandwerk Rhön GmbH
