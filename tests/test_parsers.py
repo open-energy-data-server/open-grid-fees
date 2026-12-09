@@ -13,6 +13,7 @@ from tests.sheets import (
     BANDS,
     DAILY_POWER_PRICES,
     INCLUDING_TRANSFORMATION,
+    LABEL_OVERLAPS_PRICES,
     LABELS_BELOW,
     NET_AND_GROSS,
     ROWS_WRAPPED,
@@ -94,6 +95,13 @@ def test_consistency_check():
             },
         ),
         (ARTICLE_IDS_DAILY, {5: RlmPrices(11.49, 3.10, 67.24, 0.87)}),
+        (
+            LABEL_OVERLAPS_PRICES,
+            {
+                4: RlmPrices(13.31, 4.24, 107.78, 0.46),
+                5: RlmPrices(15.38, 4.97, 118.71, 0.84),
+            },
+        ),
         (ARTICLE_IDS_UNIT_FIRST, {3: RlmPrices(13.05, 3.97, 104.97, 0.29)}),
         (
             # labels below their rows: "Mittelspannung" belongs to 21,41, not 23,09
@@ -116,6 +124,7 @@ def test_consistency_check():
         "transposed",
         "including_transformation",
         "article_ids_daily",
+        "label_overlaps_prices",
         "article_ids_unit_first",
         "labels_below",
     ],

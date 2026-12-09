@@ -106,3 +106,12 @@ ARTICLE_IDS_UNIT_FIRST = """
  104,97 €/kW/a 1-01-3-003 Jahresleistungspreissystem Hochspannung Jahresbenutzungsdauerstunden >=2500 h/a Leistungspreis €/(kW*Tag) 0,28758904000
   0,29  ct/kWh 1-01-3-004 Jahresleistungspreissystem Hochspannung Jahresbenutzungsdauerstunden >=2500 h/a Arbeitspreis €/kWh 0,00290000000
 """
+
+
+# Leitungspartner: the wrapped label reaches into the column of the first price
+LABEL_OVERLAPS_PRICES = """
+    Hochspannungsnetz
+                    13,31   4,24   107,78  0,46
+    einschl. Umspannung
+    Mittelspannungsnetz 15,38 4,97 118,71  0,84
+"""

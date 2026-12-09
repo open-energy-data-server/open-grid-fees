@@ -23,6 +23,9 @@ VOLTAGE = re.compile(r"\d+(?:,\d+)?\s*(?:/\s*\d+(?:,\d+)?\s*)?kV", re.IGNORECASE
 MAX_LABEL_LENGTH = 60
 # rows of numbers at most this many lines apart belong to the same table
 MAX_ROW_GAP = 4
+# a label may reach this many characters into the column of the first number, as the
+# layout of the text is approximate; text reaching further is running text
+MAX_LABEL_OVERHANG = 8
 
 
 def parse_number(value: str) -> float:
@@ -99,7 +102,8 @@ def text_blocks(lines: list[str], index: int) -> tuple[str, str]:
             if not 0 <= i < len(lines) or numbers(lines[i]):
                 break
             across = lines[i][column - 1 : column + 1] if column else ""
-            if len(across) == 2 and across.isalpha():
+            overhang = len(lines[i].rstrip()) - (column or 0)
+            if len(across) == 2 and across.isalpha() and overhang > MAX_LABEL_OVERHANG:
                 break  # running text across the columns of the numbers, no label
             stripped = lines[i][:column].strip()
             if not stripped:
