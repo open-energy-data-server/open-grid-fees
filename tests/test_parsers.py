@@ -23,6 +23,10 @@ from tests.sheets import (
     "label, level",
     [
         ("Hochspannungsnetz", 3),
+        ("HS/MS", 4),
+        ("MS/NS", 6),
+        ("HöS/HS", 2),
+        ("Mittel-/Niederspannung", 6),
         ("Umspannung Hoch-/Mittelspannung", 4),
         ("Umspannung zur Mittelspannung", 4),
         ("Umspannung in MS", 4),

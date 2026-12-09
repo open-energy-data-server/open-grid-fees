@@ -51,7 +51,12 @@ def voltage_level(text: str) -> int | None:
     hoch = re.search(r"hochsp|hoch-|\bhs\b", t)
     mittel = re.search(r"mittelsp|mittel-|\bms\b|\bmsp\b|\(m\)", t)
     nieder = re.search(r"niedersp|\bns\b|\bnsp\b|\(n\)|\(mn\)", t)
-    transformation = "umspann" in t or re.search(r"\busp\b|\(mn\)", t)
+    # "HS/MS", "Hoch-/Mittelspannung": the transformation between two levels
+    pair = re.search(
+        r"(\bh(ö|oe)s|\bhs|\bms|hoch-?|mittel-?)\s*/\s*(hs\b|ms\b|ns\b|mittel|nieder)",
+        t,
+    )
+    transformation = "umspann" in t or pair or re.search(r"\busp\b|\(mn\)", t)
 
     if transformation and "einschl" in t:
         # "Mittelspannung einschl. Umspannung" is the transformation below the level
