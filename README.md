@@ -68,7 +68,7 @@ The 20 DSOs that are the main DSO of the most postcodes (MaStR export of 9 Decem
 | 6 | E.DIS Netz GmbH | 241 | 3.0 % | 36.2 % | site blocks automated downloads (Cloudflare) |
 | 7 | LEW Verteilnetz GmbH | 238 | 2.9 % | 39.1 % | site blocks automated downloads (Cloudflare) |
 | 8 | Avacon Netz GmbH | 215 | 2.6 % | 41.7 % | listed, download blocked (Cloudflare) |
-| 9 | EWE NETZ GmbH | 211 | 2.6 % | 44.3 % | open: the known URL was moved |
+| 9 | EWE NETZ GmbH | 211 | 2.6 % | 44.3 % | read, 4 voltage levels |
 | 10 | N-ERGIE Netz GmbH | 209 | 2.6 % | 46.9 % | open: links only in JavaScript |
 | 11 | Stromnetz Berlin GmbH | 190 | 2.3 % | 49.2 % | read, 5 voltage levels |
 | 12 | EAM Netz GmbH | 177 | 2.2 % | 51.4 % | read, 4 voltage levels |
@@ -77,7 +77,7 @@ The 20 DSOs that are the main DSO of the most postcodes (MaStR export of 9 Decem
 | 15 | TEN Thüringer Energienetze GmbH & Co. KG | 135 | 1.7 % | 57.1 % | read, 5 voltage levels |
 | 16 | Hamburger Energienetze GmbH | 98 | 1.2 % | 58.3 % | open |
 | 17 | Netze ODR GmbH | 91 | 1.1 % | 59.4 % | read, 4 voltage levels |
-| 18 | Westfalen Weser Netz GmbH | 90 | 1.1 % | 60.5 % | open |
+| 18 | Westfalen Weser Netz GmbH | 90 | 1.1 % | 60.5 % | open (2027 read, 5 voltage levels) |
 | 19 | RheinNetz GmbH | 86 | 1.1 % | 61.5 % | read, 5 voltage levels |
 | 20 | naturenergie netze GmbH | 83 | 1.0 % | 62.5 % | read, 5 voltage levels |
 
