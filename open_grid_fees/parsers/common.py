@@ -1,0 +1,181 @@
+# SPDX-FileCopyrightText: Open Grid Fees Contributors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Helpers to read numbers and voltage levels from the lines of a price sheet."""
+
+import re
+
+VOLTAGE_LEVELS = {
+    1: "HöS",
+    2: "HöS/HS",
+    3: "HS",
+    4: "HS/MS",
+    5: "MS",
+    6: "MS/NS",
+    7: "NS",
+}
+
+# a decimal number in German notation, e.g. 1.234,56 or 0,05167123
+NUMBER = re.compile(r"(?<![\d.,])\d{1,3}(?:\.\d{3})*,\d+(?![\d,])")
+# voltages and transformer ratios such as 0,4 kV or 110/20 kV, which are no prices
+VOLTAGE = re.compile(r"\d+(?:,\d+)?\s*(?:/\s*\d+(?:,\d+)?\s*)?kV", re.IGNORECASE)
+# labels wrapped around a row of numbers are short, longer lines are running text
+MAX_LABEL_LENGTH = 60
+# rows of numbers at most this many lines apart belong to the same table
+MAX_ROW_GAP = 4
+
+
+def parse_number(value: str) -> float:
+    """Converts a German decimal number like 1.234,56 to float."""
+    return float(value.replace(".", "").replace(",", "."))
+
+
+def numbers(line: str) -> list[float]:
+    """Returns the decimal numbers of a line, ignoring voltages like 0,4 kV."""
+    return [parse_number(n) for n in NUMBER.findall(VOLTAGE.sub(" ", line))]
+
+
+def label(line: str) -> str:
+    """Returns the text of a line without numbers and voltages."""
+    return " ".join(NUMBER.sub(" ", VOLTAGE.sub(" ", line)).split())
+
+
+def voltage_level(text: str) -> int | None:
+    """Returns the voltage level (1 = HöS ... 7 = NS) named in a row label, if any.
+
+    A transformation level without the levels it connects ("Umspannung") is ambiguous
+    and returns None.
+    """
+    t = re.sub(r"(\w)- (\w)", r"\1\2", text.lower())  # "Mittelspan- nung"
+    hoechst = re.search(r"h(ö|oe)chstsp|\bh(ö|oe)s\b", t)
+    hoch = re.search(r"hochsp|hoch-|\bhs\b", t)
+    mittel = re.search(r"mittelsp|mittel-|\bms\b|\bmsp\b|\(m\)", t)
+    nieder = re.search(r"niedersp|\bns\b|\bnsp\b|\(n\)|\(mn\)", t)
+    transformation = "umspann" in t or re.search(r"\busp\b|\(mn\)", t)
+
+    if transformation and "einschl" in t:
+        # "Mittelspannung einschl. Umspannung" is the transformation below the level
+        for level, found in ((1, hoechst), (3, hoch), (5, mittel)):
+            if found:
+                return level + 1
+        return None
+    if transformation:
+        if hoechst:
+            return 2
+        if hoch:
+            return 4
+        if nieder:
+            return 6
+        if mittel:  # "Umspannung zur Mittelspannung", "Umspannung in MS"
+            return 4
+        return None
+    for level, found in ((1, hoechst), (3, hoch), (5, mittel), (7, nieder)):
+        if found:
+            return level
+    return None
+
+
+def text_blocks(lines: list[str], index: int) -> tuple[str, str]:
+    """Returns the text lines directly above and below a row of numbers, at most two
+    each, which hold the label if it is wrapped around the numbers.
+
+    The lines are cut where the numbers of the row begin, so that text beside the
+    table (e.g. a letterhead) is not taken for the label. A single empty line is
+    skipped.
+    """
+    blanked = VOLTAGE.sub(lambda match: " " * len(match[0]), lines[index])
+    first_number = NUMBER.search(blanked)
+    column = first_number.start() if first_number else None
+
+    def block(indices: range) -> list[str]:
+        found: list[str] = []
+        empty = 0
+        for i in indices:
+            if not 0 <= i < len(lines) or numbers(lines[i]):
+                break
+            across = lines[i][column - 1 : column + 1] if column else ""
+            if len(across) == 2 and across.isalpha():
+                break  # running text across the columns of the numbers, no label
+            stripped = lines[i][:column].strip()
+            if not stripped:
+                empty += 1
+                if empty > 1:
+                    break
+                continue
+            if len(stripped) > MAX_LABEL_LENGTH:
+                break
+            found.append(label(stripped))
+            if len(found) == 2:
+                break
+        return found
+
+    above = block(range(index - 1, index - 4, -1))
+    below = block(range(index + 1, index + 4))
+    return " ".join(reversed(above)), " ".join(below)
+
+
+def label_sides(lines: list[str], rows: list[int]) -> dict[int, str | None]:
+    """Returns for each row of numbers whether the labels of its table stand above
+    or below the rows, or None if this is unclear.
+
+    Rows less than MAX_ROW_GAP lines apart form a table. If a row has a label line
+    above and one below, either may be its own. A row with a label on one side only,
+    e.g. the first or last of the table, shows which side the labels are on.
+    """
+    sides: dict[int, str | None] = {}
+    tables: list[list[int]] = []
+    for row in rows:
+        if tables and row - tables[-1][-1] <= MAX_ROW_GAP:
+            tables[-1].append(row)
+        else:
+            tables.append([row])
+    for table in tables:
+        found = set()
+        for row in table:
+            if voltage_level(label(lines[row])) is not None:
+                continue
+            above, below = (
+                voltage_level(t) is not None for t in text_blocks(lines, row)
+            )
+            if above != below:
+                found.add("above" if above else "below")
+        side = found.pop() if len(found) == 1 else None
+        sides.update(dict.fromkeys(table, side))
+    return sides
+
+
+def row_level(
+    lines: list[str], index: int, previous: int | None, side: str | None = None
+) -> int | None:
+    """Returns the voltage level of the row of numbers at index.
+
+    The label is taken from the row itself or, if it is wrapped, from the lines
+    around it. previous is the level of the row before, which resolves a bare
+    "Umspannung" to the transformation below it. side tells whether the labels of
+    the table stand "above" or "below" their rows (see label_sides); without it, a
+    row between two labels of different levels has no level.
+    """
+    own = label(lines[index])
+    if (level := voltage_level(own)) is not None:
+        return level
+    above, below = text_blocks(lines, index)
+    if "umspann" in own.lower():
+        # "Umspannung 8,13 ..." followed by "Mittel-/ Niederspannung"
+        if (level := voltage_level(f"{own} {below}")) is not None:
+            return level
+    wrapped = (
+        below.lower().startswith(("einschl", "(", "in "))
+        or above.rstrip().endswith("/")
+        or voltage_level(above) is None
+    )
+    if wrapped and (level := voltage_level(f"{above} {below}")) is not None:
+        return level
+    level_above, level_below = voltage_level(above), voltage_level(below)
+    if None not in (level_above, level_below) and level_above != level_below:
+        return {"above": level_above, "below": level_below}.get(side)
+    for level in (level_above, level_below):
+        if level is not None:
+            return level
+    if "umspann" in f"{own} {above} {below}".lower() and previous in (1, 3, 5):
+        return previous + 1
+    return None

@@ -1,0 +1,127 @@
+# SPDX-FileCopyrightText: Open Grid Fees Contributors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+import pytest
+from open_grid_fees.parsers.common import voltage_level
+from open_grid_fees.parsers.rlm import RlmPrices, parse_rlm_prices
+
+from tests.sheets import (
+    ARTICLE_IDS,
+    BANDS,
+    DAILY_POWER_PRICES,
+    INCLUDING_TRANSFORMATION,
+    LABELS_BELOW,
+    NET_AND_GROSS,
+    ROWS_WRAPPED,
+    TRANSPOSED,
+)
+
+
+@pytest.mark.parametrize(
+    "label, level",
+    [
+        ("Hochspannungsnetz", 3),
+        ("Umspannung Hoch-/Mittelspannung", 4),
+        ("Umspannung zur Mittelspannung", 4),
+        ("Umspannung in MS", 4),
+        ("Mittelspannungsnetz (M)", 5),
+        ("Umspannung Mittel-/ Niederspannung", 6),
+        ("Umspannung (MN)", 6),
+        ("Umspannung (MSP/NSP)", 6),
+        ("Umspannung Mittel-/Niederspan- nung", 6),
+        ("Mittelspannung einschl. Umspannung", 6),
+        ("Niederspannung (NS)", 7),
+        ("Umspannung", None),
+        ("Leistungspreis", None),
+    ],
+)
+def test_voltage_level(label, level):
+    assert voltage_level(label) == level
+
+
+def test_consistency_check():
+    # Netze ODR 2026, Mittelspannungsnetz: 195.26 and 195.45 EUR/kW at 2,500 h
+    assert RlmPrices(15.26, 7.20, 151.45, 1.76).is_consistent()
+    # power and energy price swapped
+    assert not RlmPrices(7.20, 15.26, 1.76, 151.45).is_consistent()
+    # a monthly instead of the annual power price
+    assert not RlmPrices(15.26, 7.20, 25.24, 1.76).is_consistent()
+
+
+@pytest.mark.parametrize(
+    "sheet, expected",
+    [
+        (
+            ROWS_WRAPPED,
+            {
+                3: RlmPrices(5.13, 5.21, 134.04, 0.05),
+                4: RlmPrices(10.11, 5.79, 134.23, 0.82),
+                5: RlmPrices(10.96, 6.46, 134.52, 1.52),
+            },
+        ),
+        (
+            NET_AND_GROSS,
+            {
+                5: RlmPrices(32.88, 3.11, 89.31, 0.86),
+                6: RlmPrices(39.25, 5.76, 178.20, 0.21),
+                7: RlmPrices(72.54, 5.16, 137.33, 2.57),
+            },
+        ),
+        (DAILY_POWER_PRICES, {3: RlmPrices(5.58, 4.94, 117.09, 0.48)}),
+        (ARTICLE_IDS, {3: RlmPrices(17.30, 4.80, 129.15, 0.32)}),
+        (
+            BANDS,
+            {
+                5: RlmPrices(26.66, 5.22, 143.72, 0.53),
+                6: RlmPrices(27.87, 6.14, 161.21, 0.81),
+            },
+        ),
+        (TRANSPOSED, {4: RlmPrices(8.40, 4.48, 101.41, 0.76)}),
+        (
+            INCLUDING_TRANSFORMATION,
+            {
+                4: RlmPrices(14.92, 4.12, 105.36, 0.50),
+                5: RlmPrices(16.80, 4.63, 118.34, 0.57),
+                6: RlmPrices(18.36, 5.05, 129.16, 0.62),
+                7: RlmPrices(30.46, 5.70, 140.53, 1.29),
+            },
+        ),
+        (
+            # labels below their rows: "Mittelspannung" belongs to 21,41, not 23,09
+            LABELS_BELOW,
+            {
+                3: RlmPrices(12.34, 3.17, 79.01, 0.51),
+                4: RlmPrices(14.67, 3.58, 87.15, 0.68),
+                5: RlmPrices(21.41, 4.56, 103.84, 1.26),
+                6: RlmPrices(23.09, 5.82, 143.67, 1.00),
+                7: RlmPrices(33.36, 7.40, 172.43, 1.84),
+            },
+        ),
+    ],
+    ids=[
+        "rows_wrapped",
+        "net_and_gross",
+        "daily",
+        "article_ids",
+        "bands",
+        "transposed",
+        "including_transformation",
+        "labels_below",
+    ],
+)
+def test_parse_rlm_prices(sheet, expected):
+    assert parse_rlm_prices(sheet) == expected
+
+
+def test_inconsistent_rows_are_dropped():
+    sheet = "  Mittelspannung  10,96  6,46  13,45  1,52\n"
+    assert parse_rlm_prices(sheet) == {}
+
+
+def test_levels_with_the_same_prices_are_dropped():
+    sheet = (
+        "  Mittelspannung  10,96  6,46  134,52  1,52\n"
+        "  Niederspannung  10,96  6,46  134,52  1,52\n"
+    )
+    assert parse_rlm_prices(sheet) == {}

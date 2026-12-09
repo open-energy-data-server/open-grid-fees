@@ -1,0 +1,225 @@
+# SPDX-FileCopyrightText: Open Grid Fees Contributors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Grid fees for consumers with load profile metering (RLM, "registrierende
+Leistungsmessung").
+
+For each voltage level the price sheets state an annual power price (EUR/kW) and an
+energy price (ct/kWh), for an annual utilisation time below and from 2,500 h
+(§ 16 and Anlage 4 StromNEV). Both price pairs must cost the same at 2,500 h, which
+lets every reading be checked.
+"""
+
+import logging
+import re
+from collections.abc import Callable
+from dataclasses import dataclass
+
+from open_grid_fees.parsers.common import (
+    label_sides,
+    numbers,
+    row_level,
+    voltage_level,
+)
+
+log = logging.getLogger(__name__)
+
+# annual utilisation time in h at which both price pairs must cost the same
+UTILISATION_LIMIT = 2500
+# rounding the four prices to 2 decimals moves the costs at 2,500 h by up to ~0.3 EUR/kW
+TOLERANCE_EUR_PER_KW = 0.5
+TOLERANCE_SHARE = 0.005
+# power prices per day (EUR/kW/d) are below this, annual ones above
+MAX_DAILY_POWER_PRICE = 2
+
+# standardised article numbers of the grid fees: 1-01-<voltage level>-<price>
+ARTICLE_ID = re.compile(r"\b1-01-([1-7])-00([1-4])\b")
+BAND_LOW = re.compile(r"(<|≤|kleiner|bis)\s*2\.?500")
+BAND_HIGH = re.compile(r"(>|≥|>=|größer|ab|über)\s*=?\s*2\.?500")
+
+
+@dataclass(frozen=True)
+class RlmPrices:
+    """Grid fees of one voltage level for consumers with load profile metering."""
+
+    power_price_below_eur_per_kw: float
+    energy_price_below_ct_per_kwh: float
+    power_price_from_eur_per_kw: float
+    energy_price_from_ct_per_kwh: float
+
+    def is_consistent(self) -> bool:
+        """Checks Anlage 4 StromNEV: both price pairs cost the same at 2,500 h, the
+        power price rises and the energy price falls from 2,500 h."""
+        hours = UTILISATION_LIMIT / 100  # ct/kWh * h -> EUR/kW
+        below = (
+            self.power_price_below_eur_per_kw
+            + self.energy_price_below_ct_per_kwh * hours
+        )
+        from_limit = (
+            self.power_price_from_eur_per_kw + self.energy_price_from_ct_per_kwh * hours
+        )
+        tolerance = max(TOLERANCE_EUR_PER_KW, TOLERANCE_SHARE * below)
+        return (
+            abs(below - from_limit) <= tolerance
+            and self.power_price_below_eur_per_kw < self.power_price_from_eur_per_kw
+            and self.energy_price_below_ct_per_kwh > self.energy_price_from_ct_per_kwh
+        )
+
+
+def _candidates(values: list[float]) -> list[RlmPrices]:
+    """Returns the readings of a row of prices that the sheets use: four columns
+    (power, energy, power, energy), gross prices after each net price, or daily
+    instead of annual power prices."""
+    readings = [RlmPrices(*values[i : i + 4]) for i in range(len(values) - 3)]
+    if len(values) >= 8:
+        readings.append(RlmPrices(*values[0:8:2]))
+    for reading in list(readings):
+        if reading.power_price_from_eur_per_kw < MAX_DAILY_POWER_PRICE:
+            readings.append(
+                RlmPrices(
+                    round(reading.power_price_below_eur_per_kw * 365, 2),
+                    reading.energy_price_below_ct_per_kwh,
+                    round(reading.power_price_from_eur_per_kw * 365, 2),
+                    reading.energy_price_from_ct_per_kwh,
+                )
+            )
+    return readings
+
+
+def parse_article_ids(lines: list[str]) -> dict[int, RlmPrices]:
+    """Reads sheets that list each price with its article number, e.g.
+    "1-01-5-001 ... Leistungspreis 18,86 €/kW/a" (001/003: power price below/from
+    2,500 h, 002/004: energy price). The first number after the article number is
+    taken, which is the net price if gross prices follow."""
+    prices: dict[int, dict[int, float]] = {}
+    for line in lines:
+        match = ARTICLE_ID.search(line)
+        if not match:
+            continue
+        values = numbers(line[match.end() :])
+        if values:
+            level, position = int(match.group(1)), int(match.group(2))
+            prices.setdefault(level, {}).setdefault(position, values[0])
+    return {
+        level: RlmPrices(p[1], p[2], p[3], p[4])
+        for level, p in prices.items()
+        if len(p) == 4
+    }
+
+
+def parse_rows(lines: list[str]) -> dict[int, RlmPrices]:
+    """Reads tables with one row per voltage level and the four prices in columns."""
+    readings = {}
+    for i, line in enumerate(lines):
+        values = numbers(line)
+        if len(values) < 4:
+            continue
+        reading = next((c for c in _candidates(values) if c.is_consistent()), None)
+        if reading is not None:
+            readings[i] = reading
+    sides = label_sides(lines, list(readings))
+    prices: dict[int, RlmPrices] = {}
+    previous = None
+    for i, reading in readings.items():
+        level = row_level(lines, i, previous, sides[i])
+        if level is not None:
+            prices.setdefault(level, reading)
+            previous = level
+    return prices
+
+
+def parse_bands(lines: list[str]) -> dict[int, RlmPrices]:
+    """Reads tables with one row per voltage level and band of utilisation time and
+    the power and the energy price in columns, e.g. one table below and one from
+    2,500 h."""
+    rows: dict[int, tuple[str, list[float]]] = {}
+    band = None
+    for i, line in enumerate(lines):
+        below, from_limit = BAND_LOW.search(line), BAND_HIGH.search(line)
+        if below and not from_limit:
+            band = "below"
+        elif from_limit and not below:
+            band = "from"
+        elif below and from_limit:
+            band = None  # header of a table with both bands
+        values = numbers(line)
+        if band is not None and len(values) == 2:
+            rows[i] = (band, values)
+    sides = label_sides(lines, list(rows))
+    pairs: dict[tuple[int, str], tuple[float, float]] = {}
+    previous = None
+    for i, (band, values) in rows.items():
+        level = row_level(lines, i, previous, sides[i])
+        if level is not None:
+            pairs.setdefault((level, band), (values[0], values[1]))
+            previous = level
+    return {
+        level: RlmPrices(power, energy, *pairs[(level, "from")])
+        for (level, band), (power, energy) in pairs.items()
+        if band == "below" and (level, "from") in pairs
+    }
+
+
+def parse_transposed(lines: list[str]) -> dict[int, RlmPrices]:
+    """Reads tables with a block per voltage level, a row for the energy and one for
+    the power price, and the bands in columns (net and gross, or net only)."""
+    prices: dict[int, RlmPrices] = {}
+    level = None
+    rows: dict[str, list[float]] = {}
+    for line in lines:
+        values = numbers(line)
+        if not values:
+            if (found := voltage_level(line)) is not None:
+                level, rows = found, {}
+            continue
+        if level is None or level in prices:
+            continue
+        lower = line.lower()
+        if "arbeitspreis" in lower:
+            rows["energy"] = values
+        elif "leistungspreis" in lower:
+            rows["power"] = values
+        if "energy" in rows and "power" in rows:
+            energy, power = rows["energy"], rows["power"]
+            for step in (2, 1):  # net and gross columns, or net columns only
+                if len(energy) > step and len(power) > step:
+                    reading = RlmPrices(power[0], energy[0], power[step], energy[step])
+                    if reading.is_consistent():
+                        prices[level] = reading
+                        break
+    return prices
+
+
+PARSERS: tuple[Callable[[list[str]], dict[int, RlmPrices]], ...] = (
+    parse_article_ids,
+    parse_rows,
+    parse_bands,
+    parse_transposed,
+)
+
+
+def parse_rlm_prices(sheet_text: str) -> dict[int, RlmPrices]:
+    """Returns the consistent RLM prices of each voltage level found in a price sheet.
+
+    Each parser reads one layout and only consistent readings are used. A level is
+    dropped if the parsers disagree on its prices, and levels with the same prices
+    are dropped, as at least one of them is labelled wrongly.
+    """
+    lines = sheet_text.splitlines()
+    readings: dict[int, set[RlmPrices]] = {}
+    for parser in PARSERS:
+        for level, reading in parser(lines).items():
+            if reading.is_consistent():
+                readings.setdefault(level, set()).add(reading)
+    prices = {}
+    for level, found in readings.items():
+        if len(found) == 1:
+            prices[level] = found.pop()
+        else:
+            log.warning("parsers disagree on voltage level %s: %s", level, found)
+    values = list(prices.values())
+    for level, reading in list(prices.items()):
+        if values.count(reading) > 1:
+            log.warning("same prices for several voltage levels: %s", reading)
+            del prices[level]
+    return dict(sorted(prices.items()))
