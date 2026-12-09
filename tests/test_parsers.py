@@ -29,6 +29,7 @@ from tests.sheets import (
         ("MS/NS", 6),
         ("HöS/HS", 2),
         ("Mittel-/Niederspannung", 6),
+        ("Umspannung Höchst-/Hochspannung", 2),
         ("Umspannung Hoch-/Mittelspannung", 4),
         ("Umspannung zur Mittelspannung", 4),
         ("Umspannung in MS", 4),

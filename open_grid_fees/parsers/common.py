@@ -50,7 +50,7 @@ def voltage_level(text: str) -> int | None:
     and returns None.
     """
     t = re.sub(r"(\w)- (\w)", r"\1\2", text.lower())  # "Mittelspan- nung"
-    hoechst = re.search(r"h(ö|oe)chstsp|\bh(ö|oe)s\b", t)
+    hoechst = re.search(r"h(ö|oe)chst(sp|-)|\bh(ö|oe)s\b", t)
     hoch = re.search(r"hochsp|hoch-|\bhs\b", t)
     mittel = re.search(r"mittelsp|mittel-|\bms\b|\bmsp\b|\(m\)", t)
     nieder = re.search(r"niedersp|\bns\b|\bnsp\b|\(n\)|\(mn\)", t)
