@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: Open Grid Fees Contributors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Reading and writing the CSV files of the dataset."""
+
+import csv
+from collections.abc import Iterable
+from pathlib import Path
+
+
+def read_csv(path: Path) -> list[dict[str, str]]:
+    """Returns the rows of a CSV file, or no rows if it does not exist."""
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+
+def write_csv(path: Path, columns: list[str], rows: Iterable[dict]) -> None:
+    """Writes rows with the given columns, with Unix line endings so that the files
+    give clean diffs in git."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, columns, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
