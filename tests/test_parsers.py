@@ -11,6 +11,7 @@ from tests.sheets import (
     ARTICLE_IDS_DAILY,
     ARTICLE_IDS_UNIT_FIRST,
     BANDS,
+    BANDS_DAILY,
     DAILY_POWER_PRICES,
     INCLUDING_TRANSFORMATION,
     LABEL_OVERLAPS_PRICES,
@@ -28,8 +29,8 @@ from tests.sheets import (
         ("HS/MS", 4),
         ("MS/NS", 6),
         ("HöS/HS", 2),
-        ("Mittel-/Niederspannung", 6),
         ("Umspannung Höchst-/Hochspannung", 2),
+        ("Mittel-/Niederspannung", 6),
         ("Umspannung Hoch-/Mittelspannung", 4),
         ("Umspannung zur Mittelspannung", 4),
         ("Umspannung in MS", 4),
@@ -115,6 +116,17 @@ def test_consistency_check():
                 7: RlmPrices(33.36, 7.40, 172.43, 1.84),
             },
         ),
+        (
+            BANDS_DAILY,
+            {
+                2: RlmPrices(17.18, 2.81, 76.70, 0.43),
+                3: RlmPrices(24.11, 2.79, 66.99, 1.07),
+                4: RlmPrices(28.15, 1.92, 31.77, 1.78),
+                5: RlmPrices(31.30, 3.15, 45.13, 2.59),
+                6: RlmPrices(22.95, 6.30, 121.42, 2.36),
+                7: RlmPrices(32.91, 7.04, 53.56, 6.22),
+            },
+        ),
     ],
     ids=[
         "rows_wrapped",
@@ -128,6 +140,7 @@ def test_consistency_check():
         "label_overlaps_prices",
         "article_ids_unit_first",
         "labels_below",
+        "bands_daily",
     ],
 )
 def test_parse_rlm_prices(sheet, expected):

@@ -149,10 +149,16 @@ def parse_rows(lines: list[str]) -> dict[int, RlmPrices]:
     return prices
 
 
+def is_daily(annual: float, daily: float) -> bool:
+    """Tells whether daily is the annual price per day (rounded to cents)."""
+    return abs(daily * 365 - annual) <= 0.01
+
+
 def parse_bands(lines: list[str]) -> dict[int, RlmPrices]:
     """Reads tables with one row per voltage level and band of utilisation time and
     the power and the energy price in columns, e.g. one table below and one from
-    2,500 h."""
+    2,500 h. A column with the power price per day next to the annual one is
+    skipped."""
     rows: dict[int, tuple[str, list[float]]] = {}
     band = None
     for i, line in enumerate(lines):
@@ -164,6 +170,8 @@ def parse_bands(lines: list[str]) -> dict[int, RlmPrices]:
         elif below and from_limit:
             band = None  # header of a table with both bands
         values = numbers(line)
+        if len(values) == 3 and is_daily(values[0], values[1]):
+            values = [values[0], values[2]]  # annual, daily power price, energy price
         if band is not None and len(values) == 2:
             rows[i] = (band, values)
     sides = label_sides(lines, list(rows))

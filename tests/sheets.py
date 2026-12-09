@@ -239,3 +239,26 @@ SLP_NO_BASE_PRICE = """
            Lastgangmessung
            Speicherheizung 2 3          -         -       10,03     11,94
 """
+
+
+# Hamburger Energienetze: annual and daily power prices side by side
+BANDS_DAILY = """
+      Benutzungsdauer < 2.500 h/a Jahresleistungspreis Tagesleistungspreis Arbeitspreis
+      Entnahmespannungsebene         (informatorisch) (abrechnungsrelevant) (abrechnungsrelevant)
+      Umspannung Höchst-/Hochspannung** 17,18 €/(kW*a) 0,04706849 €/(kW*d) 2,81 ct/kWh
+      Hochspannung                   24,11 €/(kW*a) 0,06605479 €/(kW*d) 2,79 ct/kWh
+      Umspannung Hoch-/Mittelspannung 28,15 €/(kW*a) 0,07712329 €/(kW*d) 1,92 ct/kWh
+      Mittelspannung                 31,30 €/(kW*a) 0,08575342 €/(kW*d) 3,15 ct/kWh
+      Umspannung Mittel-/Niederspannung 22,95 €/(kW*a) 0,06287671 €/(kW*d) 6,30 ct/kWh
+      Niederspannung                 32,91 €/(kW*a) 0,09016438 €/(kW*d) 7,04 ct/kWh
+      ** Entgelt des vorgel. Übertragungsnetzbetreibers 50Hertz Transmission GmbH
+      Benutzungsdauer ≥ 2.500 h/a Jahresleistungspreis Tagesleistungspreis Arbeitspreis
+      Entnahmespannungsebene         (informatorisch) (abrechnungsrelevant) (abrechnungsrelevant)
+      Umspannung Höchst-/Hochspannung** 76,70 €/(kW*a) 0,21013699 €/(kW*d) 0,43 ct/kWh
+      Hochspannung                   66,99 €/(kW*a) 0,18353425 €/(kW*d) 1,07 ct/kWh
+      Umspannung Hoch-/Mittelspannung 31,77 €/(kW*a) 0,08704110 €/(kW*d) 1,78 ct/kWh
+      Mittelspannung                 45,13 €/(kW*a) 0,12364384 €/(kW*d) 2,59 ct/kWh
+      Umspannung Mittel-/Niederspannung 121,42 €/(kW*a) 0,33265753 €/(kW*d) 2,36 ct/kWh
+      Niederspannung                 53,56 €/(kW*a) 0,14673973 €/(kW*d) 6,22 ct/kWh
+      ** Entgelt des vorgel. Übertragungsnetzbetreibers 50Hertz Transmission GmbH
+"""
