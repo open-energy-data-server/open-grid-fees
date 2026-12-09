@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: Open Grid Fees Contributors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+import pytest
+from open_grid_fees import dataset
+
+from tests.sheets import ROWS_WRAPPED
+
+
+def _sheet(number="SNB916123648602", year="2026", sha256="abc", levels=""):
+    return {
+        "operator_mastr_number": number,
+        "operator_name": "Netze Duisburg GmbH",
+        "year": year,
+        "url": "https://x/2026.pdf",
+        "sha256": sha256,
+        "fetched_at": "2026-12-09T10:00:00+00:00",
+        "fetch_error": "",
+        "levels": levels,
+    }
+
+
+@pytest.fixture
+def cache(tmp_path, monkeypatch):
+    # the cached test "PDFs" hold the text of the sheet
+    monkeypatch.setattr(dataset, "pdf_text", lambda content: content.decode())
+    (tmp_path / "abc.pdf").write_text(ROWS_WRAPPED)
+    (tmp_path / "gas.pdf").write_text("Preisblatt Gas")
+    return tmp_path
+
+
+def test_build_fees_writes_one_row_per_price(cache):
+    fees, sheets = dataset.build_fees([_sheet()], cache)
+    assert sheets[0]["levels"] == "3"
+    assert len(fees) == 3 * 4
+    medium = [f for f in fees if f["voltage_level_name"] == "MS"]
+    assert {
+        (f["component"], f["utilisation"], f["unit"], f["value"]) for f in medium
+    } == {
+        ("power_price", "below_2500h", "EUR/kW/a", 10.96),
+        ("energy_price", "below_2500h", "ct/kWh", 6.46),
+        ("power_price", "from_2500h", "EUR/kW/a", 134.52),
+        ("energy_price", "from_2500h", "ct/kWh", 1.52),
+    }
+
+
+def test_unreadable_and_missing_sheets(cache):
+    fees, sheets = dataset.build_fees(
+        [_sheet(sha256="gas"), _sheet(number="SNB940437318166", sha256="")], cache
+    )
+    assert fees == []
+    assert [s["levels"] for s in sheets] == ["0", ""]
+
+
+POSTCODES = [
+    {
+        "zip_code": "47051",
+        "operator_mastr_number": "SNB916123648602",
+        "main_operator": "1",
+    },
+    {
+        "zip_code": "47051",
+        "operator_mastr_number": "SNB940437318166",
+        "main_operator": "0",
+    },
+    {
+        "zip_code": "41061",
+        "operator_mastr_number": "SNB940437318166",
+        "main_operator": "1",
+    },
+]
+
+
+def test_coverage_counts_the_main_operators():
+    sheets = [_sheet(levels="3"), _sheet(number="SNB940437318166", levels="0")]
+    assert dataset.coverage(POSTCODES, sheets) == [
+        {"year": "2026", "operators": 1, "zip_codes": 1, "zip_code_share": 0.5}
+    ]
+
+
+def test_ranking_states_the_sheet():
+    operators = [
+        {
+            "operator_mastr_number": "SNB940437318166",
+            "name": "NEW Netz GmbH",
+            "main_zip_codes": "2",
+            "main_zip_code_share": "0.2",
+        },
+        {
+            "operator_mastr_number": "SNB916123648602",
+            "name": "Netze Duisburg GmbH",
+            "main_zip_codes": "3",
+            "main_zip_code_share": "0.3",
+        },
+    ]
+    rows = dataset.ranking(operators, [_sheet(levels="5")], 2026, top=2)
+    assert [r["operator"] for r in rows] == ["Netze Duisburg GmbH", "NEW Netz GmbH"]
+    assert [r["status"] for r in rows] == ["5 voltage levels", "no sheet listed"]
+    assert rows[1]["cumulative"] == pytest.approx(0.5)
