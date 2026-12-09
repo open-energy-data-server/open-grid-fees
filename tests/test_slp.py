@@ -10,6 +10,7 @@ from tests.sheets import (
     SLP_ARTICLE_IDS,
     SLP_ARTICLE_IDS_DAILY,
     SLP_BASE_AMOUNT,
+    SLP_CONSUMPTION_BANDS,
     SLP_ENERGY_FIRST,
     SLP_NET_AND_GROSS,
     SLP_NO_BASE_PRICE,
@@ -100,3 +101,7 @@ def test_parsers_disagree():
 )
 def test_is_gross(net, gross, expected):
     assert is_gross(net, gross) is expected
+
+
+def test_prices_graded_by_consumption_are_no_standard_tariff():
+    assert parse_slp_prices(SLP_CONSUMPTION_BANDS) is None

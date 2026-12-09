@@ -288,3 +288,15 @@ SLP_ANNUAL_BASE_PRICE = """
       2  Netzentgeltreduzierung beim Betrieb steuerbarer Verbrauchseinrichtungen gem. § 14a EnWG
          Pauschale Entgeltreduzierung je Marktlokation 130,75 EUR/Jahr 155,59 EUR/Jahr
 """
+
+
+# Dessauer Stromversorgung 2024: prices graded by consumption, no standard tariff
+SLP_CONSUMPTION_BANDS = """
+      Jahresverbrauchsmenge        Grundpreise            Arbeitspreise
+      ab          bis       Nettopreise Bruttopreise Nettopreise Bruttopreise
+      kWh          kWh             in € pro Jahr          in ct pro kWh
+      0          2.000        11,17       13,29     3,0868       3,67
+
+      2.001       10.000       34,96       41,60     1,8975       2,26
+      10.001       25.000       47,86       56,95     1,7684       2,10
+"""

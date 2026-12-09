@@ -64,6 +64,11 @@ SPECIAL = re.compile(
     re.I,
 )
 
+# a row of a tariff graded by consumption, e.g. "0 2.000" (kWh), is no standard tariff
+CONSUMPTION_BAND = re.compile(
+    r"(ab\s+)?\d[\d.]*\s*(-|–|bis)?\s*\d[\d.]*(\s*kwh)?", re.I
+)
+
 
 @dataclass(frozen=True)
 class SlpPrices:
@@ -113,6 +118,8 @@ def is_special(lines: list[str], index: int) -> bool:
     """Tells whether the row at index names a special tariff. A row without a label
     of its own is labelled by the lines around it."""
     text = label(lines[index])
+    if CONSUMPTION_BAND.fullmatch(text):
+        return True
     if not text:
         above, below = text_blocks(lines, index)
         text = f"{above} {below}"
