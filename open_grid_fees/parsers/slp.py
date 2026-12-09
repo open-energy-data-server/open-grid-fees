@@ -50,7 +50,7 @@ MAX_PRICE_ROW_GAP = 4
 ARTICLE_ID = re.compile(r"\b1-02-0-00([12])\b")
 DAILY = re.compile(r"(€|EUR)\s*/\s*(Tag|d)\b", re.I)
 EUR_PER_KWH = re.compile(r"(€|EUR)\s*/\s*kWh", re.I)
-BASE = re.compile(r"grund(-?\s*preis|-)", re.I)
+BASE = re.compile(r"grund(-?\s*preis|betrag|-)", re.I)
 ENERGY = re.compile(r"arbeits(-?\s*preis|-)", re.I)
 # an empty cell, e.g. no base price
 EMPTY_CELL = re.compile(r"(?<!\S)[-–—─](?!\S)")

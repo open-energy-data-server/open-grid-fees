@@ -262,3 +262,16 @@ BANDS_DAILY = """
       Niederspannung                 53,56 €/(kW*a) 0,14673973 €/(kW*d) 6,22 ct/kWh
       ** Entgelt des vorgel. Übertragungsnetzbetreibers 50Hertz Transmission GmbH
 """
+
+
+# N-ERGIE: "Grundbetrag" instead of "Grundpreis", gross in brackets
+SLP_BASE_AMOUNT = """
+        Preisblatt 2: Netznutzungsentgelt für Kunden ohne registrierende Lastgangmessung
+        (gültig ab 01.01.2026)
+        Die Abwicklung der Netznutzung erfolgt entsprechend den Vorgaben des §12 StromNZV mittels standardisierter
+        Lastprofile. In der Regel wird das Netzentgelt für Entnahmestellen bis zu einem Jahresverbrauch von bis zu 100.000
+        kWh erhoben.
+              Grundbetrag [€/a]             Arbeitspreis [ct/kWh]
+                Netto (Brutto)                 Netto (Brutto)
+               95,00 (113,05)                  5,96 (7,09)
+"""
