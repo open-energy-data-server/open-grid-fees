@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Open Grid Fees Contributors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+target-version = "py312"
+
+src = ["open_grid_fees"]
+
+[lint]
+select = ["E", "F", "G", "I", "UP", "PIE", "PLR1714", "PLW2901", "TRY201", "B"]
+ignore = ["E501", "G004"]
