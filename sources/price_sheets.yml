@@ -376,6 +376,66 @@
     2026: https://web.cdn.rheinnetz.de/cms/dokumente/netzentgelte-strom/netzentgelte-strom-ab-dem-01.01.2026.pdf
     2027: https://web.cdn.rheinnetz.de/cms/dokumente/netzentgelte-strom/vorlaeufige-netzentgelte-strom-2027-ab-dem-01.01.2027.pdf
 
+- mastr_number: SNB980808485264
+  name: SachsenNetze GmbH
+  price_sheets:
+    2024:
+      - https://www.sachsen-netze.de/dam/jcr:ef237638-f237-4a36-ba16-99a8d0ebcb33/Preise-Netznutzung-Strom-Mittelspannung-2024.pdf
+      - https://www.sachsen-netze.de/dam/jcr:54a677d5-16da-45e2-8d37-8dbc7d25b3bc/Preise-Netznutzung-Strom-Niederspannung-2024.pdf
+      - https://www.sachsen-netze.de/dam/jcr:f2c96bf7-9df0-4a55-ba57-040f79132a37/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-2024.pdf
+      - https://www.sachsen-netze.de/dam/jcr:fb59739e-5e96-4f80-b273-3e0f6240148a/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2024.pdf
+      - https://www.sachsen-netze.de/dam/jcr:8b1ae006-976e-4cd7-9964-ddda9567aa7c/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2024.pdf
+    2025:
+      - https://www.sachsen-netze.de/dam/jcr:4871a974-46f9-4e47-bc3d-5c968541d25e/Preise-Netznutzung-Strom-Mittelspannung-2025.pdf
+      - https://www.sachsen-netze.de/dam/jcr:f41cd32b-ba78-483b-b5a2-14bf41afda09/Preise-Netznutzung-Strom-Niederspannung-2025.pdf
+      - https://www.sachsen-netze.de/dam/jcr:04fdc718-4a1b-4298-8db8-9c44091e1b42/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-2025.pdf
+      - https://www.sachsen-netze.de/dam/jcr:083d3bbc-49dc-41bc-9ad8-688724039852/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2025.pdf
+      - https://www.sachsen-netze.de/dam/jcr:74423213-0ca2-45a4-bbc3-df45712ff2a3/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2025.pdf
+    2026:
+      - https://www.sachsen-netze.de/dam/jcr:d3531125-2d17-419d-ae47-b64c78b48f48/Preise-Netznutzung-Strom-Mittelspannung-2026.pdf
+      - https://www.sachsen-netze.de/dam/jcr:dd84fab5-857d-4bef-82b0-77fc7afae423/Preise-Netznutzung-Strom-Niederspannung-2026.pdf
+      - https://www.sachsen-netze.de/dam/jcr:d9da8238-ae74-447a-8b0d-59f720f9cdb2/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-2026.pdf
+      - https://www.sachsen-netze.de/dam/jcr:a3ca7c90-42f1-43e9-b4f9-c3f24ed89fc4/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2026.pdf
+      - https://www.sachsen-netze.de/dam/jcr:4e3173d2-65dd-49f3-8600-38bf1a01a7d0/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2026.pdf
+    2027:
+      - https://www.sachsen-netze.de/dam/jcr:e2654111-e46a-4a23-9228-1f3fba31fe76/Preise-Netznutzung-Strom-Mittelspannung-2027.pdf
+      - https://www.sachsen-netze.de/dam/jcr:f2660c1c-8daa-4dfd-a79b-37fc47ad7bb9/Preise-Netznutzung-Strom-Niederspannung-2027.pdf
+      - https://www.sachsen-netze.de/dam/jcr:b0bb36e9-62ff-4c37-a074-37d9346d5e26/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-2027.pdf
+      - https://www.sachsen-netze.de/dam/jcr:2f8017a6-7c76-42b3-bfaf-5293df49ce40/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2027.pdf
+      - https://www.sachsen-netze.de/dam/jcr:7c19f587-250b-4126-a91b-da7df0f988f0/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2027.pdf
+
+- mastr_number: SNB968914838013
+  name: SachsenNetze HS.HD GmbH
+  price_sheets:
+    2024:
+      - https://www.sachsen-netze.de/dam/jcr:ad30163b-60f1-4546-af3a-673b9357cd5a/Preise-Netznutzung-Strom-Hochspannung-2024.pdf
+      - https://www.sachsen-netze.de/dam/jcr:221a939f-c320-4d37-8906-5cbfadaa43a8/Preise-Netznutzung-Strom-Mittelspannung-2024.pdf
+      - https://www.sachsen-netze.de/dam/jcr:b3b954da-41fb-4933-990c-e3f8cba4ea10/Preise-Netznutzung-Strom-Niederspannung-2024.pdf
+      - https://www.sachsen-netze.de/dam/jcr:9d7357cb-7bf7-4dd1-b74d-4c483e9e19a6/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-2024.pdf
+      - https://www.sachsen-netze.de/dam/jcr:f8021804-d516-42cc-b67e-bcf192804627/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2024.pdf
+      - https://www.sachsen-netze.de/dam/jcr:afe05400-dec5-49d4-a564-e268036ce8b7/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2024.pdf
+    2025:
+      - https://www.sachsen-netze.de/dam/jcr:a03af3e1-213f-4531-80c0-a396b67887c9/Preise-Netznutzung-Strom-Hochspannung-2025.pdf
+      - https://www.sachsen-netze.de/dam/jcr:b639ae37-a851-49b3-8644-0123413d01c5/Preise-Netznutzung-Strom-Mittelspannung-2025.pdf
+      - https://www.sachsen-netze.de/dam/jcr:861fce70-18f0-4c86-920f-61d029912a3f/Preise-Netznutzung-Strom-Niederspannung-2025.pdf
+      - https://www.sachsen-netze.de/dam/jcr:9f894fdb-7238-45db-973c-752447c754c0/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-2025.pdf
+      - https://www.sachsen-netze.de/dam/jcr:964f09ca-3b23-4200-a430-365e98cc6d91/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2025.pdf
+      - https://www.sachsen-netze.de/dam/jcr:a9ed4fc8-f7a1-4cbf-aeac-f0c52a12dd34/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2025.pdf
+    2026:
+      - https://www.sachsen-netze.de/dam/jcr:b1698cf3-c3df-4325-bf89-ac0c2f759bdd/Preise-Netznutzung-Strom-Hochspannung-2026.pdf
+      - https://www.sachsen-netze.de/dam/jcr:1bd9bd94-40a3-4de3-9400-fe767c6b8e0e/Preise-Netznutzung-Strom-Mittelspannung-2026.pdf
+      - https://www.sachsen-netze.de/dam/jcr:a983c688-5ad4-47f8-9043-7519e559270c/Preise-Netznutzung-Strom-Niederspannung-2026.pdf
+      - https://www.sachsen-netze.de/dam/jcr:de562287-1b90-4b04-937a-26cf4e310ddb/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-2026.pdf
+      - https://www.sachsen-netze.de/dam/jcr:cc7b61d6-2ca4-4786-ab3e-26ffc18bf405/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2026.pdf
+      - https://www.sachsen-netze.de/dam/jcr:4669fee8-8f59-426d-a170-3d037353899e/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2026.pdf
+    2027:
+      - https://www.sachsen-netze.de/dam/jcr:d603d7b7-c6e6-4efc-b498-8a5d3670ac9b/Preise-Netznutzung-Strom-Hochspannung-2027.pdf
+      - https://www.sachsen-netze.de/dam/jcr:6c51225c-771a-4178-b0d3-24aed4d05d3f/Preise-Netznutzung-Strom-Mittelspannung-2027.pdf
+      - https://www.sachsen-netze.de/dam/jcr:5a6da7c3-029a-4b1d-b35e-2e261f3cb64a/Preise-Netznutzung-Strom-Niederspannung-2027.pdf
+      - https://www.sachsen-netze.de/dam/jcr:e75af6a2-1d06-488a-9a4a-6a8089e2c14d/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-2027.pdf
+      - https://www.sachsen-netze.de/dam/jcr:da7fe7c5-6f26-4bd2-8ef2-43775961802a/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2027.pdf
+      - https://www.sachsen-netze.de/dam/jcr:220586c9-3595-4b01-830c-46fdec94ee9c/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2027.pdf
+
 - mastr_number: SNB931622346583
   name: Stadtwerke Baden-Baden
   price_sheets:
