@@ -8,6 +8,7 @@ from open_grid_fees.parsers.rlm import RlmPrices, parse_rlm_prices
 
 from tests.sheets import (
     ARTICLE_IDS,
+    ARTICLE_IDS_DAILY,
     BANDS,
     DAILY_POWER_PRICES,
     INCLUDING_TRANSFORMATION,
@@ -87,6 +88,7 @@ def test_consistency_check():
                 7: RlmPrices(30.46, 5.70, 140.53, 1.29),
             },
         ),
+        (ARTICLE_IDS_DAILY, {5: RlmPrices(11.49, 3.10, 67.24, 0.87)}),
         (
             # labels below their rows: "Mittelspannung" belongs to 21,41, not 23,09
             LABELS_BELOW,
@@ -107,6 +109,7 @@ def test_consistency_check():
         "bands",
         "transposed",
         "including_transformation",
+        "article_ids_daily",
         "labels_below",
     ],
 )
@@ -125,3 +128,8 @@ def test_levels_with_the_same_prices_are_dropped():
         "  Niederspannung  10,96  6,46  134,52  1,52\n"
     )
     assert parse_rlm_prices(sheet) == {}
+
+
+def test_prices_in_other_units_are_not_consistent():
+    # EUR/kW per day and EUR/kWh: within the tolerance, but no annual prices
+    assert not RlmPrices(0.0267, 0.0264, 0.1788, 0.0042).is_consistent()

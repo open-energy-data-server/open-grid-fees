@@ -16,8 +16,11 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from open_grid_fees.parsers.common import (
+    NUMBER,
+    VOLTAGE,
     label_sides,
     numbers,
+    parse_number,
     row_level,
     voltage_level,
 )
@@ -31,6 +34,12 @@ TOLERANCE_EUR_PER_KW = 0.5
 TOLERANCE_SHARE = 0.005
 # power prices per day (EUR/kW/d) are below this, annual ones above
 MAX_DAILY_POWER_PRICE = 2
+# lower bounds of real prices, far below all known ones: smaller numbers are other
+# units (e.g. EUR/kW per day) for which the tolerance above is too wide
+MIN_POWER_PRICE_FROM_EUR_PER_KW = 10
+MIN_ENERGY_PRICE_BELOW_CT_PER_KWH = 0.5
+DAILY = re.compile(r"/\s*kW\s*[*x×/·]?\s*(Tag|d)\b", re.I)
+EUR_PER_KWH = re.compile(r"(€|EUR)\s*/\s*kWh", re.I)
 
 # standardised article numbers of the grid fees: 1-01-<voltage level>-<price>
 ARTICLE_ID = re.compile(r"\b1-01-([1-7])-00([1-4])\b")
@@ -60,7 +69,9 @@ class RlmPrices:
         )
         tolerance = max(TOLERANCE_EUR_PER_KW, TOLERANCE_SHARE * below)
         return (
-            abs(below - from_limit) <= tolerance
+            self.power_price_from_eur_per_kw >= MIN_POWER_PRICE_FROM_EUR_PER_KW
+            and self.energy_price_below_ct_per_kwh >= MIN_ENERGY_PRICE_BELOW_CT_PER_KWH
+            and abs(below - from_limit) <= tolerance
             and self.power_price_below_eur_per_kw < self.power_price_from_eur_per_kw
             and self.energy_price_below_ct_per_kwh > self.energy_price_from_ct_per_kwh
         )
@@ -90,16 +101,25 @@ def parse_article_ids(lines: list[str]) -> dict[int, RlmPrices]:
     """Reads sheets that list each price with its article number, e.g.
     "1-01-5-001 ... Leistungspreis 18,86 €/kW/a" (001/003: power price below/from
     2,500 h, 002/004: energy price). The first number after the article number is
-    taken, which is the net price if gross prices follow."""
+    taken, which is the net price if gross prices follow. Prices per day and in
+    EUR/kWh are converted."""
     prices: dict[int, dict[int, float]] = {}
     for line in lines:
         match = ARTICLE_ID.search(line)
         if not match:
             continue
-        values = numbers(line[match.end() :])
-        if values:
+        rest = VOLTAGE.sub(" ", line[match.end() :])
+        found = list(NUMBER.finditer(rest))
+        if found:
             level, position = int(match.group(1)), int(match.group(2))
-            prices.setdefault(level, {}).setdefault(position, values[0])
+            value = parse_number(found[0].group())
+            # the unit of the first number, before the next one
+            unit = rest[found[0].end() : found[1].start() if len(found) > 1 else None]
+            if position in (1, 3) and DAILY.search(unit):
+                value = round(value * 365, 2)
+            elif position in (2, 4) and EUR_PER_KWH.search(unit):
+                value = round(value * 100, 4)
+            prices.setdefault(level, {}).setdefault(position, value)
     return {
         level: RlmPrices(p[1], p[2], p[3], p[4])
         for level, p in prices.items()

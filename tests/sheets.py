@@ -85,3 +85,15 @@ LABELS_BELOW = """
         Entgelte zzgl. gesetzlicher Abgaben und Umlagen sowie gesetzlicher Umsatzsteuer.
         Bei Netzanschlusspunkt in der Mittelspannung und niederspannungsseitiger Messung werden die bei der Messung nicht erfassten Verluste durch einen
 """
+
+
+# EWE NETZ: article numbers with prices per day and in EUR/kWh
+ARTICLE_IDS_DAILY = """
+Artikel-ID [1-01-5] Mittelspannung
+        Jahresbenutzungsdauerstunden <2500 h/a
+          Artikel-ID [1-01-5-001] Leistungspreis                                  0,03147945 €/kW*Tag
+          Artikel-ID [1-01-5-002] Arbeitspreis                                    0,03100000 €/kWh
+        Jahresbenutzungsdauerstunden >=2500 h/a
+          Artikel-ID [1-01-5-003] Leistungspreis                                  0,18421918 €/kW*Tag
+          Artikel-ID [1-01-5-004] Arbeitspreis                                    0,00870000 €/kWh
+"""
