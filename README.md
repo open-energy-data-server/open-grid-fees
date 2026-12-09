@@ -41,7 +41,8 @@ Currently read:
 - consumers with a standard load profile (SLP), e.g. households: base price (EUR/a) and
   energy price (ct/kWh) of the standard tariff.
 
-All prices are net.
+All prices are net. The years reach back to 2010, as far as the DSOs still publish their
+past sheets; `coverage.csv` shows the coverage of each year.
 
 Grid fees of the main DSO of each postcode, e.g. with pandas:
 

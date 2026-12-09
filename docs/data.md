@@ -65,6 +65,9 @@ One row per listed sheet, i.e. per DSO and year in `sources/price_sheets.yml`.
 | `zip_codes` | postcodes whose main DSO has fees |
 | `zip_code_share` | share of all postcodes in `postcode_operators.csv` |
 
+The postcodes are assigned to their DSO of today (latest MaStR export), also for past
+years. Grid areas that changed hands are therefore counted for their current DSO.
+
 ## operators.csv
 
 Every electricity DSO in the MaStR: every actor with a MaStR number `SNB...` and the role
