@@ -18,7 +18,8 @@ OPTIONAL_KEYS = {"note"}
 
 @dataclass(frozen=True)
 class PriceSheet:
-    """The price sheet of one DSO for one year."""
+    """A price sheet of one DSO for one year. Some DSOs publish a file per voltage
+    level, so a year may have several."""
 
     operator_mastr_number: str
     operator_name: str
@@ -55,13 +56,19 @@ def load_price_sheets(path: Path) -> list[PriceSheet]:
         if number in seen:
             errors.append(f"{where}: {number} is listed twice")
         seen.add(number)
-        for year, url in (operator["price_sheets"] or {}).items():
+        for year, urls in (operator["price_sheets"] or {}).items():
             if not isinstance(year, int) or year < FIRST_YEAR:
                 errors.append(f"{where}: {year} is no year from {FIRST_YEAR}")
-            elif not str(url).startswith("https://"):
-                errors.append(f"{where}: {year}: {url} is no https URL")
-            else:
-                sheets.append(PriceSheet(number, operator["name"], year, url))
+                continue
+            # one URL or a list of URLs, e.g. a file per voltage level
+            files = urls if isinstance(urls, list) else [urls]
+            if not files or len(set(map(str, files))) < len(files):
+                errors.append(f"{where}: {year}: the URLs are empty or repeated")
+            for url in files:
+                if not str(url).startswith("https://"):
+                    errors.append(f"{where}: {year}: {url} is no https URL")
+                else:
+                    sheets.append(PriceSheet(number, operator["name"], year, url))
     if errors:
         raise SourceError("\n".join(errors))
     return sheets

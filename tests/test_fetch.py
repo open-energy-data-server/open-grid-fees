@@ -71,3 +71,17 @@ def test_a_page_instead_of_a_pdf_fails(tmp_path):
     rows = fetch.fetch_sheets([SHEET], [], tmp_path, session, current_year=2026)
     assert rows[0]["sha256"] == ""
     assert rows[0]["fetch_error"] == "no PDF but text/html"
+
+
+def test_files_of_one_year_are_kept_apart(tmp_path):
+    other = PriceSheet(
+        SHEET.operator_mastr_number, SHEET.operator_name, 2026, "https://x/ns.pdf"
+    )
+    session = Session({SHEET.url: Response(PDF), other.url: Response(PDF + b"ns")})
+    rows = fetch.fetch_sheets([SHEET, other], [], tmp_path, session, current_year=2027)
+    rows = fetch.fetch_sheets(
+        [SHEET, other], rows, tmp_path, session, current_year=2027
+    )
+    assert session.calls == [SHEET.url, other.url]
+    assert [r["url"] for r in rows] == [SHEET.url, other.url]
+    assert rows[0]["sha256"] != rows[1]["sha256"]

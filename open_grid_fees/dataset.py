@@ -69,15 +69,15 @@ def build_fees(
         downloaded. read_error tells why nothing was read from a sheet, if the reason
         is known.
     """
-    fees = []
     updated = []
+    readings: dict[tuple[str, str], list] = {}  # (DSO, year) -> [(sheet, rlm, slp)]
     for row in sheets:
         # columns of older versions of the file are dropped, new ones added
         sheet = {column: row.get(column, "") for column in SHEET_COLUMNS}
+        updated.append(sheet)
         path = cache_path(cache_dir, sheet["sha256"]) if sheet["sha256"] else None
         if path is None or not path.exists():
             sheet["rlm_levels"] = sheet["slp"] = sheet["read_error"] = ""
-            updated.append(sheet)
             continue
         prices, slp = {}, None
         try:
@@ -98,13 +98,21 @@ def build_fees(
             )
         sheet["rlm_levels"] = str(len(prices))
         sheet["slp"] = "0" if slp is None else "1"
-        updated.append(sheet)
+        key = (sheet["operator_mastr_number"], sheet["year"])
+        readings.setdefault(key, []).append((sheet, prices, slp))
+
+    fees = []
+    for files in readings.values():
+        sheet = files[0][0]
         source = {
             "operator_mastr_number": sheet["operator_mastr_number"],
             "operator_name": sheet["operator_name"],
             "year": sheet["year"],
         }
-        for level, reading in prices.items():
+        rlm = merge(
+            [{level: (r, s["sha256"]) for level, r in p.items()} for s, p, _ in files]
+        )
+        for level, (reading, sha256) in sorted(rlm.items()):
             for component, utilisation, unit, field in RLM_FEES:
                 fees.append(
                     {
@@ -116,23 +124,26 @@ def build_fees(
                         "utilisation": utilisation,
                         "unit": unit,
                         "value": getattr(reading, field),
-                        "source_sha256": sheet["sha256"],
+                        "source_sha256": sha256,
                     }
                 )
-        for component, unit, field in SLP_FEES if slp is not None else ():
-            fees.append(
-                {
-                    **source,
-                    "customer_group": "slp",
-                    "voltage_level": "",
-                    "voltage_level_name": "",
-                    "component": component,
-                    "utilisation": "",
-                    "unit": unit,
-                    "value": getattr(slp, field),
-                    "source_sha256": sheet["sha256"],
-                }
-            )
+        slp = merge([{"slp": (r, s["sha256"])} if r else {} for s, _, r in files])
+        if "slp" in slp:
+            reading, sha256 = slp["slp"]
+            for component, unit, field in SLP_FEES:
+                fees.append(
+                    {
+                        **source,
+                        "customer_group": "slp",
+                        "voltage_level": "",
+                        "voltage_level_name": "",
+                        "component": component,
+                        "utilisation": "",
+                        "unit": unit,
+                        "value": getattr(reading, field),
+                        "source_sha256": sha256,
+                    }
+                )
     fees.sort(
         key=lambda r: (
             r["operator_mastr_number"],
@@ -142,6 +153,23 @@ def build_fees(
         )
     )
     return fees, updated
+
+
+def merge(files: list[dict]) -> dict:
+    """Merges the readings of the files of one DSO and year, each a dict of
+    key -> (reading, sha256). A key read from several files with different readings
+    is dropped, as it is unclear which one applies."""
+    merged: dict = {}
+    conflicts = set()
+    for readings in files:
+        for key, (reading, sha256) in readings.items():
+            if key in merged and merged[key][0] != reading:
+                conflicts.add(key)
+            merged.setdefault(key, (reading, sha256))
+    for key in conflicts:
+        log.warning("files of one year disagree on %s, dropped", key)
+        del merged[key]
+    return merged
 
 
 def check_text(text: str, year: str) -> str:
@@ -214,7 +242,10 @@ def ranking(
         year: year of the price sheets
         top: number of DSOs
     """
-    state = {s["operator_mastr_number"]: s for s in sheets if s["year"] == str(year)}
+    state: dict[str, list[dict[str, str]]] = {}
+    for sheet in sheets:
+        if sheet["year"] == str(year):
+            state.setdefault(sheet["operator_mastr_number"], []).append(sheet)
     ordered = sorted(
         operators, key=lambda o: (-int(o["main_zip_codes"]), o["operator_mastr_number"])
     )
@@ -223,19 +254,7 @@ def ranking(
     for rank, operator in enumerate(ordered[:top], start=1):
         share = float(operator["main_zip_code_share"])
         cumulative += share
-        sheet = state.get(operator["operator_mastr_number"])
-        if sheet is None:
-            status = "no sheet listed"
-        elif sheet["fetch_error"] and not sheet["sha256"]:
-            # e.g. "403 Client Error: Forbidden for url: ..." -> "403 Client Error: Forbidden"
-            status = f"download failed: {sheet['fetch_error'].split(' for url')[0]}"
-        elif sheet["read_error"]:
-            status = sheet["read_error"]
-        elif not any(has_fees(sheet, group) for group in CUSTOMER_GROUPS):
-            status = "not readable"
-        else:
-            status = f"RLM: {sheet['rlm_levels'] or 0} voltage levels"
-            status += ", SLP" if has_fees(sheet, "slp") else ""
+        status = sheet_status(state.get(operator["operator_mastr_number"], []))
         rows.append(
             {
                 "rank": rank,
@@ -248,3 +267,21 @@ def ranking(
             }
         )
     return rows
+
+
+def sheet_status(files: list[dict[str, str]]) -> str:
+    """Describes what was read from the files of one DSO and year."""
+    if not files:
+        return "no sheet listed"
+    if any(has_fees(f, group) for f in files for group in CUSTOMER_GROUPS):
+        levels = sum(int(f["rlm_levels"] or 0) for f in files)
+        status = f"RLM: {levels} voltage levels"
+        return status + (", SLP" if any(has_fees(f, "slp") for f in files) else "")
+    for f in files:
+        if f["fetch_error"] and not f["sha256"]:
+            # e.g. "403 Client Error: Forbidden for url: ..." -> "403 Client Error: Forbidden"
+            return f"download failed: {f['fetch_error'].split(' for url')[0]}"
+    for f in files:
+        if f["read_error"]:
+            return f["read_error"]
+    return "not readable"

@@ -14,7 +14,7 @@ def _sheet(number="SNB916123648602", year="2026", sha256="abc", rlm_levels="", s
         "operator_mastr_number": number,
         "operator_name": "Netze Duisburg GmbH",
         "year": year,
-        "url": "https://x/2026.pdf",
+        "url": f"https://x/{sha256}.pdf",
         "sha256": sha256,
         "fetched_at": "2026-12-09T10:00:00+00:00",
         "fetch_error": "",
@@ -25,6 +25,12 @@ def _sheet(number="SNB916123648602", year="2026", sha256="abc", rlm_levels="", s
 
 
 VALID = "Gültig ab 1. Januar 2026"
+HS = """
+Hochspannung                  5,13  5,21   134,04  0,05
+"""
+MS = """
+Mittelspannung                10,96  6,46   134,52  1,52
+"""
 
 
 @pytest.fixture
@@ -36,6 +42,12 @@ def cache(tmp_path, monkeypatch):
     (tmp_path / "gas.pdf").write_text("Preisblatt Gas 2026")
     (tmp_path / "old.pdf").write_text("Gültig ab 1. Januar 2023" + ROWS_WRAPPED)
     (tmp_path / "scan.pdf").write_text("  \n")
+    # one file per voltage level, and a file that disagrees on a level
+    (tmp_path / "hs.pdf").write_text(VALID + HS)
+    (tmp_path / "ms.pdf").write_text(VALID + MS)
+    (tmp_path / "ms2.pdf").write_text(
+        VALID + MS.replace("10,96", "11,96").replace("134,52", "135,52")
+    )
     return tmp_path
 
 
@@ -112,6 +124,22 @@ POSTCODES = [
 ]
 
 
+def test_files_of_one_year_are_merged(cache):
+    fees, sheets = dataset.build_fees([_sheet(sha256="hs"), _sheet(sha256="ms")], cache)
+    assert [s["rlm_levels"] for s in sheets] == ["1", "1"]
+    assert {(f["voltage_level"], f["source_sha256"]) for f in fees} == {
+        (3, "hs"),
+        (5, "ms"),
+    }
+
+
+def test_files_that_disagree_on_a_level_drop_it(cache):
+    fees, _ = dataset.build_fees(
+        [_sheet(sha256="hs"), _sheet(sha256="ms"), _sheet(sha256="ms2")], cache
+    )
+    assert {f["voltage_level"] for f in fees} == {3}
+
+
 def test_coverage_counts_the_main_operators():
     sheets = [
         _sheet(rlm_levels="3", slp="0"),
@@ -157,3 +185,20 @@ def test_ranking_states_the_sheet():
         "no sheet listed",
     ]
     assert rows[1]["cumulative"] == pytest.approx(0.5)
+
+
+def test_ranking_adds_up_the_files_of_a_year():
+    operators = [
+        {
+            "operator_mastr_number": "SNB916123648602",
+            "name": "Netze Duisburg GmbH",
+            "main_zip_codes": "3",
+            "main_zip_code_share": "0.3",
+        }
+    ]
+    files = [
+        _sheet(rlm_levels="1", slp="0"),
+        _sheet(sha256="ns", rlm_levels="1", slp="1"),
+    ]
+    rows = dataset.ranking(operators, files, 2026, top=1)
+    assert rows[0]["status"] == "RLM: 2 voltage levels, SLP"

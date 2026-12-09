@@ -44,6 +44,24 @@ def test_load_price_sheets(tmp_path):
     ]
 
 
+def test_a_year_may_list_several_files(tmp_path):
+    path = _write(
+        tmp_path,
+        """
+- mastr_number: SNB916123648602
+  name: Netze Duisburg GmbH
+  price_sheets:
+    2026:
+      - https://example.org/ms-2026.pdf
+      - https://example.org/ns-2026.pdf
+""",
+    )
+    assert [s.url for s in load_price_sheets(path)] == [
+        "https://example.org/ms-2026.pdf",
+        "https://example.org/ns-2026.pdf",
+    ]
+
+
 @pytest.mark.parametrize(
     "entry, message",
     [
@@ -63,6 +81,11 @@ def test_load_price_sheets(tmp_path):
         (
             "- mastr_number: SNB916123648602\n  name: X\n  price_sheets:\n    2026: http://x",
             "no https URL",
+        ),
+        (
+            "- mastr_number: SNB916123648602\n  name: X\n  price_sheets:\n"
+            "    2026: [https://x, https://x]",
+            "repeated",
         ),
     ],
 )

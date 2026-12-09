@@ -64,15 +64,18 @@ def fetch_sheets(
         current_year: year from which sheets are downloaded again
 
     Returns:
-        The new rows of data/price_sheets.csv, one per listed sheet. A failed download
+        The new rows of data/price_sheets.csv, one per listed file. A failed download
         keeps the file of the last run if the URL is unchanged and names the error.
     """
-    previous = {(row["operator_mastr_number"], row["year"]): row for row in state}
+    previous = {
+        (row["operator_mastr_number"], row["year"], row["url"]): row for row in state
+    }
     rows = []
     for sheet in sheets:
-        last = previous.get((sheet.operator_mastr_number, str(sheet.year)), {})
-        same_url = last.get("url") == sheet.url
-        cached = same_url and cache_path(cache_dir, last.get("sha256", "")).exists()
+        last = previous.get(
+            (sheet.operator_mastr_number, str(sheet.year), sheet.url), {}
+        )
+        cached = bool(last) and cache_path(cache_dir, last.get("sha256", "")).exists()
         if cached and sheet.year < current_year:
             rows.append(last)
             continue
