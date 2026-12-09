@@ -115,3 +115,113 @@ LABEL_OVERLAPS_PRICES = """
     einschl. Umspannung
     Mittelspannungsnetz 15,38 4,97 118,71  0,84
 """
+
+
+# Regionetz: net and gross prices side by side
+SLP_NET_AND_GROSS = """
+       Haushaltsbedarf, landwirtschaftlicher Bedarf, gewerblicher Bedarf und sonstiger Bedarf
+                                    Grundpreis           Arbeitspreis
+          Netz- oder Umspannebene
+                                netto [€/a] brutto* [€/a] netto [ct/kWh] brutto* [ct/kWh]
+       Niederspannung            41,65     49,56      9,32       11,09
+"""
+
+
+# Stadtwerke Northeim: the energy price before the base price
+SLP_ENERGY_FIRST = """
+          Entgelte für die Entnahme ohne Leistungsmessung
+                                                       Arbeitspreis Grundpreis
+                Entnahme ohne Leistungsmessung
+                                                        ct/kWh €/a
+                Niederspannung (NS)                     5,21  60,00
+"""
+
+
+# Netze ODR: special tariffs and a column of credits before the standard row
+SLP_SPECIAL_ROWS_FIRST = """
+        Netznutzungsentgelte für Entnahmestellen im Niederspannungsnetz ohne Leistungsmessung
+
+                                                                Arbeitspreis    Grundpreis     Gutschrift
+
+                           Art der Entnahmestelle             Netto   Brutto  Netto  Brutto  Netto  Brutto
+                                                              Ct/kWh Ct/kWh  €/Jahr  €/Jahr  €/Jahr €/Jahr
+         Speicherheizung Bestand 1)                            1,41   1,68     -       -      -       -
+
+         Wärmepumpe Bestand 1)                                 4,15   4,94     -       -      -       -
+         Ladestelle Elektromobilität Bestand 1)                4,15   4,94     -       -      -       -
+
+         Öffentliche Straßenbeleuchtung 2)                     5,28   6,28     -       -      -       -
+         Steuerbare Verbrauchseinrichtungen nach §14a EnWG „Modul 1“ 3) s.u. 3) s.u. 3) s.u. 3) s.u. 3) 111,25 132,39
+
+         Steuerbare Verbrauchseinrichtungen nach §14a EnWG „Modul 2“ 4) 2,35 2,80 -    -      -       -
+         Steuerbare Verbrauchseinrichtungen nach §14a EnWG „Modul 3“ 5) Hochtarif 10,18 12,11 65,70 78,18 - -
+
+         Steuerbare Verbrauchseinrichtungen nach §14a EnWG „Modul 3“ 5) Standardtarif 5,87 6,99 65,70 78,18
+         Steuerbare Verbrauchseinrichtungen nach §14a EnWG „Modul 3“ 5) Niedrigtarif 2,35 2,80 65,70 78,18 - -
+
+         übrige Kundenanlagen ohne Leistungsmessung („Standardnetzentgelt“) 5,87 6,99 65,70 78,18
+"""
+
+
+# Netze BW: the label wrapped around the prices, special tariffs below
+SLP_WRAPPED_LABEL = """
+                                         Grundpreis       Arbeitspreis
+                                       €/a      €/a    Cent/kWh Cent/kWh
+                Art der Entnahmestelle
+                                      (netto) (brutto1) (netto) (brutto1)
+                Entnahmestelle ohne registrierende
+                                      80,00    95,20    7,21     8,58
+                Lastgangmessung
+                Entnahmestelle Speicherheizung - -      1,79     2,13
+                Entnahmestelle Wärmepumpe -     -       4,50     5,36
+                Entnahmestelle öffentliche
+"""
+
+
+# Netz Leipzig: a row for each price
+SLP_ROWS = """
+
+          Kunden ohne Leistungsmessung
+
+          Haushalt und Gewerbe
+
+                                     Einheit          netto           brutto
+          Grundpreis                  EUR/a           75,00           89,25
+
+          Arbeitspreis             Cent/kWh            4,29            5,11
+"""
+
+
+# naturenergie netze: the prices below their labels
+SLP_ROWS_PRICES_BELOW = """
+                                      Nettopreise           Bruttopreise
+
+                                        €/Jahr                 €/Jahr
+      Grundpreis
+                                        90,00                  107,10
+                                        Ct/kWh                Ct/kWh
+      Arbeitspreis
+                                         7,30                   8,69
+
+"""
+
+
+# Stromnetz Berlin: article numbers with net and gross prices
+SLP_ARTICLE_IDS = """
+   Kapitel 3.1.2 Entgelte des Grundpreis-/Arbeitspreissystems
+   1-02-0-001 Grundpreis-/ Arbeitspreissystem Marktlokation Grundpreis für Arbeitspreissystem Grundpreis 33,36 39,70 €/a
+            Arbeitspreis Standardlasttarifzeit (sonst. Verbrauch und Modul 1/3, § 14a EnWG) (Tarifzeit in Erläuterungen): Grundpreis-/
+            Arbeitspreissystem Marktlokation der Kategorie sonst. Verbrauch (Marktlokation, die in keine andere Kategorie fällt) sowie für
+   1-02-0-002                                                                              7,46     8,88 ct/kWh
+"""
+
+
+# EWE NETZ: the base price per day and the energy price in EUR/kWh
+SLP_ARTICLE_IDS_DAILY = """
+             Entgelte für Grundpreis-/ Arbeitspreissystem
+                Marktlokation Grundpreis für Arbeitspreissystem
+                                       Artikel-ID [1-02-0-001] Grundpreis                                      0,27945205 €/Tag
+                Marktlokation der Kategorie sonstiger Verbrauch (Marktlokation, die in keine andere Kategorie fällt)
+
+                                       Artikel-ID [1-02-0-002] Arbeitspreis                                    0,03200000 €/kWh
+"""
