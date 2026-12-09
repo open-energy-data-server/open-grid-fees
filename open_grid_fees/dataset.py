@@ -66,7 +66,8 @@ def build_fees(
         The rows of data/grid_fees.csv (one per price) and the rows of
         data/price_sheets.csv with the number of RLM voltage levels read and whether
         the SLP prices were read. Both stay empty for sheets that were never
-        downloaded.
+        downloaded. read_error tells why nothing was read from a sheet, if the reason
+        is known.
     """
     fees = []
     updated = []
@@ -75,16 +76,26 @@ def build_fees(
         sheet = {column: row.get(column, "") for column in SHEET_COLUMNS}
         path = cache_path(cache_dir, sheet["sha256"]) if sheet["sha256"] else None
         if path is None or not path.exists():
-            sheet["rlm_levels"] = sheet["slp"] = ""
+            sheet["rlm_levels"] = sheet["slp"] = sheet["read_error"] = ""
             updated.append(sheet)
             continue
+        prices, slp = {}, None
         try:
             text = pdf_text(path.read_bytes())
-            prices = parse_rlm_prices(text)
-            slp = parse_slp_prices(text)
-        except Exception:
+            sheet["read_error"] = check_text(text, sheet["year"])
+            if not sheet["read_error"]:
+                prices = parse_rlm_prices(text)
+                slp = parse_slp_prices(text)
+        except Exception as error:
             log.exception("cannot read %s", sheet["url"])
-            prices, slp = {}, None
+            sheet["read_error"] = f"cannot read the file: {error}"
+        if sheet["read_error"]:
+            log.warning(
+                "%s %s: %s",
+                sheet["operator_name"],
+                sheet["year"],
+                sheet["read_error"],
+            )
         sheet["rlm_levels"] = str(len(prices))
         sheet["slp"] = "0" if slp is None else "1"
         updated.append(sheet)
@@ -131,6 +142,17 @@ def build_fees(
         )
     )
     return fees, updated
+
+
+def check_text(text: str, year: str) -> str:
+    """Returns why the fees of a year cannot be read from the text of a sheet, or an
+    empty string. A sheet must name the year, which catches URLs that serve the sheet
+    of another year."""
+    if not text.strip():
+        return "the file has no text, e.g. a scan"
+    if year not in text:
+        return f"the sheet does not name the year {year}"
+    return ""
 
 
 def has_fees(sheet: dict[str, str], customer_group: str) -> bool:
@@ -207,6 +229,8 @@ def ranking(
         elif sheet["fetch_error"] and not sheet["sha256"]:
             # e.g. "403 Client Error: Forbidden for url: ..." -> "403 Client Error: Forbidden"
             status = f"download failed: {sheet['fetch_error'].split(' for url')[0]}"
+        elif sheet["read_error"]:
+            status = sheet["read_error"]
         elif not any(has_fees(sheet, group) for group in CUSTOMER_GROUPS):
             status = "not readable"
         else:

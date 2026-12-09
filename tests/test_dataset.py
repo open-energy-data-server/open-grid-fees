@@ -20,16 +20,22 @@ def _sheet(number="SNB916123648602", year="2026", sha256="abc", rlm_levels="", s
         "fetch_error": "",
         "rlm_levels": rlm_levels,
         "slp": slp,
+        "read_error": "",
     }
+
+
+VALID = "Gültig ab 1. Januar 2026"
 
 
 @pytest.fixture
 def cache(tmp_path, monkeypatch):
     # the cached test "PDFs" hold the text of the sheet
     monkeypatch.setattr(dataset, "pdf_text", lambda content: content.decode())
-    (tmp_path / "abc.pdf").write_text(ROWS_WRAPPED)
-    (tmp_path / "slp.pdf").write_text(ROWS_WRAPPED + SLP_NET_AND_GROSS)
-    (tmp_path / "gas.pdf").write_text("Preisblatt Gas")
+    (tmp_path / "abc.pdf").write_text(VALID + ROWS_WRAPPED)
+    (tmp_path / "slp.pdf").write_text(VALID + ROWS_WRAPPED + SLP_NET_AND_GROSS)
+    (tmp_path / "gas.pdf").write_text("Preisblatt Gas 2026")
+    (tmp_path / "old.pdf").write_text("Gültig ab 1. Januar 2023" + ROWS_WRAPPED)
+    (tmp_path / "scan.pdf").write_text("  \n")
     return tmp_path
 
 
@@ -54,6 +60,18 @@ def test_unreadable_and_missing_sheets(cache):
     )
     assert fees == []
     assert [(s["rlm_levels"], s["slp"]) for s in sheets] == [("0", "0"), ("", "")]
+    assert [s["read_error"] for s in sheets] == ["", ""]
+
+
+def test_sheets_of_another_year_and_scans_are_not_read(cache):
+    fees, sheets = dataset.build_fees(
+        [_sheet(sha256="old"), _sheet(sha256="scan")], cache
+    )
+    assert fees == []
+    assert [s["read_error"] for s in sheets] == [
+        "the sheet does not name the year 2026",
+        "the file has no text, e.g. a scan",
+    ]
 
 
 def test_build_fees_drops_old_columns(cache):

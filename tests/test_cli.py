@@ -27,7 +27,9 @@ def test_build_and_ranking(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(dataset, "pdf_text", lambda content: content.decode())
     shutil.copytree(ROOT / "sources", tmp_path / "sources")
     (tmp_path / "cache").mkdir()
-    (tmp_path / "cache" / "abc.pdf").write_text(ROWS_WRAPPED)
+    (tmp_path / "cache" / "abc.pdf").write_text(
+        "Gültig ab 1. Januar 2026" + ROWS_WRAPPED
+    )
     write_csv(
         tmp_path / "data" / "price_sheets.csv",
         [
@@ -40,6 +42,7 @@ def test_build_and_ranking(tmp_path, monkeypatch, capsys):
             "fetch_error",
             "rlm_levels",
             "slp",
+            "read_error",
         ],
         [
             {
@@ -52,6 +55,7 @@ def test_build_and_ranking(tmp_path, monkeypatch, capsys):
                 "fetch_error": "",
                 "rlm_levels": "",
                 "slp": "",
+                "read_error": "",
             }
         ],
     )

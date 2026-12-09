@@ -53,6 +53,7 @@ One row per listed sheet, i.e. per DSO and year in `sources/price_sheets.yml`.
 | `fetch_error` | error of the last download; the last file is kept if the URL is unchanged |
 | `rlm_levels` | number of RLM voltage levels read; `0`: none, e.g. the parsers do not know the layout |
 | `slp` | `1`: the SLP prices were read, `0`: not |
+| `read_error` | why nothing was read, if known: the file has no text (a scan), or the sheet does not name its year, i.e. the URL serves the sheet of another year |
 
 ## coverage.csv
 

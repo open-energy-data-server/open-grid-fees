@@ -29,6 +29,7 @@ SHEET_COLUMNS = [
     "fetch_error",
     "rlm_levels",
     "slp",
+    "read_error",
 ]
 
 
@@ -85,6 +86,7 @@ def fetch_sheets(
             "fetch_error": "",
             "rlm_levels": "",
             "slp": "",
+            "read_error": "",
         }
         try:
             content = download(http, sheet.url)

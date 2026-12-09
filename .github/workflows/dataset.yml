@@ -66,5 +66,5 @@ jobs:
           title: "data: update the dataset"
           body: |
             Automated update of the price sheets and the dataset.
-            Check `data/price_sheets.csv` for failed downloads and sheets with `rlm_levels = 0` or `slp = 0`.
+            Check `data/price_sheets.csv` for failed downloads and sheets with `rlm_levels = 0`, `slp = 0` or a `read_error`.
           add-paths: data/
