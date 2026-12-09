@@ -115,8 +115,9 @@ MaStR export ──mastr──> data/operators.csv, data/postcode_operators.csv
 4. `mastr` derives the DSOs and their postcodes from the MaStR: the DSO of the grid
    connection point of each solar unit, counted per postcode.
 
-A GitHub workflow runs `fetch` and `build` weekly (`mastr` monthly) and opens a pull
-request with the changed data.
+A GitHub workflow runs `fetch` and `build` monthly, weekly from October to January when
+the DSOs publish the fees of the next year, and whenever `sources/price_sheets.yml`
+changes. `mastr` runs monthly. The workflow opens a pull request with the changed data.
 
 ## Usage
 

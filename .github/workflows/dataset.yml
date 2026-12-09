@@ -9,10 +9,15 @@
 
 name: Update dataset
 
+# DSOs publish preliminary fees until 15 October and final fees in December or January,
+# and rarely change them during the year.
 on:
   schedule:
-    - cron: "0 5 * * 1" # price sheets: weekly, Monday 05:00 UTC
+    - cron: "0 5 * 1,10-12 1" # price sheets: weekly from October to January, Monday
     - cron: "0 3 2 * *" # MaStR and price sheets: monthly, 2nd day 03:00 UTC
+  push:
+    branches: [main]
+    paths: [sources/price_sheets.yml] # download new sheets right away
   workflow_dispatch:
     inputs:
       mastr:
