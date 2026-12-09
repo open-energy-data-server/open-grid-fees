@@ -8,4 +8,5 @@ SPDX-License-Identifier: CC-BY-4.0
 
 ## 0.1.0 (unreleased)
 
-- First version: RLM grid fees of the listed DSOs, DSOs and postcodes from the MaStR.
+- First version: RLM grid fees and SLP base and energy prices of the listed DSOs, DSOs
+  and postcodes from the MaStR.
