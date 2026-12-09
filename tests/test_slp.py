@@ -6,6 +6,7 @@ import pytest
 from open_grid_fees.parsers.slp import SlpPrices, is_gross, parse_slp_prices
 
 from tests.sheets import (
+    SLP_ANNUAL_BASE_PRICE,
     SLP_ARTICLE_IDS,
     SLP_ARTICLE_IDS_DAILY,
     SLP_BASE_AMOUNT,
@@ -29,6 +30,7 @@ from tests.sheets import (
         (SLP_ROWS, SlpPrices(75.00, 4.29)),
         (SLP_ROWS_PRICES_BELOW, SlpPrices(90.00, 7.30)),
         (SLP_BASE_AMOUNT, SlpPrices(95.00, 5.96)),
+        (SLP_ANNUAL_BASE_PRICE, SlpPrices(30.00, 8.47)),
         (SLP_ARTICLE_IDS, SlpPrices(33.36, 7.46)),
         (SLP_ARTICLE_IDS_DAILY, SlpPrices(102.00, 3.20)),
     ],
@@ -40,6 +42,7 @@ from tests.sheets import (
         "rows",
         "rows_prices_below",
         "base_amount",
+        "annual_base_price",
         "article_ids",
         "article_ids_daily",
     ],

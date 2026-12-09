@@ -202,7 +202,7 @@ def _price_row(lines: list[str], index: int, name: re.Pattern) -> float | None:
     return None
 
 
-ROW_BASE = re.compile(r"(netto-?|jahres)?grundpreis\b")
+ROW_BASE = re.compile(r"(netto-?|jahres|jährlicher\s)?grundpreis\b")
 ROW_ENERGY = re.compile(r"(netto-?|wirk)?arbeitspreis\b")
 
 

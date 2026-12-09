@@ -275,3 +275,16 @@ SLP_BASE_AMOUNT = """
                 Netto (Brutto)                 Netto (Brutto)
                95,00 (113,05)                  5,96 (7,09)
 """
+
+
+# SachsenNetze: "Jährlicher Grundpreis"
+SLP_ANNUAL_BASE_PRICE = """
+      Preise für Netznutzung  SLP  ab                           01.01.2026
+      Entnahme aus der Netzebene Niederspannung für Standardlastprofilkunden ohne Leistungsmessung
+                                                    netto         brutto**)
+      1  Preise für Netznutzung
+         Jährlicher Grundpreis                    30,00 EUR     35,70 EUR
+         Arbeitspreis                              8,47 Ct/kWh  10,08 Ct/kWh
+      2  Netzentgeltreduzierung beim Betrieb steuerbarer Verbrauchseinrichtungen gem. § 14a EnWG
+         Pauschale Entgeltreduzierung je Marktlokation 130,75 EUR/Jahr 155,59 EUR/Jahr
+"""
