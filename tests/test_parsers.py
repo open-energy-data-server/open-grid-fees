@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 import pytest
-from open_grid_fees.parsers.common import voltage_level
+from open_grid_fees.parsers.common import numbers, voltage_level
 from open_grid_fees.parsers.rlm import RlmPrices, parse_rlm_prices
 
 from tests.sheets import (
@@ -47,6 +47,12 @@ from tests.sheets import (
 )
 def test_voltage_level(label, level):
     assert voltage_level(label) == level
+
+
+def test_numbers_join_a_split_last_digit():
+    # SWKiel 2012: the text extraction splits 14,14 into "14,1 4"
+    line = "Umspannung (HSP/MSP)    2,73 /€ kW/a      0,66 Cent/kWh        14,1 4 /€ kW/a"
+    assert numbers(line) == [2.73, 0.66, 14.14]
 
 
 def test_consistency_check():

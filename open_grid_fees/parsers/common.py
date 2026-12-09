@@ -33,14 +33,24 @@ def parse_number(value: str) -> float:
     return float(value.replace(".", "").replace(",", "."))
 
 
+# the last digit of a price split off by the text extraction: "14,1 4 €/kW/a"
+SPLIT_DIGIT = re.compile(r"(\d,\d+) (\d)(?=\s+/?€)")
+
+
+def join_split_digits(line: str) -> str:
+    return SPLIT_DIGIT.sub(r"\1\2", line)
+
+
 def numbers(line: str) -> list[float]:
     """Returns the decimal numbers of a line, ignoring voltages like 0,4 kV."""
-    return [parse_number(n) for n in NUMBER.findall(VOLTAGE.sub(" ", line))]
+    line = join_split_digits(VOLTAGE.sub(" ", line))
+    return [parse_number(n) for n in NUMBER.findall(line)]
 
 
 def label(line: str) -> str:
     """Returns the text of a line without numbers and voltages."""
-    return " ".join(NUMBER.sub(" ", VOLTAGE.sub(" ", line)).split())
+    line = join_split_digits(VOLTAGE.sub(" ", line))
+    return " ".join(NUMBER.sub(" ", line).split())
 
 
 def voltage_level(text: str) -> int | None:
