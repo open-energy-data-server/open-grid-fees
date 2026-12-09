@@ -1,0 +1,152 @@
+<!--
+SPDX-FileCopyrightText: Open Grid Fees Contributors
+
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
+# Open Grid Fees
+
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![REUSE](https://img.shields.io/badge/REUSE-compliant-green)](https://reuse.software)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](LICENSES/CC-BY-4.0.txt)
+[![Code: AGPL-3.0](https://img.shields.io/badge/code-AGPL--3.0--or--later-blue)](LICENSES/AGPL-3.0-or-later.txt)
+
+An open dataset of the grid fees (Netzentgelte) of German electricity distribution system
+operators (DSOs), read from the price sheets the DSOs publish, and of the DSOs of each
+postcode, derived from the Marktstammdatenregister (MaStR).
+
+Grid fees are a large part of the electricity price, and they differ by DSO. Each of the
+about 860 German DSOs must publish its fees, "in einem Format, das eine automatisierte
+Auslesung der veröffentlichten Daten ermöglicht" (§ 21 (4) EnWG), but there is no central,
+open collection. This project builds one, starting with the DSOs that serve the most
+postcodes, and grows with contributions.
+
+## The dataset
+
+All files are in [`data/`](data/), as CSV (UTF-8, comma-separated). See
+[docs/data.md](docs/data.md) for every column.
+
+| file | content | licence |
+|---|---|---|
+| `grid_fees.csv` | one row per price: DSO, year, customer group, voltage level, component, unit, value | CC BY 4.0 |
+| `price_sheets.csv` | each listed price sheet with URL, SHA-256 and the number of voltage levels read | CC BY 4.0 |
+| `coverage.csv` | share of the postcodes whose main DSO has fees, per year | CC BY 4.0 |
+| `operators.csv` | every electricity DSO in the MaStR with its postcodes | DL-DE-BY-2.0 |
+| `postcode_operators.csv` | the DSOs of each postcode and their share | DL-DE-BY-2.0 |
+
+Currently read: the fees for consumers with load profile metering (RLM): power price
+(EUR/kW/a) and energy price (ct/kWh) per voltage level, below and from an annual
+utilisation time of 2,500 h. All prices are net.
+
+Grid fees of the main DSO of each postcode, e.g. with pandas:
+
+```python
+import pandas as pd
+
+fees = pd.read_csv("data/grid_fees.csv", dtype={"year": int})
+postcodes = pd.read_csv("data/postcode_operators.csv", dtype={"zip_code": str})
+main = postcodes[postcodes["main_operator"] == 1]
+medium_voltage = fees[(fees["year"] == 2026) & (fees["voltage_level_name"] == "MS")]
+by_postcode = main.merge(medium_voltage, on="operator_mastr_number")
+```
+
+## Coverage
+
+The DSOs with the most postcodes come first. `open-grid-fees ranking` shows their state;
+the list of the missing ones is where contributions help most.
+
+The 20 DSOs that are the main DSO of the most postcodes (MaStR export of 9 December
+2026, `open-grid-fees ranking --top 20`), with the state of their 2026 sheet:
+
+| # | DSO | postcodes | share | cumulative | 2026 sheet |
+|---:|---|---:|---:|---:|---|
+| 1 | Bayernwerk Netz GmbH | 1025 | 12.6 % | 12.6 % | site blocks automated downloads (Cloudflare) |
+| 2 | Netze BW GmbH | 570 | 7.0 % | 19.5 % | read, 5 voltage levels |
+| 3 | Westnetz GmbH | 502 | 6.2 % | 25.7 % | site blocks automated downloads (Cloudflare) |
+| 4 | Schleswig-Holstein Netz GmbH | 310 | 3.8 % | 29.5 % | site blocks automated downloads (Cloudflare) |
+| 5 | Mitteldeutsche Netzgesellschaft Strom mbH | 304 | 3.7 % | 33.2 % | read, 5 voltage levels |
+| 6 | E.DIS Netz GmbH | 241 | 3.0 % | 36.2 % | site blocks automated downloads (Cloudflare) |
+| 7 | LEW Verteilnetz GmbH | 238 | 2.9 % | 39.1 % | site blocks automated downloads (Cloudflare) |
+| 8 | Avacon Netz GmbH | 215 | 2.6 % | 41.7 % | listed, download blocked (Cloudflare) |
+| 9 | EWE NETZ GmbH | 211 | 2.6 % | 44.3 % | open: the known URL was moved |
+| 10 | N-ERGIE Netz GmbH | 209 | 2.6 % | 46.9 % | open: links only in JavaScript |
+| 11 | Stromnetz Berlin GmbH | 190 | 2.3 % | 49.2 % | read, 5 voltage levels |
+| 12 | EAM Netz GmbH | 177 | 2.2 % | 51.4 % | read, 4 voltage levels |
+| 13 | Syna GmbH | 174 | 2.1 % | 53.5 % | site blocks automated downloads (Cloudflare) |
+| 14 | Pfalzwerke Netz AG | 156 | 1.9 % | 55.4 % | read, 5 voltage levels |
+| 15 | TEN Thüringer Energienetze GmbH & Co. KG | 135 | 1.7 % | 57.1 % | read, 5 voltage levels |
+| 16 | Hamburger Energienetze GmbH | 98 | 1.2 % | 58.3 % | open |
+| 17 | Netze ODR GmbH | 91 | 1.1 % | 59.4 % | read, 4 voltage levels |
+| 18 | Westfalen Weser Netz GmbH | 90 | 1.1 % | 60.5 % | open |
+| 19 | RheinNetz GmbH | 86 | 1.1 % | 61.5 % | read, 5 voltage levels |
+| 20 | naturenergie netze GmbH | 83 | 1.0 % | 62.5 % | read, 5 voltage levels |
+
+Seven of the 20 largest DSOs, among them all of the E.ON group, block automated
+downloads with a Cloudflare challenge. This project does not circumvent such blocks. As
+§ 21 (4) EnWG requires the fees to be published in a format that "eine automatisierte
+Auslesung ermöglicht", we ask these DSOs to allow it.
+
+## How it works
+
+```
+sources/price_sheets.yml ──fetch──> cache/<sha256>.pdf ──build──> data/grid_fees.csv
+   (maintained by hand)              (not in git)                 data/price_sheets.csv
+                                                                  data/coverage.csv
+MaStR export ──mastr──> data/operators.csv, data/postcode_operators.csv
+```
+
+1. `sources/price_sheets.yml` lists the URL of the price sheet of each DSO and year. This
+   is the only file maintained by hand.
+2. `fetch` downloads the sheets, named by their SHA-256. Sheets of the current and later
+   years are downloaded again on every run, as DSOs publish preliminary fees until
+   15 October and final fees in January.
+3. `build` reads the fees, offline and deterministic: the same files give the same data.
+   The sheets have no common layout, so several parsers try the known layouts. A value is
+   kept only if it passes the check of Anlage 4 StromNEV: both price pairs of a voltage
+   level must cost the same at 2,500 h. An unknown layout leads to missing values, not to
+   wrong ones. See [docs/parsers.md](docs/parsers.md).
+4. `mastr` derives the DSOs and their postcodes from the MaStR: the DSO of the grid
+   connection point of each solar unit, counted per postcode.
+
+A GitHub workflow runs `fetch` and `build` weekly (`mastr` monthly) and opens a pull
+request with the changed data.
+
+## Usage
+
+```bash
+python -m pip install -e ".[test]"
+open-grid-fees mastr      # DSOs and postcodes from the latest MaStR export (~3 GB download)
+open-grid-fees fetch      # download the listed price sheets
+open-grid-fees build      # read the fees
+open-grid-fees ranking    # DSOs with the most postcodes and the state of their sheets
+open-grid-fees check      # validate sources/price_sheets.yml
+```
+
+## Contributing
+
+Most help is needed in adding price sheets: one entry in `sources/price_sheets.yml`, no
+code. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Limitations
+
+- Only DSOs listed in `sources/price_sheets.yml` are covered.
+- Some DSOs block automated downloads (e.g. Avacon Netz with a Cloudflare challenge).
+  Their sheets are listed with a `note`, and the failed download is shown in
+  `data/price_sheets.csv`.
+- Not read yet: fees without load profile metering (SLP), monthly power prices, metering,
+  § 14a EnWG modules, gas.
+- The DSOs of a postcode are counted from its solar units: postcodes without solar units
+  are missing, and a postcode served by several DSOs is assigned to the one with the most
+  units (`main_operator`). `share` gives the split.
+
+## Licences and citation
+
+- Code: [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt)
+- Dataset: [CC BY 4.0](LICENSES/CC-BY-4.0.txt), "Open Grid Fees Contributors"
+- `operators.csv`, `postcode_operators.csv`: derived from the Marktstammdatenregister of the
+  Bundesnetzagentur, [Datenlizenz Deutschland – Namensnennung – 2.0](LICENSES/DL-DE-BY-2.0.txt)
+
+The grid fees are published by the DSOs. This project only collects them; the price sheet
+of the DSO is binding. Each row names the SHA-256 of its sheet, and `price_sheets.csv` its
+URL. The project complies with [REUSE](https://reuse.software). To cite it, see
+[CITATION.cff](CITATION.cff).

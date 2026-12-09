@@ -1,0 +1,80 @@
+# Data
+
+All files are CSV, UTF-8, comma-separated, with a header. Missing values are empty.
+
+## grid_fees.csv
+
+One row per price. Sorted by DSO, year and voltage level.
+
+| column | content |
+|---|---|
+| `operator_mastr_number` | MaStR number of the DSO (`SNB...`) |
+| `operator_name` | name of the DSO |
+| `year` | year the fees apply to |
+| `customer_group` | `rlm`: consumers with load profile metering |
+| `voltage_level` | 1 = HöS, 2 = HöS/HS, 3 = HS, 4 = HS/MS, 5 = MS, 6 = MS/NS, 7 = NS |
+| `voltage_level_name` | short name of the voltage level, e.g. `MS/NS` |
+| `component` | `power_price` or `energy_price` |
+| `utilisation` | annual utilisation time: `below_2500h` or `from_2500h` |
+| `unit` | `EUR/kW/a` (power price) or `ct/kWh` (energy price) |
+| `value` | net price |
+| `source_sha256` | SHA-256 of the price sheet, see `price_sheets.csv` |
+
+The annual grid fee of an RLM consumer is
+
+```
+power_price * peak load [kW] + energy_price / 100 * energy [kWh]
+```
+
+with the prices of its utilisation time (energy / peak load). Sheets with daily power prices
+(EUR/kW/d) are converted to annual ones (* 365, rounded to cents).
+
+Not included: surcharges (KWKG, § 19 StromNEV, offshore), concession fees, metering, taxes.
+
+## price_sheets.csv
+
+One row per listed sheet, i.e. per DSO and year in `sources/price_sheets.yml`.
+
+| column | content |
+|---|---|
+| `operator_mastr_number`, `operator_name`, `year`, `url` | as listed |
+| `sha256` | SHA-256 of the downloaded file, empty if it was never downloaded |
+| `fetched_at` | when this file was first downloaded (UTC) |
+| `fetch_error` | error of the last download; the last file is kept if the URL is unchanged |
+| `levels` | number of voltage levels read; `0`: the parsers do not know the layout |
+
+## coverage.csv
+
+| column | content |
+|---|---|
+| `year` | year |
+| `operators` | DSOs with fees for the year |
+| `zip_codes` | postcodes whose main DSO has fees |
+| `zip_code_share` | share of all postcodes in `postcode_operators.csv` |
+
+## operators.csv
+
+Every electricity DSO in the MaStR: every actor with a MaStR number `SNB...` and the role
+"Anschlussnetzbetreiber" or a grid connection point. Sorted by `main_zip_codes`.
+
+| column | content |
+|---|---|
+| `operator_mastr_number` | MaStR number |
+| `name`, `website`, `postal_code`, `city` | from the MaStR |
+| `bdew_code` | market partner ID (BDEW code) of the role "Anschlussnetzbetreiber" |
+| `units` | solar units connected to the DSO |
+| `zip_codes` | postcodes with at least one of these units |
+| `main_zip_codes` | postcodes in which the DSO has the most units |
+| `main_zip_code_share` | `main_zip_codes` / all postcodes |
+
+## postcode_operators.csv
+
+The DSOs of each postcode, counted from the grid connection points of its solar units.
+
+| column | content |
+|---|---|
+| `zip_code` | postcode |
+| `operator_mastr_number` | MaStR number of the DSO |
+| `units` | solar units of the postcode connected to the DSO |
+| `share` | `units` / all units of the postcode |
+| `main_operator` | `1` for the DSO with the most units (the lower MaStR number on a tie) |

@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: Open Grid Fees Contributors
+#
+# SPDX-License-Identifier: CC0-1.0
+
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Open Grid Fees: grid fees of German electricity distribution system operators"
+type: dataset
+authors:
+  - name: "Open Grid Fees Contributors"
+license: CC-BY-4.0
+keywords:
+  - grid fees
+  - Netzentgelte
+  - electricity
+  - distribution system operators
+  - open data
