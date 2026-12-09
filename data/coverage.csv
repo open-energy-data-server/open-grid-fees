@@ -1,3 +1,5 @@
-year,operators,zip_codes,zip_code_share
-2026,37,2677,0.328
-2027,20,1472,0.1803
+year,customer_group,operators,zip_codes,zip_code_share
+2026,rlm,37,2677,0.328
+2026,slp,35,2582,0.3163
+2027,rlm,20,1472,0.1803
+2027,slp,18,1377,0.1687
