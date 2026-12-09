@@ -4,6 +4,7 @@
 
 import pytest
 from open_grid_fees import dataset
+from open_grid_fees.fetch import SHEET_COLUMNS
 
 from tests.sheets import ROWS_WRAPPED, SLP_NET_AND_GROSS
 
@@ -53,6 +54,13 @@ def test_unreadable_and_missing_sheets(cache):
     )
     assert fees == []
     assert [(s["rlm_levels"], s["slp"]) for s in sheets] == [("0", "0"), ("", "")]
+
+
+def test_build_fees_drops_old_columns(cache):
+    old = {**_sheet(), "levels": "3"}
+    del old["rlm_levels"], old["slp"]
+    _, sheets = dataset.build_fees([old], cache)
+    assert list(sheets[0]) == SHEET_COLUMNS
 
 
 def test_build_fees_writes_the_slp_prices(cache):

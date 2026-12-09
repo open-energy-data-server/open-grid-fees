@@ -10,7 +10,7 @@ import logging
 from pathlib import Path
 
 from open_grid_fees.extract import pdf_text
-from open_grid_fees.fetch import cache_path
+from open_grid_fees.fetch import SHEET_COLUMNS, cache_path
 from open_grid_fees.parsers.common import VOLTAGE_LEVELS
 from open_grid_fees.parsers.rlm import parse_rlm_prices
 from open_grid_fees.parsers.slp import parse_slp_prices
@@ -71,7 +71,8 @@ def build_fees(
     fees = []
     updated = []
     for row in sheets:
-        sheet = dict(row)
+        # columns of older versions of the file are dropped, new ones added
+        sheet = {column: row.get(column, "") for column in SHEET_COLUMNS}
         path = cache_path(cache_dir, sheet["sha256"]) if sheet["sha256"] else None
         if path is None or not path.exists():
             sheet["rlm_levels"] = sheet["slp"] = ""

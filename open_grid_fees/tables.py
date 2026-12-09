@@ -18,9 +18,11 @@ def read_csv(path: Path) -> list[dict[str, str]]:
 
 def write_csv(path: Path, columns: list[str], rows: Iterable[dict]) -> None:
     """Writes rows with the given columns, with Unix line endings so that the files
-    give clean diffs in git."""
+    give clean diffs in git. The file is replaced only once all rows are written."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as file:
+    partial = path.with_name(f"{path.name}.partial")
+    with partial.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+    partial.replace(path)
