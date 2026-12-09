@@ -97,3 +97,12 @@ Artikel-ID [1-01-5] Mittelspannung
           Artikel-ID [1-01-5-003] Leistungspreis                                  0,18421918 €/kW*Tag
           Artikel-ID [1-01-5-004] Arbeitspreis                                    0,00870000 €/kWh
 """
+
+
+# SWM Infrastruktur: the unit stands between the article number and the price
+ARTICLE_IDS_UNIT_FIRST = """
+ 13,05  €/kW/a 1-01-3-001 Jahresleistungspreissystem Hochspannung Jahresbenutzungsdauerstunden <2500 h/a Leistungspreis €/(kW*Tag) 0,03575342000
+  3,97  ct/kWh 1-01-3-002 Jahresleistungspreissystem Hochspannung Jahresbenutzungsdauerstunden <2500 h/a Arbeitspreis €/kWh 0,03970000000
+ 104,97 €/kW/a 1-01-3-003 Jahresleistungspreissystem Hochspannung Jahresbenutzungsdauerstunden >=2500 h/a Leistungspreis €/(kW*Tag) 0,28758904000
+  0,29  ct/kWh 1-01-3-004 Jahresleistungspreissystem Hochspannung Jahresbenutzungsdauerstunden >=2500 h/a Arbeitspreis €/kWh 0,00290000000
+"""

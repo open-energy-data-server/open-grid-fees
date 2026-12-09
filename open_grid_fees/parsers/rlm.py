@@ -38,7 +38,7 @@ MAX_DAILY_POWER_PRICE = 2
 # units (e.g. EUR/kW per day) for which the tolerance above is too wide
 MIN_POWER_PRICE_FROM_EUR_PER_KW = 10
 MIN_ENERGY_PRICE_BELOW_CT_PER_KWH = 0.5
-DAILY = re.compile(r"/\s*kW\s*[*x×/·]?\s*(Tag|d)\b", re.I)
+DAILY = re.compile(r"/\s*\(?\s*kW\s*[*x×/·]?\s*(Tag|d)\b", re.I)
 EUR_PER_KWH = re.compile(r"(€|EUR)\s*/\s*kWh", re.I)
 
 # standardised article numbers of the grid fees: 1-01-<voltage level>-<price>
@@ -113,8 +113,9 @@ def parse_article_ids(lines: list[str]) -> dict[int, RlmPrices]:
         if found:
             level, position = int(match.group(1)), int(match.group(2))
             value = parse_number(found[0].group())
-            # the unit of the first number, before the next one
-            unit = rest[found[0].end() : found[1].start() if len(found) > 1 else None]
+            # the unit of the first number: before it or up to the next number
+            after = rest[found[0].end() : found[1].start() if len(found) > 1 else None]
+            unit = rest[: found[0].start()] + after
             if position in (1, 3) and DAILY.search(unit):
                 value = round(value * 365, 2)
             elif position in (2, 4) and EUR_PER_KWH.search(unit):

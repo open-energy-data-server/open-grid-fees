@@ -9,6 +9,7 @@ from open_grid_fees.parsers.rlm import RlmPrices, parse_rlm_prices
 from tests.sheets import (
     ARTICLE_IDS,
     ARTICLE_IDS_DAILY,
+    ARTICLE_IDS_UNIT_FIRST,
     BANDS,
     DAILY_POWER_PRICES,
     INCLUDING_TRANSFORMATION,
@@ -93,6 +94,7 @@ def test_consistency_check():
             },
         ),
         (ARTICLE_IDS_DAILY, {5: RlmPrices(11.49, 3.10, 67.24, 0.87)}),
+        (ARTICLE_IDS_UNIT_FIRST, {3: RlmPrices(13.05, 3.97, 104.97, 0.29)}),
         (
             # labels below their rows: "Mittelspannung" belongs to 21,41, not 23,09
             LABELS_BELOW,
@@ -114,6 +116,7 @@ def test_consistency_check():
         "transposed",
         "including_transformation",
         "article_ids_daily",
+        "article_ids_unit_first",
         "labels_below",
     ],
 )
