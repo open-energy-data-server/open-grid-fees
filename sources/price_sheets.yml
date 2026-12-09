@@ -337,6 +337,15 @@
   price_sheets:
     2023: https://www.nrm-netzdienste.de/resource/blob/112838/969618b9706b75ed88f688813b8ed549/20221221-nrm-pb-nn-strom-ab-01-01-2023-24-0-s-data.pdf
 
+- mastr_number: SNB969534177940
+  name: ovag Netz GmbH
+  price_sheets:
+    2023: https://fi.ovag.de/files/on/downloads/preisblaetter/netznutzung/ovagNetzGmbH_Preisblatt_Netznutzung_20221220.pdf
+    2024: https://fi.ovag.de/files/on/downloads/preisblaetter/netznutzung/ovagNetzGmbH_Preisblatt_Netznutzung_20231222.pdf
+    2025: https://fi.ovag.de/files/on/downloads/preisblaetter/netznutzung/ovagNetzGmbH_Preisblatt_Netznutzung_20250207.pdf
+    2026: https://www.ovag-netz.de/files/on/download/veroeffentlichungen/preise%20&%20entgelte/PB_ovagNetzGmbH_NNE2026_2026-08-18.pdf
+    2027: https://www.ovag-netz.de/files/on/download/veroeffentlichungen/preise%20&%20entgelte/vorl%C3%A4ufiges%20Preisblatt/ovagNetzGmbH_vorlauefiges_Preisblatt_NNE2027.pdf
+
 - mastr_number: SNB961471621746
   name: Pfalzwerke Netz AG
   price_sheets:
