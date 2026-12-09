@@ -66,25 +66,25 @@ The 20 DSOs that are the main DSO of the most postcodes (MaStR export of 9 Decem
 | # | DSO | postcodes | share | cumulative | 2026 sheet |
 |---:|---|---:|---:|---:|---|
 | 1 | Bayernwerk Netz GmbH | 1025 | 12.6 % | 12.6 % | site blocks automated downloads (Cloudflare) |
-| 2 | Netze BW GmbH | 570 | 7.0 % | 19.5 % | read, 5 voltage levels |
+| 2 | Netze BW GmbH | 570 | 7.0 % | 19.5 % | read: RLM (5 voltage levels), SLP |
 | 3 | Westnetz GmbH | 502 | 6.2 % | 25.7 % | site blocks automated downloads (Cloudflare) |
 | 4 | Schleswig-Holstein Netz GmbH | 310 | 3.8 % | 29.5 % | site blocks automated downloads (Cloudflare) |
-| 5 | Mitteldeutsche Netzgesellschaft Strom mbH | 304 | 3.7 % | 33.2 % | read, 5 voltage levels |
+| 5 | Mitteldeutsche Netzgesellschaft Strom mbH | 304 | 3.7 % | 33.2 % | read: RLM (5 voltage levels), SLP |
 | 6 | E.DIS Netz GmbH | 241 | 3.0 % | 36.2 % | site blocks automated downloads (Cloudflare) |
 | 7 | LEW Verteilnetz GmbH | 238 | 2.9 % | 39.1 % | site blocks automated downloads (Cloudflare) |
 | 8 | Avacon Netz GmbH | 215 | 2.6 % | 41.7 % | listed, download blocked (Cloudflare) |
-| 9 | EWE NETZ GmbH | 211 | 2.6 % | 44.3 % | read, 4 voltage levels |
+| 9 | EWE NETZ GmbH | 211 | 2.6 % | 44.3 % | read: RLM (4 voltage levels), SLP |
 | 10 | N-ERGIE Netz GmbH | 209 | 2.6 % | 46.9 % | open: links only in JavaScript |
-| 11 | Stromnetz Berlin GmbH | 190 | 2.3 % | 49.2 % | read, 5 voltage levels |
-| 12 | EAM Netz GmbH | 177 | 2.2 % | 51.4 % | read, 4 voltage levels |
+| 11 | Stromnetz Berlin GmbH | 190 | 2.3 % | 49.2 % | read: RLM (5 voltage levels), SLP |
+| 12 | EAM Netz GmbH | 177 | 2.2 % | 51.4 % | read: RLM (4 voltage levels), SLP |
 | 13 | Syna GmbH | 174 | 2.1 % | 53.5 % | site blocks automated downloads (Cloudflare) |
-| 14 | Pfalzwerke Netz AG | 156 | 1.9 % | 55.4 % | read, 5 voltage levels |
-| 15 | TEN Thüringer Energienetze GmbH & Co. KG | 135 | 1.7 % | 57.1 % | read, 5 voltage levels |
+| 14 | Pfalzwerke Netz AG | 156 | 1.9 % | 55.4 % | read: RLM (5 voltage levels), SLP |
+| 15 | TEN Thüringer Energienetze GmbH & Co. KG | 135 | 1.7 % | 57.1 % | read: RLM (5 voltage levels), SLP |
 | 16 | Hamburger Energienetze GmbH | 98 | 1.2 % | 58.3 % | open |
-| 17 | Netze ODR GmbH | 91 | 1.1 % | 59.4 % | read, 4 voltage levels |
-| 18 | Westfalen Weser Netz GmbH | 90 | 1.1 % | 60.5 % | open (2027 read, 5 voltage levels) |
-| 19 | RheinNetz GmbH | 86 | 1.1 % | 61.5 % | read, 5 voltage levels |
-| 20 | naturenergie netze GmbH | 83 | 1.0 % | 62.5 % | read, 5 voltage levels |
+| 17 | Netze ODR GmbH | 91 | 1.1 % | 59.4 % | read: RLM (4 voltage levels), SLP |
+| 18 | Westfalen Weser Netz GmbH | 90 | 1.1 % | 60.5 % | open (2027 read: RLM (5 voltage levels), SLP) |
+| 19 | RheinNetz GmbH | 86 | 1.1 % | 61.5 % | read: RLM (5 voltage levels), SLP |
+| 20 | naturenergie netze GmbH | 83 | 1.0 % | 62.5 % | read: RLM (5 voltage levels), SLP |
 
 Seven of the 20 largest DSOs, among them all of the E.ON group, block automated
 downloads with a Cloudflare challenge. This project does not circumvent such blocks. As
