@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: Open Grid Fees Contributors
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Downloads the listed price sheets, rebuilds the dataset and opens a pull request
+# with the changes, so that every change of the data is reviewed.
+# Needs "Allow GitHub Actions to create and approve pull requests" in the repository
+# settings (Actions > General).
+
+name: Update dataset
+
+on:
+  schedule:
+    - cron: "0 5 * * 1" # price sheets: weekly, Monday 05:00 UTC
+    - cron: "0 3 2 * *" # MaStR and price sheets: monthly, 2nd day 03:00 UTC
+  workflow_dispatch:
+    inputs:
+      mastr:
+        description: "Also derive the DSOs and postcodes from the latest MaStR export"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dataset
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+
+      - name: Restore the downloaded price sheets
+        uses: actions/cache@v5
+        with:
+          path: cache/*.pdf
+          key: price-sheets-${{ github.run_id }}
+          restore-keys: price-sheets-
+
+      # the export has about 3 GB, so it is read monthly or on request
+      - name: Derive DSOs and postcodes from the MaStR
+        if: inputs.mastr || github.event.schedule == '0 3 2 * *'
+        run: open-grid-fees mastr
+
+      - name: Download the price sheets
+        run: open-grid-fees fetch
+
+      - name: Build the dataset
+        run: open-grid-fees build
+
+      - name: Ranking of the largest DSOs
+        run: open-grid-fees ranking --top 50 >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: dataset-update
+          commit-message: "data: update the dataset"
+          title: "data: update the dataset"
+          body: |
+            Automated update of the price sheets and the dataset.
+            Check `data/price_sheets.csv` for failed downloads and sheets with `levels = 0`.
+          add-paths: data/
