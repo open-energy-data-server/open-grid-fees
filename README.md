@@ -41,7 +41,7 @@ Currently read:
 - consumers with a standard load profile (SLP), e.g. households: base price (EUR/a) and
   energy price (ct/kWh) of the standard tariff.
 
-All prices are net. The years reach back to 2010, as far as the DSOs still publish their
+All prices are net. The years reach back to 2009, as far as the DSOs still publish their
 past sheets; `coverage.csv` shows the coverage of each year.
 
 Grid fees of the main DSO of each postcode, e.g. with pandas:
@@ -75,15 +75,15 @@ The 20 DSOs that are the main DSO of the most postcodes (MaStR export of 9 Decem
 | 7 | LEW Verteilnetz GmbH | 238 | 2.9 % | 39.1 % | site blocks automated downloads (Cloudflare) |
 | 8 | Avacon Netz GmbH | 215 | 2.6 % | 41.7 % | listed, download blocked (Cloudflare) |
 | 9 | EWE NETZ GmbH | 211 | 2.6 % | 44.3 % | read: RLM (4 voltage levels), SLP |
-| 10 | N-ERGIE Netz GmbH | 209 | 2.6 % | 46.9 % | open: links only in JavaScript |
+| 10 | N-ERGIE Netz GmbH | 209 | 2.6 % | 46.9 % | read: RLM (5 voltage levels) |
 | 11 | Stromnetz Berlin GmbH | 190 | 2.3 % | 49.2 % | read: RLM (5 voltage levels), SLP |
 | 12 | EAM Netz GmbH | 177 | 2.2 % | 51.4 % | read: RLM (4 voltage levels), SLP |
 | 13 | Syna GmbH | 174 | 2.1 % | 53.5 % | site blocks automated downloads (Cloudflare) |
 | 14 | Pfalzwerke Netz AG | 156 | 1.9 % | 55.4 % | read: RLM (5 voltage levels), SLP |
 | 15 | TEN Thüringer Energienetze GmbH & Co. KG | 135 | 1.7 % | 57.1 % | read: RLM (5 voltage levels), SLP |
-| 16 | Hamburger Energienetze GmbH | 98 | 1.2 % | 58.3 % | open |
+| 16 | Hamburger Energienetze GmbH | 98 | 1.2 % | 58.3 % | read: RLM (6 voltage levels) |
 | 17 | Netze ODR GmbH | 91 | 1.1 % | 59.4 % | read: RLM (4 voltage levels), SLP |
-| 18 | Westfalen Weser Netz GmbH | 90 | 1.1 % | 60.5 % | open (2027 read: RLM (5 voltage levels), SLP) |
+| 18 | Westfalen Weser Netz GmbH | 90 | 1.1 % | 60.5 % | read: RLM (5 voltage levels), SLP |
 | 19 | RheinNetz GmbH | 86 | 1.1 % | 61.5 % | read: RLM (5 voltage levels), SLP |
 | 20 | naturenergie netze GmbH | 83 | 1.0 % | 62.5 % | read: RLM (5 voltage levels), SLP |
 
