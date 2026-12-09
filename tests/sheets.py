@@ -225,3 +225,17 @@ SLP_ARTICLE_IDS_DAILY = """
 
                                        Artikel-ID [1-02-0-002] Arbeitspreis                                    0,03200000 €/kWh
 """
+
+
+# eneREGIO 2025: no base price, only the net and gross energy price
+SLP_NO_BASE_PRICE = """
+                                         Grundpreis          Arbeitspreis
+
+                                       €/a       €/a     Cent/kWh  Cent/kWh
+           Art der Entnahmestelle
+                                      (netto)  (brutto)1  (netto)  (brutto)1
+           Ohne registrierende
+                                        -         -       12,97     15,43
+           Lastgangmessung
+           Speicherheizung 2 3          -         -       10,03     11,94
+"""

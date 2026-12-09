@@ -10,6 +10,7 @@ from tests.sheets import (
     SLP_ARTICLE_IDS_DAILY,
     SLP_ENERGY_FIRST,
     SLP_NET_AND_GROSS,
+    SLP_NO_BASE_PRICE,
     SLP_ROWS,
     SLP_ROWS_PRICES_BELOW,
     SLP_SPECIAL_ROWS_FIRST,
@@ -46,6 +47,21 @@ def test_parse_slp_prices(text, expected):
 
 def test_gross_prices_must_include_vat():
     text = SLP_NET_AND_GROSS.replace("49,56", "52,00")
+    assert parse_slp_prices(text) is None
+
+
+def test_missing_base_price():
+    assert parse_slp_prices(SLP_NO_BASE_PRICE) is None
+
+
+def test_empty_cells_after_the_prices():
+    text = SLP_SPECIAL_ROWS_FIRST.replace("65,70 78,18\n", "65,70 78,18 - -\n")
+    assert text != SLP_SPECIAL_ROWS_FIRST
+    assert parse_slp_prices(text) == SlpPrices(65.70, 5.87)
+
+
+def test_net_and_gross_of_one_column():
+    text = SLP_NO_BASE_PRICE.replace("-         -", "           ")
     assert parse_slp_prices(text) is None
 
 

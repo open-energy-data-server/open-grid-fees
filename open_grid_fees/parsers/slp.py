@@ -52,6 +52,8 @@ DAILY = re.compile(r"(€|EUR)\s*/\s*(Tag|d)\b", re.I)
 EUR_PER_KWH = re.compile(r"(€|EUR)\s*/\s*kWh", re.I)
 BASE = re.compile(r"grund(-?\s*preis|-)", re.I)
 ENERGY = re.compile(r"arbeits(-?\s*preis|-)", re.I)
+# an empty cell, e.g. no base price
+EMPTY_CELL = re.compile(r"(?<!\S)[-–—─](?!\S)")
 # columns of special tariffs or credits next to the base and the energy price
 OTHER_COLUMN = re.compile(r"gutschrift|rabatt|reduktion|leistungspreis", re.I)
 # rows of special tariffs, which are no SLP prices
@@ -93,6 +95,8 @@ def net_prices(values: list[float], columns: int) -> list[float] | None:
     With net and gross prices, the last columns may be empty. Returns None if the
     values fit none of these layouts."""
     if len(values) == columns:
+        if columns == 2 and is_gross(*values):
+            return None  # the net and the gross price of one column
         return values
     if len(values) % 2 or len(values) > 2 * columns:
         return None
@@ -168,6 +172,9 @@ def parse_columns(lines: list[str]) -> SlpPrices | None:
             if is_special(lines, j):
                 last = j
                 continue
+            last = list(NUMBER.finditer(lines[j]))[-1].end()
+            if EMPTY_CELL.search(lines[j][:last]):
+                break  # a price before the last one is missing, e.g. the base price
             net = net_prices(values, len(columns))
             found = dict(zip([name for _, name in columns], net or [], strict=False))
             if "base" in found and "energy" in found:
