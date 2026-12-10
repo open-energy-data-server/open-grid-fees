@@ -16,7 +16,7 @@ operators (DSOs), read from the price sheets the DSOs publish, and of the DSOs o
 postcode, derived from the Marktstammdatenregister (MaStR).
 
 Grid fees are a large part of the electricity price, and they differ by DSO. Each of the
-about 860 German DSOs must publish its fees, "in einem Format, das eine automatisierte
+more than 800 German electricity DSOs must publish its fees, "in einem Format, das eine automatisierte
 Auslesung der veröffentlichten Daten ermöglicht" (§ 21 (4) EnWG), but there is no central,
 open collection. This project builds one, starting with the DSOs that serve the most
 postcodes, and grows with contributions.
@@ -87,8 +87,8 @@ The 20 DSOs that are the main DSO of the most postcodes (MaStR export of 9 Decem
 | 19 | RheinNetz GmbH | 86 | 1.1 % | 61.5 % | read: RLM (5 voltage levels), SLP |
 | 20 | naturenergie netze GmbH | 83 | 1.0 % | 62.5 % | read: RLM (5 voltage levels), SLP |
 
-Seven of the 20 largest DSOs, among them all of the E.ON group, block automated
-downloads with a Cloudflare challenge. This project does not circumvent such blocks. As
+Seven of the 20 largest DSOs, all of them in the E.ON group, block automated downloads
+with a Cloudflare challenge. This project does not circumvent such blocks. As
 § 21 (4) EnWG requires the fees to be published in a format that "eine automatisierte
 Auslesung ermöglicht", we ask these DSOs to allow it.
 
@@ -105,7 +105,7 @@ MaStR export ──mastr──> data/operators.csv, data/postcode_operators.csv
    is the only file maintained by hand.
 2. `fetch` downloads the sheets, named by their SHA-256. Sheets of the current and later
    years are downloaded again on every run, as DSOs publish preliminary fees until
-   15 October and final fees in January.
+   15 October (§ 20 (1) EnWG) and final fees in December or January.
 3. `build` reads the fees, offline and deterministic: the same files give the same data
    with the same version of pdfplumber and pdfminer.six.
    The sheets have no common layout, so several parsers try the known layouts. An RLM
@@ -125,7 +125,7 @@ changes. `mastr` runs monthly. The workflow opens a pull request with the change
 ## Usage
 
 ```bash
-python -m pip install -e ".[test]"
+python -m pip install -e .
 open-grid-fees mastr      # DSOs and postcodes from the latest MaStR export (~3 GB download)
 open-grid-fees fetch      # download the listed price sheets
 open-grid-fees build      # read the fees
@@ -141,9 +141,12 @@ code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Limitations
 
 - Only DSOs listed in `sources/price_sheets.yml` are covered.
-- Some DSOs block automated downloads (e.g. Avacon Netz with a Cloudflare challenge).
-  Their sheets are listed with a `note`, and the failed download is shown in
-  `data/price_sheets.csv`.
+- Some DSOs block automated downloads with a Cloudflare challenge. A listed sheet of
+  such a DSO (Avacon Netz) shows the failed download in `data/price_sheets.csv`.
+- Whether a sheet holds preliminary or final fees is not recorded: the text of a sheet
+  does not tell it reliably. Sheets of the next year are preliminary until the DSO
+  publishes the final ones, usually in December, and `fetch` then replaces them if the
+  URL stays the same.
 - Not read yet: monthly power prices, SLP special tariffs and § 14a EnWG modules,
   metering, gas.
 - The DSOs of a postcode are counted from its solar units: postcodes without solar units

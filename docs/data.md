@@ -37,7 +37,9 @@ base_price + energy_price / 100 * energy [kWh]
 
 These are the prices of the standard SLP tariff, which nearly all SLP consumers connected to
 the low voltage grid pay. Special tariffs (storage heaters, heat pumps, § 14a EnWG modules,
-low and high tariffs) are not included. Base prices per day are converted to annual ones.
+low and high tariffs) are not included. Base prices per day are converted to annual ones in
+sheets with article numbers; in other layouts they fail the plausibility bounds and are not
+read.
 
 Not included: surcharges (KWKG, § 19 StromNEV, offshore), concession fees, metering, taxes.
 
@@ -52,8 +54,8 @@ are merged; a voltage level on which they disagree is dropped. `source_sha256` i
 |---|---|
 | `operator_mastr_number`, `operator_name`, `year`, `url` | as listed |
 | `sha256` | SHA-256 of the downloaded file, empty if it was never downloaded |
-| `fetched_at` | when this file was first downloaded (UTC) |
-| `fetch_error` | error of the last download; the last file is kept if the URL is unchanged |
+| `fetched_at` | when this file (this `sha256`) was first downloaded (UTC) |
+| `fetch_error` | error of the last download; `sha256` then still names the last file if the URL is unchanged, and `build` keeps its fees |
 | `rlm_levels` | number of RLM voltage levels read; `0`: none, e.g. the parsers do not know the layout |
 | `slp` | `1`: the SLP prices were read, `0`: not |
 | `read_error` | why nothing was read, if known: the file has no text (a scan), or the sheet does not name its year or is valid from 1 January of the next year, i.e. the URL serves the sheet of another year |
@@ -74,7 +76,10 @@ years. Grid areas that changed hands are therefore counted for their current DSO
 ## operators.csv
 
 Every electricity DSO in the MaStR: every actor with a MaStR number `SNB...` and the role
-"Anschlussnetzbetreiber" or a grid connection point. Sorted by `main_zip_codes`.
+"Anschlussnetzbetreiber" or a grid connection point. Sorted by `main_zip_codes`. The file
+has more rows than there are DSOs in the statistics of the Bundesnetzagentur, as it also
+holds e.g. closed distribution systems and DSOs without solar units; about 720 are the main
+DSO of at least one postcode.
 
 | column | content |
 |---|---|
@@ -101,7 +106,7 @@ The DSOs of each postcode, counted from the grid connection points of its solar 
 ## Reading the MaStR
 
 `open-grid-fees mastr` reads the export with `open_grid_fees/mastr.py`, which streams the
-XML files and keeps only the seven fields it needs. It does not use
+XML files and keeps only the few fields it needs. It does not use
 [open-mastr](https://github.com/OpenEnergyPlatform/open-MaStR), which builds a complete,
 cleansed database of the export: the right tool for working with the MaStR as a whole,
 but a detour for counting solar units per postcode and DSO. On the export of

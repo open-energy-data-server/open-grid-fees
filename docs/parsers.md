@@ -36,7 +36,7 @@ Anlage 4 StromNEV requires both price pairs of a voltage level to cost the same 
 power_price_below + energy_price_below * 25 = power_price_from + energy_price_from * 25
 ```
 
-A reading is used only if this holds within rounding (0.5 EUR/kW or 0.5 %), the power price
+A reading is used only if this holds within rounding (0.5 EUR/kW or 0.5 %, whichever is larger), the power price
 rises and the energy price falls from 2,500 h. A voltage level is dropped if the parsers
 disagree on it, and levels with the same prices are dropped, as one of them is labelled
 wrongly. These rules make a parser fail safe: an unknown layout gives missing levels, not

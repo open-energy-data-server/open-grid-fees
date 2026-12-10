@@ -1,7 +1,9 @@
 # SPDX-FileCopyrightText: Open Grid Fees Contributors
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Excerpts of real price sheets 2026, as extracted by open_grid_fees.extract.pdf_text."""
+"""Excerpts of real price sheets of German DSOs, as extracted by
+open_grid_fees.extract.pdf_text, used as test cases. The price sheets are published by
+the DSOs; the excerpts hold only the tables a parser reads."""
 
 ROWS_WRAPPED = """
   Spannungsebene                     < 2.500 h/a                  ≥ 2.500 h/a
