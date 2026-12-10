@@ -300,3 +300,40 @@ SLP_CONSUMPTION_BANDS = """
       2.001       10.000       34,96       41,60     1,8975       2,26
       10.001       25.000       47,86       56,95     1,7684       2,10
 """
+
+
+# e-regio Netz 2026: the energy price row first, then a § 14a tariff
+SLP_ENERGY_ROW_FIRST = """
+          Haushaltsbedarf, landwirtschaftlicher Bedarf,
+          gewerblicher Bedarf und sonstiger Bedarf / SLP         netto
+          Arbeitspreis                                         9,02 ct/kWh
+          Grundpreis                                          80,30 Euro/a
+          Entnahme durch steuerbare Verbrauchseinrichtungen nach § 14a EnWG und
+          Speicherheizungen mit Inbetriebnahme vor dem 01.01.2024 netto
+          Arbeitspreis                                         1,89 ct/kWh
+          Grundpreis                                           0,00 Euro/a
+"""
+
+
+# EWV Hamm 2011: SLP prices per voltage level, no single standard tariff
+SLP_PER_VOLTAGE_LEVEL = """
+          Bedarfsart          Grundpreis  Arbeitspreis
+                                 €/a       ct/kWh
+                                 netto      netto
+          Mittelspannung
+                                 15,00      1,37
+          Umspannung zur
+                                 15,00      2,87
+          Niederspannung
+          Niederspannung
+                                 15,00      4,27
+"""
+
+
+# TEN 2026: a row of net and a row of gross prices
+SLP_NET_AND_GROSS_ROWS = """
+          Preisart            Grundpreis in €/a Arbeitspreis in Ct/kWh
+                                                                0358 2696 48
+          Nettopreis                  87,60               5,56  BIC HYVEDEMM498
+          Bruttopreis                104,24               6,62  Persönlich haftender
+"""

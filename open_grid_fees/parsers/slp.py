@@ -94,6 +94,12 @@ def is_gross(net: float, gross: float) -> bool:
     return abs(net * (1 + VAT) - gross) <= GROSS_TOLERANCE
 
 
+def is_gross_of(net: SlpPrices, gross: SlpPrices) -> bool:
+    return is_gross(net.base_price_eur_per_year, gross.base_price_eur_per_year) and (
+        is_gross(net.energy_price_ct_per_kwh, gross.energy_price_ct_per_kwh)
+    )
+
+
 def net_prices(values: list[float], columns: int) -> list[float] | None:
     """Returns the net prices of a row with one value per column, or with the net
     and the gross price of each column, either side by side or net prices first.
@@ -157,8 +163,9 @@ def parse_article_ids(lines: list[str]) -> SlpPrices | None:
 
 def parse_columns(lines: list[str]) -> SlpPrices | None:
     """Reads tables with a header naming the base and the energy price, in either
-    order, and a row with the prices below it, net only or net and gross. The first
-    row that is not a special tariff is taken."""
+    order, and a row with the prices below it, net only or net and gross. Rows of
+    special tariffs are skipped. If the other rows of the table hold different
+    prices, e.g. one row per voltage level, the table is ambiguous and not read."""
     for i, line in enumerate(lines):
         base, energy = BASE.search(line), ENERGY.search(line)
         if not base or not energy or len(line.split()) > MAX_HEADER_WORDS:
@@ -167,7 +174,8 @@ def parse_columns(lines: list[str]) -> SlpPrices | None:
             [(base.start(), "base"), (energy.start(), "energy")]
             + [(m.start(), "other") for m in OTHER_COLUMN.finditer(line)]
         )
-        last = i  # the header or the last row of a special tariff
+        last = i  # the header or the last row of the table
+        readings = set()
         for j in range(i + 1, len(lines)):
             if j - last > MAX_ROW_GAP or (
                 BASE.search(lines[j]) and ENERGY.search(lines[j])
@@ -179,16 +187,24 @@ def parse_columns(lines: list[str]) -> SlpPrices | None:
             if is_special(lines, j):
                 last = j
                 continue
-            last = list(NUMBER.finditer(lines[j]))[-1].end()
-            if EMPTY_CELL.search(lines[j][:last]):
+            end = list(NUMBER.finditer(lines[j]))[-1].end()
+            if EMPTY_CELL.search(lines[j][:end]):
                 break  # a price before the last one is missing, e.g. the base price
             net = net_prices(values, len(columns))
             found = dict(zip([name for _, name in columns], net or [], strict=False))
-            if "base" in found and "energy" in found:
-                reading = SlpPrices(found["base"], found["energy"])
-                if reading.is_plausible():
-                    return reading
-            break  # the first row that is no special tariff holds the prices
+            if "base" not in found or "energy" not in found:
+                if readings:
+                    break  # the rows of prices have ended
+                continue
+            reading = SlpPrices(found["base"], found["energy"])
+            if not reading.is_plausible():
+                break
+            last = j
+            if any(is_gross_of(net, reading) for net in readings):
+                continue  # a row of gross prices below the net ones
+            readings.add(reading)
+        if readings:
+            return readings.pop() if len(readings) == 1 else None
     return None
 
 
@@ -196,7 +212,8 @@ def _price_row(lines: list[str], index: int, name: re.Pattern) -> float | None:
     """Returns the net price of a row labelled with name at index, with the prices
     on the same line or on one of the two lines below. Checks the gross price if the
     row states one."""
-    if not name.match(label(lines[index]).lower()):
+    text = label(lines[index]).lower()
+    if not name.match(text) or SPECIAL.search(text):
         return None
     for j in range(index, min(index + 3, len(lines))):
         values = numbers(lines[j])
@@ -214,19 +231,26 @@ ROW_ENERGY = re.compile(r"(netto-?|wirk)?arbeitspreis\b")
 
 
 def parse_rows(lines: list[str]) -> SlpPrices | None:
-    """Reads tables with a row for the base price followed by a row for the energy
-    price, net only or net and gross."""
+    """Reads tables with a row for the base price and a row for the energy price, in
+    either order, net only or net and gross. Rows of special tariffs are skipped, and
+    a special tariff between the two rows ends the table."""
     for i in range(len(lines)):
-        base = _price_row(lines, i, ROW_BASE)
-        if base is None:
-            continue
-        for j in range(i + 1, min(i + 1 + MAX_PRICE_ROW_GAP, len(lines))):
-            energy = _price_row(lines, j, ROW_ENERGY)
-            if energy is not None:
-                reading = SlpPrices(base, energy)
-                if reading.is_plausible():
-                    return reading
-                break
+        for first, second in ((ROW_BASE, ROW_ENERGY), (ROW_ENERGY, ROW_BASE)):
+            price = _price_row(lines, i, first)
+            if price is None:
+                continue
+            for j in range(i + 1, min(i + 1 + MAX_PRICE_ROW_GAP, len(lines))):
+                if SPECIAL.search(lines[j]):
+                    break
+                other = _price_row(lines, j, second)
+                if other is not None:
+                    base, energy = (
+                        (price, other) if first is ROW_BASE else (other, price)
+                    )
+                    reading = SlpPrices(base, energy)
+                    if reading.is_plausible():
+                        return reading
+                    break
     return None
 
 

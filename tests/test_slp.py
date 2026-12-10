@@ -12,8 +12,11 @@ from tests.sheets import (
     SLP_BASE_AMOUNT,
     SLP_CONSUMPTION_BANDS,
     SLP_ENERGY_FIRST,
+    SLP_ENERGY_ROW_FIRST,
     SLP_NET_AND_GROSS,
+    SLP_NET_AND_GROSS_ROWS,
     SLP_NO_BASE_PRICE,
+    SLP_PER_VOLTAGE_LEVEL,
     SLP_ROWS,
     SLP_ROWS_PRICES_BELOW,
     SLP_SPECIAL_ROWS_FIRST,
@@ -32,6 +35,8 @@ from tests.sheets import (
         (SLP_ROWS_PRICES_BELOW, SlpPrices(90.00, 7.30)),
         (SLP_BASE_AMOUNT, SlpPrices(95.00, 5.96)),
         (SLP_ANNUAL_BASE_PRICE, SlpPrices(30.00, 8.47)),
+        (SLP_ENERGY_ROW_FIRST, SlpPrices(80.30, 9.02)),
+        (SLP_NET_AND_GROSS_ROWS, SlpPrices(87.60, 5.56)),
         (SLP_ARTICLE_IDS, SlpPrices(33.36, 7.46)),
         (SLP_ARTICLE_IDS_DAILY, SlpPrices(102.00, 3.20)),
     ],
@@ -44,6 +49,8 @@ from tests.sheets import (
         "rows_prices_below",
         "base_amount",
         "annual_base_price",
+        "energy_row_first",
+        "net_and_gross_rows",
         "article_ids",
         "article_ids_daily",
     ],
@@ -105,3 +112,7 @@ def test_is_gross(net, gross, expected):
 
 def test_prices_graded_by_consumption_are_no_standard_tariff():
     assert parse_slp_prices(SLP_CONSUMPTION_BANDS) is None
+
+
+def test_prices_per_voltage_level_are_ambiguous():
+    assert parse_slp_prices(SLP_PER_VOLTAGE_LEVEL) is None
