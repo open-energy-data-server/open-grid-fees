@@ -3,7 +3,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 import pytest
-from open_grid_fees.parsers.slp import SlpPrices, is_gross, parse_slp_prices
+from open_grid_fees.parsers.slp import (
+    CONSUMPTION_BAND,
+    SlpPrices,
+    is_gross,
+    parse_slp_prices,
+)
 
 from tests.sheets import (
     SLP_ANNUAL_BASE_PRICE,
@@ -116,3 +121,11 @@ def test_prices_graded_by_consumption_are_no_standard_tariff():
 
 def test_prices_per_voltage_level_are_ambiguous():
     assert parse_slp_prices(SLP_PER_VOLTAGE_LEVEL) is None
+
+
+@pytest.mark.parametrize(
+    "text, band",
+    [("0 2.000", True), ("2.001 - 10.000 kWh", True), ("2026", False), ("10", False)],
+)
+def test_consumption_band(text, band):
+    assert bool(CONSUMPTION_BAND.fullmatch(text)) is band

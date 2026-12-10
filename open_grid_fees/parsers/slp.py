@@ -66,7 +66,7 @@ SPECIAL = re.compile(
 
 # a row of a tariff graded by consumption, e.g. "0 2.000" (kWh), is no standard tariff
 CONSUMPTION_BAND = re.compile(
-    r"(ab\s+)?\d[\d.]*\s*(-|–|bis)?\s*\d[\d.]*(\s*kwh)?", re.I
+    r"(ab\s+)?\d[\d.]*(\s*(-|–|bis)\s*|\s+)\d[\d.]*(\s*kwh)?", re.I
 )
 
 
