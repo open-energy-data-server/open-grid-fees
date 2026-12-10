@@ -13,6 +13,11 @@ from tests.sheets import ROWS_WRAPPED
 ROOT = Path(__file__).parents[1]
 
 
+def read_by_name(cache_dir, name):
+    path = cache_dir / f"{name}.pdf"
+    return path.read_bytes() if path.exists() else None
+
+
 def test_check_validates_the_repository_sources():
     assert cli.main(["--root", str(ROOT), "check"]) == 0
 
@@ -25,6 +30,8 @@ def test_check_reports_invalid_sources(tmp_path):
 
 def test_build_and_ranking(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(dataset, "pdf_text", lambda content: content.decode())
+    # the test files are named by a short name instead of their hash
+    monkeypatch.setattr(dataset, "read_cached", read_by_name)
     shutil.copytree(ROOT / "sources", tmp_path / "sources")
     (tmp_path / "cache").mkdir()
     (tmp_path / "cache" / "abc.pdf").write_text(

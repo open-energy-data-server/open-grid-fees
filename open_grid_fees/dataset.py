@@ -6,6 +6,7 @@
 The build is offline and deterministic: the same cached files give the same CSV files.
 """
 
+import hashlib
 import logging
 import re
 from pathlib import Path
@@ -55,34 +56,45 @@ SLP_FEES = (
 
 
 def build_fees(
-    sheets: list[dict[str, str]], cache_dir: Path
+    sheets: list[dict[str, str]],
+    cache_dir: Path,
+    previous_fees: list[dict[str, str]] = (),
 ) -> tuple[list[dict], list[dict[str, str]]]:
     """Reads the fees of all downloaded price sheets.
 
     Args:
         sheets: rows of data/price_sheets.csv
         cache_dir: directory of the downloaded files
+        previous_fees: rows of data/grid_fees.csv from the last build
 
     Returns:
         The rows of data/grid_fees.csv (one per price) and the rows of
         data/price_sheets.csv with the number of RLM voltage levels read and whether
         the SLP prices were read. Both stay empty for sheets that were never
         downloaded. read_error tells why nothing was read from a sheet, if the reason
-        is known.
+        is known. If a downloaded file of a DSO and year is missing from the cache,
+        the fees of that DSO and year are taken from previous_fees.
     """
     updated = []
     readings: dict[tuple[str, str], list] = {}  # (DSO, year) -> [(sheet, rlm, slp)]
+    missing: set[tuple[str, str]] = set()
     for row in sheets:
         # columns of older versions of the file are dropped, new ones added
         sheet = {column: row.get(column, "") for column in SHEET_COLUMNS}
         updated.append(sheet)
-        path = cache_path(cache_dir, sheet["sha256"]) if sheet["sha256"] else None
-        if path is None or not path.exists():
+        key = (sheet["operator_mastr_number"], sheet["year"])
+        if not sheet["sha256"]:
             sheet["rlm_levels"] = sheet["slp"] = sheet["read_error"] = ""
+            continue
+        content = read_cached(cache_dir, sheet["sha256"])
+        if content is None:
+            # keep the counts of the last build, whose fees are kept
+            log.warning("%s %s: file missing", sheet["operator_name"], sheet["year"])
+            missing.add(key)
             continue
         prices, slp = {}, None
         try:
-            text = pdf_text(path.read_bytes())
+            text = pdf_text(content)
             sheet["read_error"] = check_text(text, sheet["year"])
             if not sheet["read_error"]:
                 prices = parse_rlm_prices(text)
@@ -99,11 +111,16 @@ def build_fees(
             )
         sheet["rlm_levels"] = str(len(prices))
         sheet["slp"] = "0" if slp is None else "1"
-        key = (sheet["operator_mastr_number"], sheet["year"])
         readings.setdefault(key, []).append((sheet, prices, slp))
 
-    fees = []
-    for files in readings.values():
+    fees = [
+        {column: row[column] for column in FEE_COLUMNS}
+        for row in previous_fees
+        if (row["operator_mastr_number"], row["year"]) in missing
+    ]
+    for key, files in readings.items():
+        if key in missing:
+            continue
         sheet = files[0][0]
         source = {
             "operator_mastr_number": sheet["operator_mastr_number"],
@@ -148,12 +165,24 @@ def build_fees(
     fees.sort(
         key=lambda r: (
             r["operator_mastr_number"],
-            r["year"],
+            str(r["year"]),
             r["customer_group"],
-            r["voltage_level"] or 0,
+            int(r["voltage_level"] or 0),
         )
     )
     return fees, updated
+
+
+def read_cached(cache_dir: Path, sha256: str) -> bytes | None:
+    """Returns a downloaded file, or None if it is missing or damaged."""
+    path = cache_path(cache_dir, sha256)
+    if not path.exists():
+        return None
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() != sha256:
+        log.warning("damaged file in the cache: %s", path)
+        return None
+    return content
 
 
 def merge(files: list[dict]) -> dict:

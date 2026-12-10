@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+import hashlib
+
 import pytest
 from open_grid_fees import dataset
 from open_grid_fees.fetch import SHEET_COLUMNS
@@ -33,10 +35,17 @@ Mittelspannung                10,96  6,46   134,52  1,52
 """
 
 
+def read_by_name(cache_dir, name):
+    path = cache_dir / f"{name}.pdf"
+    return path.read_bytes() if path.exists() else None
+
+
 @pytest.fixture
 def cache(tmp_path, monkeypatch):
     # the cached test "PDFs" hold the text of the sheet
     monkeypatch.setattr(dataset, "pdf_text", lambda content: content.decode())
+    # the test files are named by a short name instead of their hash
+    monkeypatch.setattr(dataset, "read_cached", read_by_name)
     (tmp_path / "abc.pdf").write_text(VALID + ROWS_WRAPPED)
     (tmp_path / "slp.pdf").write_text(VALID + ROWS_WRAPPED + SLP_NET_AND_GROSS)
     (tmp_path / "gas.pdf").write_text("Preisblatt Gas 2026")
@@ -221,3 +230,24 @@ def test_ranking_adds_up_the_files_of_a_year():
 def test_check_text(text, error):
     found = dataset.check_text(text, "2026")
     assert (error in found and bool(found)) if error else found == ""
+
+
+def test_a_missing_file_keeps_the_fees_of_the_last_build(cache):
+    fees, _ = dataset.build_fees([_sheet()], cache)
+    previous = [{k: str(v) for k, v in fee.items()} for fee in fees]
+    (cache / "abc.pdf").unlink()
+    again, sheets = dataset.build_fees(
+        [{**_sheet(), "rlm_levels": "3", "slp": "0"}], cache, previous
+    )
+    assert again == previous
+    assert (sheets[0]["rlm_levels"], sheets[0]["slp"]) == ("3", "0")
+
+
+def test_a_damaged_file_is_not_read(tmp_path):
+    content = b"%PDF price sheet"
+    sha256 = hashlib.sha256(content).hexdigest()
+    (tmp_path / f"{sha256}.pdf").write_bytes(content)
+    assert dataset.read_cached(tmp_path, sha256) == content
+    (tmp_path / f"{sha256}.pdf").write_bytes(content[:5])
+    assert dataset.read_cached(tmp_path, sha256) is None
+    assert dataset.read_cached(tmp_path, "0" * 64) is None
