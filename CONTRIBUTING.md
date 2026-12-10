@@ -75,7 +75,7 @@ Monthly power prices, SLP special tariffs, metering or gas need a new module in
 ## Development
 
 ```bash
-python -m pip install -e ".[test]"
+python -m pip install -e ".[dev]"
 pre-commit install   # ruff, ruff format, REUSE and YAML checks before each commit
 pytest
 ```

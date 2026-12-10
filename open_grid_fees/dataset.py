@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Building the dataset from the downloaded price sheets.
 
-The build is offline and deterministic: the same cached files give the same CSV files.
+The build is offline and deterministic: the same cached files give the same CSV files
+with the same versions of pdfplumber and pdfminer.six.
 """
 
 import hashlib

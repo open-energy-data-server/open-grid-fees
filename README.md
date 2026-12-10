@@ -106,7 +106,8 @@ MaStR export ──mastr──> data/operators.csv, data/postcode_operators.csv
 2. `fetch` downloads the sheets, named by their SHA-256. Sheets of the current and later
    years are downloaded again on every run, as DSOs publish preliminary fees until
    15 October and final fees in January.
-3. `build` reads the fees, offline and deterministic: the same files give the same data.
+3. `build` reads the fees, offline and deterministic: the same files give the same data
+   with the same version of pdfplumber and pdfminer.six.
    The sheets have no common layout, so several parsers try the known layouts. An RLM
    value is kept only if it passes the check of Anlage 4 StromNEV: both price pairs of a
    voltage level must cost the same at 2,500 h. SLP prices must lie within plausible
