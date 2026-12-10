@@ -56,6 +56,14 @@ def cache(tmp_path, monkeypatch):
         + "Modul 1 Pauschale Reduzierung -137,13\nModul 2 Arbeitspreis 3,73\n"
         + "Modul 3\nHochlasttarifstufe 13,98\nNiedriglasttarifstufe 2,42\n"
     )
+    # Modul 3 with its windows
+    (tmp_path / "windows.pdf").write_text(
+        VALID
+        + SLP_NET_AND_GROSS
+        + "Modul 3\nHochlasttarifstufe 13,98\nNiedriglasttarifstufe 2,42\n"
+        + "Q1 + Q4\nHT-Zeiten: 17:00-20:00 Uhr\n"
+        + "NT-Zeiten: 00:00-06:00 Uhr | 22:00-24:00 Uhr\n"
+    )
     (tmp_path / "gas.pdf").write_text("Preisblatt Gas 2026")
     (tmp_path / "old.pdf").write_text("Gültig ab 1. Januar 2023" + ROWS_WRAPPED)
     (tmp_path / "scan.pdf").write_text("  \n")
@@ -69,7 +77,7 @@ def cache(tmp_path, monkeypatch):
 
 
 def test_build_fees_writes_one_row_per_price(cache):
-    fees, sheets = dataset.build_fees([_sheet()], cache)
+    fees, sheets, _ = dataset.build_fees([_sheet()], cache)
     assert (sheets[0]["rlm_levels"], sheets[0]["slp"]) == ("3", "0")
     assert len(fees) == 3 * 4
     medium = [f for f in fees if f["voltage_level_name"] == "MS"]
@@ -84,7 +92,7 @@ def test_build_fees_writes_one_row_per_price(cache):
 
 
 def test_unreadable_and_missing_sheets(cache):
-    fees, sheets = dataset.build_fees(
+    fees, sheets, _ = dataset.build_fees(
         [_sheet(sha256="gas"), _sheet(number="SNB940437318166", sha256="")], cache
     )
     assert fees == []
@@ -93,7 +101,7 @@ def test_unreadable_and_missing_sheets(cache):
 
 
 def test_sheets_of_another_year_and_scans_are_not_read(cache):
-    fees, sheets = dataset.build_fees(
+    fees, sheets, _ = dataset.build_fees(
         [_sheet(sha256="old"), _sheet(sha256="scan")], cache
     )
     assert fees == []
@@ -106,12 +114,12 @@ def test_sheets_of_another_year_and_scans_are_not_read(cache):
 def test_build_fees_drops_old_columns(cache):
     old = {**_sheet(), "levels": "3"}
     del old["rlm_levels"], old["slp"]
-    _, sheets = dataset.build_fees([old], cache)
+    _, sheets, _ = dataset.build_fees([old], cache)
     assert list(sheets[0]) == SHEET_COLUMNS
 
 
 def test_build_fees_writes_the_slp_prices(cache):
-    fees, sheets = dataset.build_fees([_sheet(sha256="slp")], cache)
+    fees, sheets, _ = dataset.build_fees([_sheet(sha256="slp")], cache)
     assert (sheets[0]["rlm_levels"], sheets[0]["slp"]) == ("3", "1")
     slp = [f for f in fees if f["customer_group"] == "slp"]
     assert [(f["component"], f["unit"], f["value"]) for f in slp] == [
@@ -123,7 +131,7 @@ def test_build_fees_writes_the_slp_prices(cache):
 
 
 def test_build_fees_writes_the_modules_of_controllable_devices(cache):
-    fees, sheets = dataset.build_fees([_sheet(sha256="modules")], cache)
+    fees, sheets, _ = dataset.build_fees([_sheet(sha256="modules")], cache)
     assert sheets[0]["modules_14a"] == "1+2+3"
     controllable = [f for f in fees if f["customer_group"] == "controllable"]
     assert [(f["component"], f["unit"], f["value"]) for f in controllable] == [
@@ -135,8 +143,38 @@ def test_build_fees_writes_the_modules_of_controllable_devices(cache):
     assert dataset.has_fees(sheets[0], "controllable")
 
 
+def test_build_fees_writes_the_windows_of_modul_3(cache):
+    _, sheets, windows = dataset.build_fees([_sheet(sha256="windows")], cache)
+    assert sheets[0]["modules_14a"] == "3"
+    assert [
+        (w["quarter"], w["tariff"], w["start"], w["end"], w["source_sha256"])
+        for w in windows
+    ] == [
+        (1, "high", "17:00", "20:00", "windows"),
+        (1, "low", "00:00", "06:00", "windows"),
+        (1, "low", "22:00", "24:00", "windows"),
+        (4, "high", "17:00", "20:00", "windows"),
+        (4, "low", "00:00", "06:00", "windows"),
+        (4, "low", "22:00", "24:00", "windows"),
+    ]
+    assert set(windows[0]) == set(dataset.WINDOW_COLUMNS)
+
+
+def test_sheets_without_windows_have_none(cache):
+    _, _, windows = dataset.build_fees([_sheet(sha256="modules")], cache)
+    assert windows == []
+
+
+def test_build_fees_keeps_the_windows_of_a_missing_file(cache):
+    _, _, windows = dataset.build_fees([_sheet(sha256="windows")], cache)
+    (cache / "windows.pdf").unlink()
+    previous = [{k: str(v) for k, v in w.items()} for w in windows]
+    _, _, again = dataset.build_fees([_sheet(sha256="windows")], cache, [], previous)
+    assert again == previous
+
+
 def test_sheets_without_modules_have_no_controllable_fees(cache):
-    fees, sheets = dataset.build_fees([_sheet(sha256="slp")], cache)
+    fees, sheets, _ = dataset.build_fees([_sheet(sha256="slp")], cache)
     assert sheets[0]["modules_14a"] == ""
     assert not [f for f in fees if f["customer_group"] == "controllable"]
 
@@ -161,7 +199,9 @@ POSTCODES = [
 
 
 def test_files_of_one_year_are_merged(cache):
-    fees, sheets = dataset.build_fees([_sheet(sha256="hs"), _sheet(sha256="ms")], cache)
+    fees, sheets, _ = dataset.build_fees(
+        [_sheet(sha256="hs"), _sheet(sha256="ms")], cache
+    )
     assert [s["rlm_levels"] for s in sheets] == ["1", "1"]
     assert {(f["voltage_level"], f["source_sha256"]) for f in fees} == {
         (3, "hs"),
@@ -170,7 +210,7 @@ def test_files_of_one_year_are_merged(cache):
 
 
 def test_files_that_disagree_on_a_level_drop_it(cache):
-    fees, _ = dataset.build_fees(
+    fees, _, _ = dataset.build_fees(
         [_sheet(sha256="hs"), _sheet(sha256="ms"), _sheet(sha256="ms2")], cache
     )
     assert {f["voltage_level"] for f in fees} == {3}
@@ -270,10 +310,10 @@ def test_check_text(text, error):
 
 
 def test_a_missing_file_keeps_the_fees_of_the_last_build(cache):
-    fees, _ = dataset.build_fees([_sheet()], cache)
+    fees, _, _ = dataset.build_fees([_sheet()], cache)
     previous = [{k: str(v) for k, v in fee.items()} for fee in fees]
     (cache / "abc.pdf").unlink()
-    again, sheets = dataset.build_fees(
+    again, sheets, _ = dataset.build_fees(
         [{**_sheet(), "rlm_levels": "3", "slp": "0"}], cache, previous
     )
     assert again == previous
@@ -291,6 +331,6 @@ def test_a_damaged_file_is_not_read(tmp_path):
 
 
 def test_fees_name_their_carrier(cache):
-    fees, sheets = dataset.build_fees([_sheet()], cache)
+    fees, sheets, _ = dataset.build_fees([_sheet()], cache)
     assert {f["carrier"] for f in fees} == {"electricity"}
     assert sheets[0]["carrier"] == "electricity"

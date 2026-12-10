@@ -9,7 +9,7 @@ Open Energy Platform and found by tools that read OEMetadata.
 """
 
 from open_grid_fees import mastr
-from open_grid_fees.dataset import COVERAGE_COLUMNS, FEE_COLUMNS
+from open_grid_fees.dataset import COVERAGE_COLUMNS, FEE_COLUMNS, WINDOW_COLUMNS
 from open_grid_fees.fetch import SHEET_COLUMNS
 
 METADATA_VERSION = "OEMetadata-2.0.4"
@@ -198,6 +198,39 @@ FIELDS = {
             [IDENTIFIER],
         ),
     },
+    "time_windows": {
+        "quarter": (
+            "integer",
+            False,
+            None,
+            "quarter of the year in which the window applies: 1 to 4",
+            [],
+        ),
+        "tariff": (
+            "text",
+            False,
+            None,
+            "high: the high energy price of Modul 3 applies in the window; low: the "
+            "low one. The standard tariff applies at all other times of the quarter",
+            [],
+        ),
+        "start": ("text", False, None, "start of the window, HH:MM local time", []),
+        "end": (
+            "text",
+            False,
+            None,
+            "end of the window, HH:MM local time, excluded; 24:00 is midnight. A "
+            "window ending before its start runs over midnight",
+            [],
+        ),
+        "source_sha256": (
+            "text",
+            False,
+            None,
+            "SHA-256 of the price sheet, see price_sheets.csv",
+            [IDENTIFIER],
+        ),
+    },
     "price_sheets": {
         "url": ("text", False, None, "URL of the price sheet", []),
         "sha256": (
@@ -376,6 +409,17 @@ RESOURCES = [
         "DSO",
     ),
     (
+        "time_windows",
+        "Time windows of the time-variable grid fees (§ 14a EnWG, Modul 3)",
+        "One row per daily window of the high or low tariff of Modul 3 and quarter, "
+        "read from the price sheets of the DSOs.",
+        WINDOW_COLUMNS,
+        ["operator_mastr_number", "year", "carrier", "quarter", "tariff", "start"],
+        ["CC-BY-4.0"],
+        [PRICE_SHEETS],
+        "DSO",
+    ),
+    (
         "coverage",
         "Coverage of the grid fees",
         "Share of the postcodes whose main DSO has fees, per year and customer group.",
@@ -409,6 +453,12 @@ RESOURCES = [
 ]
 FOREIGN_KEYS = {
     "grid_fees": [
+        {
+            "fields": ["source_sha256"],
+            "reference": {"resource": "price_sheets", "fields": ["sha256"]},
+        }
+    ],
+    "time_windows": [
         {
             "fields": ["source_sha256"],
             "reference": {"resource": "price_sheets", "fields": ["sha256"]},

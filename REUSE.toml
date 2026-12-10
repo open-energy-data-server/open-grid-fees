@@ -3,7 +3,7 @@ SPDX-PackageName = "open-grid-fees"
 
 # the dataset: CC BY 4.0
 [[annotations]]
-path = ["data/grid_fees.csv", "data/price_sheets.csv"]
+path = ["data/grid_fees.csv", "data/price_sheets.csv", "data/time_windows.csv"]
 precedence = "override"
 SPDX-FileCopyrightText = "Open Grid Fees Contributors"
 SPDX-License-Identifier = "CC-BY-4.0"

@@ -29,6 +29,7 @@ All files are in [`data/`](data/), as CSV (UTF-8, comma-separated). See
 | file | content | licence |
 |---|---|---|
 | `grid_fees.csv` | one row per price: DSO, year, carrier, customer group, voltage level, component, unit, value | CC BY 4.0 |
+| `time_windows.csv` | the daily windows of the high and low tariff of Modul 3 of § 14a EnWG, per quarter | CC BY 4.0 |
 | `price_sheets.csv` | each listed price sheet with URL, SHA-256 and which fees were read | CC BY 4.0 |
 | `coverage.csv` | share of the postcodes whose main DSO has fees, per year and customer group | CC BY 4.0 and DL-DE-BY-2.0 |
 | `operators.csv` | every electricity DSO in the MaStR with its postcodes | DL-DE-BY-2.0 |
@@ -43,7 +44,7 @@ Currently read:
   energy price (ct/kWh) of the standard tariff;
 - controllable consumption devices under § 14a EnWG, e.g. heat pumps and wallboxes: the
   discount of Modul 1 (EUR/a) and the energy price of Modul 2 (ct/kWh), from 2024, and
-  the high and low energy prices of Modul 3 (ct/kWh), from 2025.
+  the high and low energy prices of Modul 3 (ct/kWh) and their time windows, from 2025.
 
 All prices are net. The years reach back to 2009, as far as the DSOs still publish their
 past sheets; `coverage.csv` shows the coverage of each year.
@@ -119,6 +120,7 @@ flowchart LR
         postcodes["postcode_operators.csv"]
         sheets["price_sheets.csv"]
         fees["grid_fees.csv"]
+        windows["time_windows.csv"]
         coverage["coverage.csv"]
         meta["metadata.json"]
     end
@@ -126,7 +128,7 @@ flowchart LR
     bnetza --> mastr --> operators & postcodes
     dso & yml --> fetch --> cache --> build
     fetch --> sheets
-    build --> fees & coverage & meta
+    build --> fees & windows & coverage & meta
     postcodes -. postcodes per DSO .-> build
 ```
 
@@ -189,8 +191,10 @@ code. See [CONTRIBUTING.md](CONTRIBUTING.md).
   does not tell it reliably. Sheets of the next year are preliminary until the DSO
   publishes the final ones, usually in December, and `fetch` then replaces them if the
   URL stays the same.
-- Not read yet: monthly power prices, SLP special tariffs, the time windows of Modul 3
-  of § 14a EnWG, metering, gas.
+- Not read yet: monthly power prices, SLP special tariffs, metering, gas.
+- The time windows of Modul 3 are read from fewer sheets than its prices, only from
+  clear layouts, and are checked less strictly, see
+  [docs/data.md](docs/data.md#time_windowscsv).
 - The DSOs of a postcode are counted from its solar units: postcodes without solar units
   are missing, and a postcode served by several DSOs is assigned to the one with the most
   units (`main_operator`). `share` gives the split.

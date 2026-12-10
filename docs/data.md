@@ -57,9 +57,40 @@ wallboxes, storage, air conditioning in the low voltage grid) choose a module:
 
 Modul 1 and 2 are read only if they match the formula of the BNetzA, Modul 3 only
 within the bounds of the BNetzA, see [parsers.md](parsers.md). The time windows of
-Modul 3 are not included yet.
+Modul 3 are in `time_windows.csv`.
 
 Not included: surcharges (KWKG, § 19 StromNEV, offshore), concession fees, metering, taxes.
+
+## time_windows.csv
+
+The daily time windows of the high and the low tariff of Modul 3 (§ 14a EnWG), one row
+per window and quarter. The standard tariff applies at all other times, and in the
+quarters without rows. The prices are in `grid_fees.csv`.
+
+| column | content |
+|---|---|
+| `operator_mastr_number`, `operator_name`, `year`, `carrier` | as in `grid_fees.csv` |
+| `quarter` | quarter of the year, 1 to 4 |
+| `tariff` | `high` or `low` |
+| `start` | start of the window, `HH:MM` local time |
+| `end` | end of the window, `HH:MM`, excluded; `24:00` is midnight. A window ending before its start runs over midnight, e.g. `22:00` to `06:00` |
+| `source_sha256` | SHA-256 of the price sheet, see `price_sheets.csv` |
+
+The windows are checked less strictly than the prices: there is no control
+calculation like that of Anlage 4 StromNEV. A sheet gives windows only if
+
+- its prices of Modul 3 were read;
+- the HT has at least 2 hours a day and the NT at least 15 minutes, and they do not
+  overlap (BNetzA);
+- the windows apply in at least two quarters, the same in each;
+- the windows of the three tariffs cover each quarter hour of the day once, if the
+  sheet gives those of the ST as well.
+
+Unclear layouts give no windows rather than guessed ones, see
+[parsers.md](parsers.md). The BNetzA asks the DSOs to set the windows so that a
+household with the standard load profile pays the same as with the standard tariff.
+This is not checked: the DSOs use different load profiles, and the sheets we read
+deviate from this by a factor of up to 4.
 
 ## price_sheets.csv
 

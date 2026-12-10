@@ -22,6 +22,7 @@ from open_grid_fees.parsers.controllable import parse_controllable_prices
 from open_grid_fees.parsers.rlm import parse_rlm_prices
 from open_grid_fees.parsers.slp import parse_slp_prices
 from open_grid_fees.parsers.time_variable import parse_module_3_prices
+from open_grid_fees.parsers.time_windows import parse_module_3_windows
 
 log = logging.getLogger(__name__)
 
@@ -37,6 +38,17 @@ FEE_COLUMNS = [
     "utilisation",
     "unit",
     "value",
+    "source_sha256",
+]
+WINDOW_COLUMNS = [
+    "operator_mastr_number",
+    "operator_name",
+    "year",
+    "carrier",
+    "quarter",
+    "tariff",
+    "start",
+    "end",
     "source_sha256",
 ]
 COVERAGE_COLUMNS = [
@@ -74,21 +86,25 @@ def build_fees(
     sheets: list[dict[str, str]],
     cache_dir: Path,
     previous_fees: list[dict[str, str]] = (),
-) -> tuple[list[dict], list[dict[str, str]]]:
+    previous_windows: list[dict[str, str]] = (),
+) -> tuple[list[dict], list[dict[str, str]], list[dict]]:
     """Reads the fees of all downloaded price sheets.
 
     Args:
         sheets: rows of data/price_sheets.csv
         cache_dir: directory of the downloaded files
         previous_fees: rows of data/grid_fees.csv from the last build
+        previous_windows: rows of data/time_windows.csv from the last build
 
     Returns:
-        The rows of data/grid_fees.csv (one per price) and the rows of
+        The rows of data/grid_fees.csv (one per price), the rows of
         data/price_sheets.csv with the number of RLM voltage levels read and whether
-        the SLP prices were read. Both stay empty for sheets that were never
-        downloaded. read_error tells why nothing was read from a sheet, if the reason
-        is known. If a downloaded file of a DSO and year is missing from the cache,
-        the fees of that DSO and year are taken from previous_fees.
+        the SLP prices and § 14a modules were read, and the rows of
+        data/time_windows.csv (one per window of Modul 3 and quarter). The counts stay
+        empty for sheets that were never downloaded. read_error tells why nothing was
+        read from a sheet, if the reason is known. If a downloaded file of a DSO and
+        year is missing from the cache, its fees and windows are taken from the last
+        build.
     """
     updated = []
     # (DSO, carrier, year) -> [(sheet, rlm, slp)]
@@ -144,12 +160,18 @@ def build_fees(
         )
         readings.setdefault(key, []).append((sheet, prices, slp, modules))
 
-    fees = []
+    fees, windows = [], []
     for row in previous_fees:
         fee = {column: row.get(column, "") for column in FEE_COLUMNS}
         fee["carrier"] = fee["carrier"] or "electricity"
         if (fee["operator_mastr_number"], fee["carrier"], fee["year"]) in missing:
             fees.append(fee)
+    for row in previous_windows:
+        window = {column: row.get(column, "") for column in WINDOW_COLUMNS}
+        if (window["operator_mastr_number"], window["carrier"], window["year"]) in (
+            missing
+        ):
+            windows.append(window)
     for key, files in readings.items():
         if key in missing:
             continue
@@ -214,6 +236,19 @@ def build_fees(
                         "source_sha256": sha256,
                     }
                 )
+        if "module_3_windows" in modules:
+            reading, sha256 = modules["module_3_windows"]
+            windows += window_rows(source, reading, sha256)
+    windows.sort(
+        key=lambda r: (
+            r["operator_mastr_number"],
+            str(r["year"]),
+            r["carrier"],
+            int(r["quarter"]),
+            r["tariff"],
+            r["start"],
+        )
+    )
     fees.sort(
         key=lambda r: (
             r["operator_mastr_number"],
@@ -223,7 +258,31 @@ def build_fees(
             int(r["voltage_level"] or 0),
         )
     )
-    return fees, updated
+    return fees, updated, windows
+
+
+def clock(minutes: int, end: bool = False) -> str:
+    """Returns a time of day as HH:MM; a window ending at midnight ends at 24:00."""
+    if end and minutes == 0:
+        return "24:00"
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+
+def window_rows(source: dict, reading, sha256: str) -> list[dict]:
+    """Returns the rows of data/time_windows.csv of the windows of a sheet."""
+    return [
+        {
+            **source,
+            "quarter": quarter,
+            "tariff": tariff,
+            "start": clock(start),
+            "end": clock(end, end=True),
+            "source_sha256": sha256,
+        }
+        for quarter in reading.quarters
+        for tariff, spans in (("high", reading.high), ("low", reading.low))
+        for start, end in spans
+    ]
 
 
 def read_cached(cache_dir: Path, sha256: str) -> bytes | None:
@@ -238,8 +297,9 @@ def read_cached(cache_dir: Path, sha256: str) -> bytes | None:
     return content
 
 
-def read_modules(text: str, slp_energy_price: float, year: int) -> dict[str, float]:
-    """Returns the fees of the § 14a modules of a sheet by their component."""
+def read_modules(text: str, slp_energy_price: float, year: int) -> dict:
+    """Returns the fees of the § 14a modules of a sheet by their component, and the
+    windows of Modul 3 as module_3_windows."""
     modules = {}
     controllable = parse_controllable_prices(text, slp_energy_price, year)
     if controllable is not None:
@@ -249,6 +309,8 @@ def read_modules(text: str, slp_energy_price: float, year: int) -> dict[str, flo
     if module_3 is not None:
         modules["module_3_energy_price_high"] = module_3.high_ct_per_kwh
         modules["module_3_energy_price_low"] = module_3.low_ct_per_kwh
+        # the windows only where the prices of Modul 3 were read
+        modules["module_3_windows"] = parse_module_3_windows(text, year)
     return {
         component: value for component, value in modules.items() if value is not None
     }

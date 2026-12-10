@@ -69,12 +69,14 @@ def cmd_fetch(paths: Paths, args: argparse.Namespace) -> None:
 
 
 def cmd_build(paths: Paths, args: argparse.Namespace) -> None:
-    fees, sheets = dataset.build_fees(
+    fees, sheets, windows = dataset.build_fees(
         read_csv(paths.data("price_sheets")),
         paths.cache,
         read_csv(paths.data("grid_fees")),
+        read_csv(paths.data("time_windows")),
     )
     write_csv(paths.data("grid_fees"), dataset.FEE_COLUMNS, fees)
+    write_csv(paths.data("time_windows"), dataset.WINDOW_COLUMNS, windows)
     write_csv(paths.data("price_sheets"), fetch.SHEET_COLUMNS, sheets)
     coverage = dataset.coverage(read_csv(paths.data("postcode_operators")), sheets)
     write_csv(paths.data("coverage"), dataset.COVERAGE_COLUMNS, coverage)
