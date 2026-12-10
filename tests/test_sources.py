@@ -87,6 +87,16 @@ def test_a_year_may_list_several_files(tmp_path):
             "    2026: [https://x, https://x]",
             "repeated",
         ),
+        (
+            "- mastr_number: SNB916123648602\n  name: X\n  price_sheets:\n"
+            "    2999: https://x",
+            "no year",
+        ),
+        ("- SNB916123648602", "no DSO with keys"),
+        (
+            "- mastr_number: SNB916123648602\n  name: X\n  price_sheets: [https://x]",
+            "must map years to URLs",
+        ),
     ],
 )
 def test_invalid_entries_are_named(tmp_path, entry, message):

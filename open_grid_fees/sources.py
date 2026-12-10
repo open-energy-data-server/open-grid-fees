@@ -5,6 +5,7 @@
 
 import re
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -38,10 +39,16 @@ def load_price_sheets(path: Path) -> list[PriceSheet]:
         SourceError: naming every invalid entry.
     """
     operators = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    if not isinstance(operators, list):
+        raise SourceError("the file must hold a list of DSOs")
     errors = []
     sheets = []
     seen = set()
+    last_year = date.today().year + 1  # fees are published for the next year
     for index, operator in enumerate(operators):
+        if not isinstance(operator, dict):
+            errors.append(f"entry {index + 1}: no DSO with keys, but {operator!r}")
+            continue
         where = f"entry {index + 1} ({operator.get('name', '?')})"
         missing = REQUIRED_KEYS - operator.keys()
         unknown = operator.keys() - REQUIRED_KEYS - OPTIONAL_KEYS
@@ -56,9 +63,15 @@ def load_price_sheets(path: Path) -> list[PriceSheet]:
         if number in seen:
             errors.append(f"{where}: {number} is listed twice")
         seen.add(number)
-        for year, urls in (operator["price_sheets"] or {}).items():
-            if not isinstance(year, int) or year < FIRST_YEAR:
-                errors.append(f"{where}: {year} is no year from {FIRST_YEAR}")
+        price_sheets = operator["price_sheets"] or {}
+        if not isinstance(price_sheets, dict):
+            errors.append(f"{where}: price_sheets must map years to URLs")
+            continue
+        for year, urls in price_sheets.items():
+            if not isinstance(year, int) or not FIRST_YEAR <= year <= last_year:
+                errors.append(
+                    f"{where}: {year} is no year from {FIRST_YEAR} to {last_year}"
+                )
                 continue
             # one URL or a list of URLs, e.g. a file per voltage level
             files = urls if isinstance(urls, list) else [urls]
