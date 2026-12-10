@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from open_grid_fees.parsers.common import (
     NUMBER,
     VOLTAGE,
+    is_gross,
     is_hypothetical,
     label,
     numbers,
@@ -37,9 +38,6 @@ MIN_BASE_PRICE_EUR_PER_YEAR = 10
 MAX_BASE_PRICE_EUR_PER_YEAR = 500
 MIN_ENERGY_PRICE_CT_PER_KWH = 1
 MAX_ENERGY_PRICE_CT_PER_KWH = 25
-# German VAT; the gross prices are rounded to 2 decimals
-VAT = 0.19
-GROSS_TOLERANCE = 0.011
 # the rows of a table follow the header or the row before within this many lines
 MAX_ROW_GAP = 6
 # headers are short, longer lines are running text
@@ -88,11 +86,6 @@ class SlpPrices:
             <= self.energy_price_ct_per_kwh
             <= MAX_ENERGY_PRICE_CT_PER_KWH
         )
-
-
-def is_gross(net: float, gross: float) -> bool:
-    """Tells whether gross is the net price plus VAT, rounded to 2 decimals."""
-    return abs(net * (1 + VAT) - gross) <= GROSS_TOLERANCE
 
 
 def is_gross_of(net: SlpPrices, gross: SlpPrices) -> bool:

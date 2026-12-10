@@ -395,3 +395,101 @@ HYPOTHETICAL_TABLE = """
             Umspannung Mittel -/Niederspannung 21,32 8,11    191,90      1,29
             Niederspannungsnetz         22,25      8,76      201,36      1,60
 """
+
+
+# Netze Duisburg 2026: a second table with "Umspannung Mittel-/" above its row
+LABEL_SLASH_ABOVE = """
+                                                                    gende
+          Spannungsebene        < 2.500 h/a         ≥ 2.500 h/a
+                                                                  Netzentgelt-
+                          Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis reduktion
+                            EUR/kWa   ct/kWh   EUR/kWa    ct/kWh    EUR/a
+          Umspannung Mittel-/
+          Niederspannung     12,77     6,75     135,38    1,84     -119,28
+          (USp. MS/NS)
+          Niederspannung (NS) 16,92    7,71     136,38    2,94     -119,28
+"""
+
+
+# Bielefelder Netz 2026: "Mittelspannung/" and the sign of a discount in the row
+LABEL_CUT_AND_MINUS = """
+                        Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis Pauschale Netzent-
+          Netzkunden mit                                          geltreduzierung
+          Lastgangzählung [€/kW/a]  [Cent/kWh] [€/kW/a] [Cent/kWh]
+                                                                      [€/a]
+          Umspannung
+          Mittelspannung/   13,67     6,07      132,15     1,33      -109,61
+          Niederspannung
+          Niederspannung    15,46     6,98      107,40     3,30      -109,61
+"""
+
+
+# ENERVIE Vernetzt 2026: "Umspannung Höchst-" above "/Hochspannung"
+LABEL_SLASH_BELOW = """
+           für Entnahme
+           mit Leistungsmessung < 2.500 h/a            >= 2.500 h/a
+                          Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis
+                            €/kWa         ct/kWh        €/kWa      ct/kWh
+           Umspannung Höchst-
+           /Hochspannung    17,18          2,81          76,70     0,43
+           (HöS/HS)
+           Hochspannung (HS) 17,72         4,00         117,67     0,01
+           Umspannung Hoch-
+           /Mittelspannung  21,31          4,48         129,98     0,14
+           (HS/MS)
+           Mittelspannung (MS) 24,82       5,52         145,25     0,70
+"""
+
+
+# NEW Netz 2026: "einschl." reaches into the column of the numbers
+LABEL_EINSCHL_CUT = """
+                                          Arbeitspreis             Arbeitspreis
+                             Leistungspreis           Leistungspreis
+             Entnahmestelle in
+                                 €/kW        Ct/kWh      €/kW        Ct/kWh
+             Mittelspannung einschl.
+                                18,36         5,05      129,16        0,62
+             Umspannung
+             Niederspannung     30,46         5,70      140,53        1,29
+"""
+
+
+# Hamm 2010: a level without fees, with dashes
+ROW_OF_DASHES = """
+                                     < 2.500               >= 2.500
+                               Vollbenutzungsstunden Vollbenutzungsstunden
+                             Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis
+          Entnahmestelle:
+                                €/kWa     Cent/kWh    €/kWa     Cent/kWh
+          Hochspannungsnetz       -          -          -          -
+          Umspannung zur
+                                 5,52       1,46       36,66      0,21
+          Mittelspannung
+          Mittelspannungsnetz    7,97       2,01       49,62      0,34
+          Umspannung zur
+"""
+
+
+# Bonn-Netz 2026: a table of net and one of gross prices
+NET_AND_GROSS_TABLES = """
+               Der Jahresleistungspreis und der Arbeitspreis richten sich nach der Jahresbenutzungsdauer und
+               der jeweiligen Spannungsebene:
+                                    Jahresbenutzungsdauer Jahresbenutzungsdauer
+               Nettoentgelte
+                                         < 2.500 h          ≥ 2.500 h
+                                  Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis
+               Entnahme aus         €/(kW*a)  ct/kWh   €/(kW*a)  ct/kWh
+               Umspannung HS/MS      24,89     4,84     140,11    0,23
+               Mittelspannung (MS)   29,98     4,75     119,30    1,17
+               Umspannung MS/NS      30,66     5,01     120,38    1,43
+               Niederspannung (NS)   30,56     5,14     111,73    1,90
+                                    Jahresbenutzungsdauer Jahresbenutzungsdauer
+               Bruttoentgelte
+                                         < 2.500 h          ≥ 2.500 h
+                                  Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis
+               Entnahme aus         €/(kW*a)  ct/kWh   €/(kW*a)  ct/kWh
+               Umspannung HS/MS      29,62     5,76     166,73    0,27
+               Mittelspannung (MS)   35,68     5,65     141,97    1,39
+               Umspannung MS/NS      36,49     5,96     143,25    1,70
+               Niederspannung (NS)   36,37     6,12     132,96    2,26
+"""

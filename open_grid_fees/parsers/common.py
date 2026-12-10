@@ -98,6 +98,10 @@ def voltage_level(text: str) -> int | None:
     return named[0] if len(named) == 1 else None
 
 
+# a row whose prices are dashes, e.g. a level without fees: "Hochspannungsnetz - - - -"
+NO_PRICES = re.compile(r"[^\W\d_].*?(\s+[-–]){2,}\s*$")
+
+
 def text_blocks(lines: list[str], index: int) -> tuple[str, str]:
     """Returns the text lines directly above and below a row of numbers, at most two
     each, which hold the label if it is wrapped around the numbers.
@@ -114,13 +118,23 @@ def text_blocks(lines: list[str], index: int) -> tuple[str, str]:
         found: list[str] = []
         empty = 0
         for i in indices:
-            if not 0 <= i < len(lines) or numbers(lines[i]):
-                break
+            if (
+                not 0 <= i < len(lines)
+                or numbers(lines[i])
+                or NO_PRICES.search(lines[i])
+            ):
+                break  # a row of its own, with prices or dashes
             across = lines[i][column - 1 : column + 1] if column else ""
             overhang = len(lines[i].rstrip()) - (column or 0)
             if len(across) == 2 and across.isalpha() and overhang > MAX_LABEL_OVERHANG:
                 break  # running text across the columns of the numbers, no label
-            stripped = lines[i][:column].strip()
+            line, end = lines[i], column
+            if end:  # keep a word that reaches into the column whole, e.g. "einschl."
+                while end < len(line) and not line[end - 1].isspace():
+                    if line[end].isspace():
+                        break
+                    end += 1
+            stripped = line[:end].strip()
             if not stripped:
                 empty += 1
                 if empty > 1:
@@ -178,6 +192,10 @@ def label_sides(lines: list[str], rows: list[int]) -> dict[int, str | None]:
     return sides
 
 
+# a label cut after part of a voltage level, e.g. "Mittelspannung/" or "Mittel-"
+CUT_LEVEL = re.compile(r"(hoch|mittel|nieder|h(ö|oe)chst|spannung|span)\s*[-/]$", re.I)
+
+
 def row_level(
     lines: list[str], index: int, previous: int | None, side: str | None = None
 ) -> int | None:
@@ -189,10 +207,24 @@ def row_level(
     the table stand "above" or "below" their rows (see label_sides); without it, a
     row between two labels of different levels has no level.
     """
-    own = label(lines[index])
+    # without the sign of a negative number in a later column, e.g. "-109,61"
+    own = re.sub(r"(\s+-)+$", "", label(lines[index]))
+    named = re.search(r"[^\W\d_]", own) is not None  # not e.g. the "-" of "-131,28"
+    head = lines[index - 1].strip() if index > 0 else ""
+    if named and not numbers(head) and (head.endswith("/") or own.startswith("/")):
+        # "Umspannung Mittel-/" above "Niederspannung 12,77 ..." or "Umspannung
+        # Höchst-" above "/Hochspannung 17,18 ..."
+        if (level := voltage_level(f"{head}{own}")) is not None:
+            return level
+    above, below = text_blocks(lines, index)
+    if CUT_LEVEL.search(own):
+        # "Mittelspannung/ 13,67 ..." or "Umspannung Mittel- 16,46 ..." go on below
+        if (level := voltage_level(f"{own}{below}")) is not None:
+            return level
+        if (level := voltage_level(f"{above} {own} {below}")) is not None:
+            return level
     if (level := voltage_level(own)) is not None:
         return level
-    above, below = text_blocks(lines, index)
     if "umspann" in own.lower():
         # "Umspannung 8,13 ..." followed by "Mittel-/ Niederspannung"
         if (level := voltage_level(f"{own} {below}")) is not None:
@@ -200,6 +232,7 @@ def row_level(
     wrapped = (
         below.lower().startswith(("einschl", "(", "in "))
         or above.rstrip().endswith("/")
+        or above.lower().rstrip().endswith(("einschl.", "inkl."))
         or voltage_level(above) is None
     )
     if wrapped and (level := voltage_level(f"{above} {below}")) is not None:
@@ -223,10 +256,20 @@ HYPOTHETICAL = re.compile(
     re.I,
 )
 # a table of hypothetical fees starts within this many lines of that text
-HYPOTHETICAL_LINES = 15
+HYPOTHETICAL_LINES = 25
 
 
 def is_hypothetical(lines: list[str], index: int) -> bool:
     """Tells whether the row at index belongs to a table of hypothetical fees."""
     start = max(0, index - HYPOTHETICAL_LINES)
     return any(HYPOTHETICAL.search(line) for line in lines[start : index + 1])
+
+
+# German VAT; the gross prices are rounded to 2 decimals
+VAT = 0.19
+GROSS_TOLERANCE = 0.011
+
+
+def is_gross(net: float, gross: float) -> bool:
+    """Tells whether gross is the net price plus VAT, rounded to 2 decimals."""
+    return abs(net * (1 + VAT) - gross) <= GROSS_TOLERANCE

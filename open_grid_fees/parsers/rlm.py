@@ -13,12 +13,13 @@ lets every reading be checked.
 import logging
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 
 from open_grid_fees.parsers.common import (
     MAX_LABEL_LENGTH,
     NUMBER,
     VOLTAGE,
+    is_gross,
     is_hypothetical,
     label_sides,
     numbers,
@@ -157,13 +158,32 @@ def parse_rows(lines: list[str]) -> dict[int, RlmPrices]:
 
 
 def unique(found: dict) -> dict:
-    """Returns the single reading of each key. A key with different readings, e.g.
-    a level of the standard table and of a table of another tariff, is dropped, as
-    it is unclear which one is meant."""
+    """Returns the single reading of each key. A reading that holds the gross prices
+    of another one is skipped. A key with still different readings, e.g. a level of
+    the standard table and of a table of another tariff, is dropped, as it is unclear
+    which one is meant."""
+    found = {
+        key: {r for r in readings if not any(is_gross_of(n, r) for n in readings)}
+        for key, readings in found.items()
+    }
     for key, readings in found.items():
         if len(readings) > 1:
             log.warning("different prices for %s, dropped: %s", key, readings)
     return {key: next(iter(r)) for key, r in found.items() if len(r) == 1}
+
+
+def is_gross_of(net: RlmPrices, gross: RlmPrices) -> bool:
+    """Tells whether gross holds the prices of net plus VAT."""
+    if (
+        not isinstance(net, RlmPrices)
+        or not isinstance(gross, RlmPrices)
+        or net == gross
+    ):
+        return False
+    return all(
+        is_gross(getattr(net, field.name), getattr(gross, field.name))
+        for field in fields(RlmPrices)
+    )
 
 
 def is_daily(annual: float, daily: float) -> bool:
