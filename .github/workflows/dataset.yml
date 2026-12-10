@@ -5,7 +5,9 @@
 # Downloads the listed price sheets, rebuilds the dataset and opens a pull request
 # with the changes, so that every change of the data is reviewed.
 # Needs "Allow GitHub Actions to create and approve pull requests" in the repository
-# settings (Actions > General).
+# settings (Actions > General). Pull requests opened with the default GITHUB_TOKEN do
+# not start the CI workflow; to run it, set a secret DATASET_TOKEN (a fine-grained
+# token or GitHub App token with contents and pull requests write access).
 
 name: Update dataset
 
@@ -25,9 +27,7 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: dataset
@@ -36,15 +36,20 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    # reading the MaStR takes about 10 minutes, building the dataset about 15
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
       - run: python -m pip install .
 
       - name: Restore the downloaded price sheets
-        uses: actions/cache@v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: cache/*.pdf
           key: price-sheets-${{ github.run_id }}
@@ -64,8 +69,9 @@ jobs:
       - name: Ranking of the largest DSOs
         run: open-grid-fees ranking --top 50 >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
+          token: ${{ secrets.DATASET_TOKEN || github.token }}
           branch: dataset-update
           commit-message: "data: update the dataset"
           title: "data: update the dataset"
