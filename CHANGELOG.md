@@ -14,6 +14,7 @@ SPDX-License-Identifier: CC-BY-4.0
 - `data/metadata.json`: metadata of all files in the OEMetadata standard 2.0, linked
   to the Open Energy Ontology.
 - Fees of controllable consumption devices under § 14a EnWG: the discount of Modul 1
-  and the energy price of Modul 2, checked against the formula of the BNetzA.
+  and the energy price of Modul 2, checked against the formula of the BNetzA, and the
+  high and low energy prices of Modul 3, checked against the bounds of the BNetzA.
 - A column `carrier` (`electricity`) in the data files, so that gas grid fees can be
   added without changing the format.

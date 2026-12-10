@@ -21,6 +21,7 @@ from open_grid_fees.parsers.controllable import (
 from open_grid_fees.parsers.controllable import parse_controllable_prices
 from open_grid_fees.parsers.rlm import parse_rlm_prices
 from open_grid_fees.parsers.slp import parse_slp_prices
+from open_grid_fees.parsers.time_variable import parse_module_3_prices
 
 log = logging.getLogger(__name__)
 
@@ -60,10 +61,12 @@ SLP_FEES = (
     ("base_price", "EUR/a", "base_price_eur_per_year"),
     ("energy_price", "ct/kWh", "energy_price_ct_per_kwh"),
 )
-# (module, component, unit, field of ControllablePrices)
+# (module, component, unit)
 CONTROLLABLE_FEES = (
-    ("1", "module_1_discount", "EUR/a", "module_1_discount_eur_per_year"),
-    ("2", "module_2_energy_price", "ct/kWh", "module_2_energy_price_ct_per_kwh"),
+    ("1", "module_1_discount", "EUR/a"),
+    ("2", "module_2_energy_price", "ct/kWh"),
+    ("3", "module_3_energy_price_high", "ct/kWh"),
+    ("3", "module_3_energy_price_low", "ct/kWh"),
 )
 
 
@@ -107,7 +110,7 @@ def build_fees(
             log.warning("%s %s: file missing", sheet["operator_name"], sheet["year"])
             missing.add(key)
             continue
-        prices, slp, controllable = {}, None, None
+        prices, slp, modules = {}, None, {}
         try:
             text = pdf_text(content)
             sheet["read_error"] = check_text(text, sheet["year"])
@@ -115,7 +118,7 @@ def build_fees(
                 prices = parse_rlm_prices(text)
                 slp = parse_slp_prices(text)
                 if slp is not None:
-                    controllable = parse_controllable_prices(
+                    modules = read_modules(
                         text, slp.energy_price_ct_per_kwh, int(sheet["year"])
                     )
         except Exception as error:
@@ -130,12 +133,15 @@ def build_fees(
             )
         sheet["rlm_levels"] = str(len(prices))
         sheet["slp"] = "0" if slp is None else "1"
-        modules = {
-            module: getattr(controllable, field)
-            for module, _, _, field in CONTROLLABLE_FEES
-            if controllable is not None and getattr(controllable, field) is not None
-        }
-        sheet["modules_14a"] = "+".join(modules)
+        sheet["modules_14a"] = "+".join(
+            sorted(
+                {
+                    module
+                    for module, component, _ in CONTROLLABLE_FEES
+                    if component in modules
+                }
+            )
+        )
         readings.setdefault(key, []).append((sheet, prices, slp, modules))
 
     fees = []
@@ -192,9 +198,9 @@ def build_fees(
         modules = merge(
             [{m: (v, s["sha256"]) for m, v in found.items()} for s, *_, found in files]
         )
-        for module, component, unit, _ in CONTROLLABLE_FEES:
-            if module in modules:
-                value, sha256 = modules[module]
+        for _, component, unit in CONTROLLABLE_FEES:
+            if component in modules:
+                value, sha256 = modules[component]
                 fees.append(
                     {
                         **source,
@@ -230,6 +236,22 @@ def read_cached(cache_dir: Path, sha256: str) -> bytes | None:
         log.warning("damaged file in the cache: %s", path)
         return None
     return content
+
+
+def read_modules(text: str, slp_energy_price: float, year: int) -> dict[str, float]:
+    """Returns the fees of the § 14a modules of a sheet by their component."""
+    modules = {}
+    controllable = parse_controllable_prices(text, slp_energy_price, year)
+    if controllable is not None:
+        modules["module_1_discount"] = controllable.module_1_discount_eur_per_year
+        modules["module_2_energy_price"] = controllable.module_2_energy_price_ct_per_kwh
+    module_3 = parse_module_3_prices(text, slp_energy_price, year)
+    if module_3 is not None:
+        modules["module_3_energy_price_high"] = module_3.high_ct_per_kwh
+        modules["module_3_energy_price_low"] = module_3.low_ct_per_kwh
+    return {
+        component: value for component, value in modules.items() if value is not None
+    }
 
 
 def merge(files: list[dict]) -> dict:

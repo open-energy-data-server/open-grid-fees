@@ -164,7 +164,8 @@ FIELDS = {
             False,
             None,
             "power_price, energy_price, base_price (slp), module_1_discount or "
-            "module_2_energy_price (controllable)",
+            "module_2_energy_price, module_3_energy_price_high or "
+            "module_3_energy_price_low (controllable)",
             [FEE],
         ),
         "utilisation": (
@@ -226,7 +227,7 @@ FIELDS = {
             "text",
             True,
             None,
-            "modules of § 14a EnWG read: 1, 2 or 1+2",
+            "modules of § 14a EnWG read, e.g. 1+2+3",
             [],
         ),
         "read_error": (

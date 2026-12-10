@@ -42,7 +42,8 @@ Currently read:
 - consumers with a standard load profile (SLP), e.g. households: base price (EUR/a) and
   energy price (ct/kWh) of the standard tariff;
 - controllable consumption devices under § 14a EnWG, e.g. heat pumps and wallboxes: the
-  discount of Modul 1 (EUR/a) and the energy price of Modul 2 (ct/kWh), from 2024.
+  discount of Modul 1 (EUR/a) and the energy price of Modul 2 (ct/kWh), from 2024, and
+  the high and low energy prices of Modul 3 (ct/kWh), from 2025.
 
 All prices are net. The years reach back to 2009, as far as the DSOs still publish their
 past sheets; `coverage.csv` shows the coverage of each year.
@@ -148,7 +149,7 @@ flowchart LR
     year -- no --> skip["not read,<br/>read_error says why"]
     year -- yes --> rlm["RLM parsers"] --> anlage4{"Anlage 4 StromNEV:<br/>both price pairs cost<br/>the same at 2,500 h?"}
     year -- yes --> slp["SLP parsers"] --> plausible{"plausible,<br/>gross = net + 19 % VAT,<br/>parsers agree?"}
-    plausible -- yes --> module["§ 14a parser"] --> formula{"matches the<br/>BNetzA formula?"}
+    plausible -- yes --> module["§ 14a parser"] --> formula{"matches the<br/>formula or bounds<br/>of the BNetzA?"}
     anlage4 -- yes --> fees[("grid_fees.csv")]
     plausible -- yes --> fees
     formula -- yes --> fees
@@ -188,8 +189,8 @@ code. See [CONTRIBUTING.md](CONTRIBUTING.md).
   does not tell it reliably. Sheets of the next year are preliminary until the DSO
   publishes the final ones, usually in December, and `fetch` then replaces them if the
   URL stays the same.
-- Not read yet: monthly power prices, SLP special tariffs, Modul 3 of § 14a EnWG
-  (time-variable prices), metering, gas.
+- Not read yet: monthly power prices, SLP special tariffs, the time windows of Modul 3
+  of § 14a EnWG, metering, gas.
 - The DSOs of a postcode are counted from its solar units: postcodes without solar units
   are missing, and a postcode served by several DSOs is assigned to the one with the most
   units (`main_operator`). `share` gives the split.

@@ -15,7 +15,7 @@ One row per price. Sorted by DSO, year, customer group and voltage level.
 | `customer_group` | `rlm`: consumers with load profile metering; `slp`: consumers without, with a standard load profile (households, small businesses); `controllable`: controllable consumption devices under § 14a EnWG (heat pumps, wallboxes) |
 | `voltage_level` | 1 = HöS, 2 = HöS/HS, 3 = HS, 4 = HS/MS, 5 = MS, 6 = MS/NS, 7 = NS; empty for `slp` and `controllable` |
 | `voltage_level_name` | short name of the voltage level, e.g. `MS/NS` |
-| `component` | `power_price`, `energy_price`, `base_price` (`slp`), `module_1_discount` or `module_2_energy_price` (`controllable`) |
+| `component` | `power_price`, `energy_price`, `base_price` (`slp`), `module_1_discount`, `module_2_energy_price`, `module_3_energy_price_high` or `module_3_energy_price_low` (`controllable`) |
 | `utilisation` | annual utilisation time: `below_2500h` or `from_2500h`; empty for `slp` and `controllable` |
 | `unit` | `EUR/kW/a` (power price), `ct/kWh` (energy price) or `EUR/a` (base price) |
 | `value` | net price |
@@ -49,10 +49,15 @@ wallboxes, storage, air conditioning in the low voltage grid) choose a module:
   from the annual grid fee of the SLP or RLM connection of the device, which cannot fall
   below zero;
 - `module_2_energy_price` (ct/kWh): Modul 2, the energy price of a device with its own
-  meter, instead of the SLP energy price; without a base price.
+  meter, instead of the SLP energy price; without a base price;
+- `module_3_energy_price_high` and `module_3_energy_price_low` (ct/kWh): Modul 3, from
+  2025, combined with Modul 1 and a smart meter: the energy prices of the high and the
+  low tariff, which apply in the time windows of the DSO instead of the SLP energy
+  price, the standard tariff.
 
-Both are read only if they match the formula of the BNetzA, see
-[parsers.md](parsers.md). Modul 3 (time-variable energy prices) is not included yet.
+Modul 1 and 2 are read only if they match the formula of the BNetzA, Modul 3 only
+within the bounds of the BNetzA, see [parsers.md](parsers.md). The time windows of
+Modul 3 are not included yet.
 
 Not included: surcharges (KWKG, § 19 StromNEV, offshore), concession fees, metering, taxes.
 
@@ -72,7 +77,7 @@ are merged; a voltage level on which they disagree is dropped. `source_sha256` i
 | `fetch_error` | error of the last download; `sha256` then still names the last file if the URL is unchanged, and `build` keeps its fees |
 | `rlm_levels` | number of RLM voltage levels read; `0`: none, e.g. the parsers do not know the layout |
 | `slp` | `1`: the SLP prices were read, `0`: not |
-| `modules_14a` | the § 14a EnWG modules read: `1`, `2` or `1+2`; empty: none |
+| `modules_14a` | the § 14a EnWG modules read, e.g. `1+2+3`; empty: none |
 | `read_error` | why nothing was read, if known: the file has no text (a scan), or the sheet does not name its year or is valid from 1 January of the next year, i.e. the URL serves the sheet of another year |
 
 ## coverage.csv
