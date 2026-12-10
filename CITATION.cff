@@ -7,8 +7,15 @@ message: "If you use this dataset, please cite it as below."
 title: "Open Grid Fees: grid fees of German electricity distribution system operators"
 type: dataset
 authors:
+  - given-names: "Jonathan"
+    family-names: "Sejdija"
+    email: "sejdija@fh-aachen.de"
+    affiliation: "FH Aachen University of Applied Sciences"
+    orcid: "https://orcid.org/0009-0009-3615-4160"
   - name: "Open Grid Fees Contributors"
 license: CC-BY-4.0
+repository-code: "https://github.com/open-energy-data-server/open-grid-fees"
+url: "https://github.com/open-energy-data-server/open-grid-fees"
 keywords:
   - grid fees
   - Netzentgelte

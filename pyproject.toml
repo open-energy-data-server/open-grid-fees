@@ -11,7 +11,11 @@ name = "open-grid-fees"
 version = "0.1.0"
 description = "Open dataset of the grid fees of German electricity distribution system operators, read from their price sheets"
 license = "AGPL-3.0-or-later"
-authors = [{ name = "Open Grid Fees Contributors" }]
+authors = [
+    { name = "Jonathan Sejdija", email = "sejdija@fh-aachen.de" },
+    { name = "Open Grid Fees Contributors" },
+]
+maintainers = [{ name = "Jonathan Sejdija", email = "sejdija@fh-aachen.de" }]
 readme = "README.md"
 keywords = ["open data", "energy", "grid fees", "Netzentgelte", "Marktstammdatenregister"]
 classifiers = [
@@ -42,6 +46,12 @@ dev = [
     "open-grid-fees[test]",
     "pre-commit >=4.0.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/open-energy-data-server/open-grid-fees"
+Documentation = "https://github.com/open-energy-data-server/open-grid-fees#readme"
+Issues = "https://github.com/open-energy-data-server/open-grid-fees/issues"
+Changelog = "https://github.com/open-energy-data-server/open-grid-fees/blob/main/CHANGELOG.md"
 
 [project.scripts]
 open-grid-fees = "open_grid_fees.cli:main"

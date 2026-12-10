@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Open Grid Fees
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/open-energy-data-server/open-grid-fees/actions/workflows/ci.yml/badge.svg)](https://github.com/open-energy-data-server/open-grid-fees/actions/workflows/ci.yml)
 [![REUSE](https://img.shields.io/badge/REUSE-compliant-green)](https://reuse.software)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](LICENSES/CC-BY-4.0.txt)
 [![Code: AGPL-3.0](https://img.shields.io/badge/code-AGPL--3.0--or--later-blue)](LICENSES/AGPL-3.0-or-later.txt)
