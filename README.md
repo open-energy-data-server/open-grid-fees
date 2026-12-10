@@ -30,7 +30,7 @@ All files are in [`data/`](data/), as CSV (UTF-8, comma-separated). See
 |---|---|---|
 | `grid_fees.csv` | one row per price: DSO, year, customer group, voltage level, component, unit, value | CC BY 4.0 |
 | `price_sheets.csv` | each listed price sheet with URL, SHA-256 and which fees were read | CC BY 4.0 |
-| `coverage.csv` | share of the postcodes whose main DSO has fees, per year and customer group | CC BY 4.0 |
+| `coverage.csv` | share of the postcodes whose main DSO has fees, per year and customer group | CC BY 4.0 and DL-DE-BY-2.0 |
 | `operators.csv` | every electricity DSO in the MaStR with its postcodes | DL-DE-BY-2.0 |
 | `postcode_operators.csv` | the DSOs of each postcode and their share | DL-DE-BY-2.0 |
 
@@ -154,8 +154,12 @@ code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - Code: [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt)
 - Dataset: [CC BY 4.0](LICENSES/CC-BY-4.0.txt), "Open Grid Fees Contributors"
-- `operators.csv`, `postcode_operators.csv`: derived from the Marktstammdatenregister of the
-  Bundesnetzagentur, [Datenlizenz Deutschland – Namensnennung – 2.0](LICENSES/DL-DE-BY-2.0.txt)
+- `operators.csv`, `postcode_operators.csv`, and the postcode counts in `coverage.csv`:
+  derived from data of the Bundesnetzagentur, Marktstammdatenregister
+  ([Datendownload](https://www.marktstammdatenregister.de/MaStR/Datendownload)),
+  [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0)
+  ([text](LICENSES/DL-DE-BY-2.0.txt)). Modified: only selected fields, aggregated per DSO
+  and postcode.
 
 The grid fees are published by the DSOs. This project only collects them; the price sheet
 of the DSO is binding. Each row names the SHA-256 of its sheet, and `price_sheets.csv` its
