@@ -672,6 +672,281 @@
       }
     },
     {
+      "@id": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/time_windows.csv",
+      "name": "time_windows",
+      "topics": [],
+      "title": "Time windows of the time-variable grid fees (§ 14a EnWG, Modul 3)",
+      "path": "data/time_windows.csv",
+      "description": "One row per daily window of the high or low tariff of Modul 3 and quarter, read from the price sheets of the DSOs.",
+      "languages": [
+        "en-GB"
+      ],
+      "subject": [
+        {
+          "name": "fee",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020126"
+        },
+        {
+          "name": "distribution grid",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+        }
+      ],
+      "keywords": [
+        "grid fees",
+        "Netzentgelte",
+        "electricity",
+        "distribution system operators",
+        "Germany"
+      ],
+      "publicationDate": null,
+      "context": {
+        "title": "Open Grid Fees",
+        "homepage": "https://github.com/open-energy-data-server/open-grid-fees",
+        "documentation": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/docs/data.md",
+        "sourceCode": "https://github.com/open-energy-data-server/open-grid-fees",
+        "publisher": null,
+        "publisherLogo": null,
+        "contact": "sejdija@fh-aachen.de",
+        "fundingAgency": null,
+        "fundingAgencyLogo": null,
+        "grantNo": null
+      },
+      "spatial": {
+        "location": {
+          "address": null,
+          "@id": null,
+          "latitude": null,
+          "longitude": null
+        },
+        "extent": {
+          "name": "Germany",
+          "@id": "https://www.wikidata.org/wiki/Q183",
+          "resolutionValue": null,
+          "resolutionUnit": "DSO",
+          "boundingBox": [
+            5.87,
+            47.27,
+            15.04,
+            55.06
+          ],
+          "crs": "EPSG:4326"
+        }
+      },
+      "temporal": {
+        "referenceDate": null,
+        "timeseries": [
+          {
+            "start": "2009-01-01T00:00:00+01:00",
+            "end": "2027-12-31T23:59:59+01:00",
+            "resolutionValue": "1",
+            "resolutionUnit": "a",
+            "alignment": null,
+            "aggregationType": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Price sheets (Preisblätter) of the German electricity DSOs",
+          "authors": [
+            "the DSOs listed in price_sheets.csv"
+          ],
+          "description": "Grid fees published by each DSO under § 20 (1) and § 21 (4) EnWG. price_sheets.csv names the URL and SHA-256 of each sheet; the sheet of the DSO is binding.",
+          "publicationYear": null,
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/price_sheets.csv",
+          "sourceLicenses": []
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "instruction": "You are free to share and change, but you must attribute.",
+          "attribution": "© Open Grid Fees Contributors",
+          "copyrightStatement": "https://github.com/open-energy-data-server/open-grid-fees#licences-and-citation"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Jonathan Sejdija",
+          "path": "https://orcid.org/0009-0009-3615-4160",
+          "organization": "FH Aachen University of Applied Sciences",
+          "roles": [
+            "DataCollector",
+            "DataCurator",
+            "ContactPerson"
+          ],
+          "date": null,
+          "object": "data and metadata",
+          "comment": null
+        },
+        {
+          "title": "Open Grid Fees Contributors",
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/graphs/contributors",
+          "organization": null,
+          "roles": [
+            "DataCollector"
+          ],
+          "date": null,
+          "object": "data",
+          "comment": null
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "operator_mastr_number",
+            "description": "MaStR number of the DSO (SNB...)",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unique individual identifier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010037"
+              },
+              {
+                "name": "distribution grid",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "operator_name",
+            "description": "name of the DSO",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "organisation",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00030022"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "year",
+            "description": "year the fees apply to",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "year",
+                "@id": "http://purl.obolibrary.org/obo/UO_0000036"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "carrier",
+            "description": "energy carrier of the grid: electricity",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "energy carrier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020039"
+              }
+            ],
+            "valueReference": [
+              {
+                "value": "electricity",
+                "name": "electrical energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000139"
+              }
+            ]
+          },
+          {
+            "name": "quarter",
+            "description": "quarter of the year in which the window applies: 1 to 4",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "tariff",
+            "description": "high: the high energy price of Modul 3 applies in the window; low: the low one. The standard tariff applies at all other times of the quarter",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "start",
+            "description": "start of the window, HH:MM local time",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "end",
+            "description": "end of the window, HH:MM local time, excluded; 24:00 is midnight. A window ending before its start runs over midnight",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "source_sha256",
+            "description": "SHA-256 of the price sheet, see price_sheets.csv",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unique individual identifier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010037"
+              }
+            ],
+            "valueReference": []
+          }
+        ],
+        "primaryKey": [
+          "operator_mastr_number",
+          "year",
+          "carrier",
+          "quarter",
+          "tariff",
+          "start"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "source_sha256"
+            ],
+            "reference": {
+              "resource": "price_sheets",
+              "fields": [
+                "sha256"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      },
+      "review": {
+        "path": null,
+        "badge": null
+      }
+    },
+    {
       "@id": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/coverage.csv",
       "name": "coverage",
       "topics": [],
