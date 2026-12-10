@@ -27,3 +27,10 @@ path = ["docs/**", ".github/**/*.md", ".github/ISSUE_TEMPLATE/**"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "Open Grid Fees Contributors"
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# the metadata of the dataset, as required by OEMetadata
+[[annotations]]
+path = ["data/metadata.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "Open Grid Fees Contributors"
+SPDX-License-Identifier = "CC0-1.0"

@@ -11,9 +11,9 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from open_grid_fees import dataset, fetch, mastr
+from open_grid_fees import dataset, fetch, mastr, metadata
 from open_grid_fees.sources import SourceError, load_price_sheets
-from open_grid_fees.tables import read_csv, write_csv
+from open_grid_fees.tables import read_csv, write_csv, write_json
 
 log = logging.getLogger("open_grid_fees")
 
@@ -78,6 +78,8 @@ def cmd_build(paths: Paths, args: argparse.Namespace) -> None:
     write_csv(paths.data("price_sheets"), fetch.SHEET_COLUMNS, sheets)
     coverage = dataset.coverage(read_csv(paths.data("postcode_operators")), sheets)
     write_csv(paths.data("coverage"), dataset.COVERAGE_COLUMNS, coverage)
+    years = sorted({int(sheet["year"]) for sheet in sheets})
+    write_json(paths.root / "data" / "metadata.json", metadata.build_metadata(years))
     for row in coverage:
         log.info(
             "%s %s: %s DSOs, %.1f %% of the postcodes",

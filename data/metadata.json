@@ -1,0 +1,1423 @@
+{
+  "@context": "https://raw.githubusercontent.com/OpenEnergyPlatform/oemetadata/production/oemetadata/latest/context.json",
+  "name": "open_grid_fees",
+  "title": "Open Grid Fees: grid fees of German electricity distribution system operators",
+  "description": "Grid fees (Netzentgelte) of German electricity distribution system operators, read from their price sheets, and the DSOs of each postcode, derived from the Marktstammdatenregister.",
+  "@id": null,
+  "resources": [
+    {
+      "@id": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/grid_fees.csv",
+      "name": "grid_fees",
+      "topics": [],
+      "title": "Grid fees of German electricity DSOs",
+      "path": "data/grid_fees.csv",
+      "description": "One row per price: DSO, year, carrier, customer group, voltage level, component, unit and net value, read from the price sheets of the DSOs.",
+      "languages": [
+        "en-GB"
+      ],
+      "subject": [
+        {
+          "name": "fee",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020126"
+        },
+        {
+          "name": "distribution grid",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+        }
+      ],
+      "keywords": [
+        "grid fees",
+        "Netzentgelte",
+        "electricity",
+        "distribution system operators",
+        "Germany"
+      ],
+      "publicationDate": null,
+      "context": {
+        "title": "Open Grid Fees",
+        "homepage": "https://github.com/open-energy-data-server/open-grid-fees",
+        "documentation": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/docs/data.md",
+        "sourceCode": "https://github.com/open-energy-data-server/open-grid-fees",
+        "publisher": null,
+        "publisherLogo": null,
+        "contact": "sejdija@fh-aachen.de",
+        "fundingAgency": null,
+        "fundingAgencyLogo": null,
+        "grantNo": null
+      },
+      "spatial": {
+        "location": {
+          "address": null,
+          "@id": null,
+          "latitude": null,
+          "longitude": null
+        },
+        "extent": {
+          "name": "Germany",
+          "@id": "https://www.wikidata.org/wiki/Q183",
+          "resolutionValue": null,
+          "resolutionUnit": "DSO",
+          "boundingBox": [
+            5.87,
+            47.27,
+            15.04,
+            55.06
+          ],
+          "crs": "EPSG:4326"
+        }
+      },
+      "temporal": {
+        "referenceDate": null,
+        "timeseries": [
+          {
+            "start": "2009-01-01T00:00:00+01:00",
+            "end": "2027-12-31T23:59:59+01:00",
+            "resolutionValue": "1",
+            "resolutionUnit": "a",
+            "alignment": null,
+            "aggregationType": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Price sheets (Preisblätter) of the German electricity DSOs",
+          "authors": [
+            "the DSOs listed in price_sheets.csv"
+          ],
+          "description": "Grid fees published by each DSO under § 20 (1) and § 21 (4) EnWG. price_sheets.csv names the URL and SHA-256 of each sheet; the sheet of the DSO is binding.",
+          "publicationYear": null,
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/price_sheets.csv",
+          "sourceLicenses": []
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "instruction": "You are free to share and change, but you must attribute.",
+          "attribution": "© Open Grid Fees Contributors",
+          "copyrightStatement": "https://github.com/open-energy-data-server/open-grid-fees#licences-and-citation"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Jonathan Sejdija",
+          "path": "https://orcid.org/0009-0009-3615-4160",
+          "organization": "FH Aachen University of Applied Sciences",
+          "roles": [
+            "DataCollector",
+            "DataCurator",
+            "ContactPerson"
+          ],
+          "date": null,
+          "object": "data and metadata",
+          "comment": null
+        },
+        {
+          "title": "Open Grid Fees Contributors",
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/graphs/contributors",
+          "organization": null,
+          "roles": [
+            "DataCollector"
+          ],
+          "date": null,
+          "object": "data",
+          "comment": null
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "operator_mastr_number",
+            "description": "MaStR number of the DSO (SNB...)",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unique individual identifier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010037"
+              },
+              {
+                "name": "distribution grid",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "operator_name",
+            "description": "name of the DSO",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "organisation",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00030022"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "year",
+            "description": "year the fees apply to",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "year",
+                "@id": "http://purl.obolibrary.org/obo/UO_0000036"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "carrier",
+            "description": "energy carrier of the grid: electricity",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "energy carrier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020039"
+              }
+            ],
+            "valueReference": [
+              {
+                "value": "electricity",
+                "name": "electrical energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000139"
+              }
+            ]
+          },
+          {
+            "name": "customer_group",
+            "description": "rlm: consumers with load profile metering; slp: consumers with a standard load profile (households, small businesses)",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "consumer",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000105"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "voltage_level",
+            "description": "1 = HöS, 2 = HöS/HS, 3 = HS, 4 = HS/MS, 5 = MS, 6 = MS/NS, 7 = NS; empty for slp",
+            "type": "integer",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "electricity grid voltage level",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00410060"
+              }
+            ],
+            "valueReference": [
+              {
+                "value": "1",
+                "name": "extra high electricity grid voltage level",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00410054"
+              },
+              {
+                "value": "2",
+                "name": "transformation extra high to high voltage",
+                "@id": null
+              },
+              {
+                "value": "3",
+                "name": "high electricity grid voltage level",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00410053"
+              },
+              {
+                "value": "4",
+                "name": "transformation high to medium voltage",
+                "@id": null
+              },
+              {
+                "value": "5",
+                "name": "medium electricity grid voltage level",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00410052"
+              },
+              {
+                "value": "6",
+                "name": "transformation medium to low voltage",
+                "@id": null
+              },
+              {
+                "value": "7",
+                "name": "low electricity grid voltage level",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00410051"
+              }
+            ]
+          },
+          {
+            "name": "voltage_level_name",
+            "description": "short name of the voltage level, e.g. MS/NS",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "electricity grid voltage level",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00410060"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "component",
+            "description": "power_price, energy_price or base_price (slp only)",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "fee",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020126"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "utilisation",
+            "description": "annual utilisation time: below_2500h or from_2500h; empty for slp",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "full load hours",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140144"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "unit",
+            "description": "EUR/kW/a (power price), ct/kWh (energy price) or EUR/a (base price)",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "value",
+            "description": "net price, without surcharges, concession fees, metering and taxes",
+            "type": "decimal",
+            "nullable": false,
+            "unit": "see unit",
+            "isAbout": [
+              {
+                "name": "fee",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020126"
+              },
+              {
+                "name": "electricity price",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020117"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "source_sha256",
+            "description": "SHA-256 of the price sheet, see price_sheets.csv",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unique individual identifier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010037"
+              }
+            ],
+            "valueReference": []
+          }
+        ],
+        "primaryKey": [
+          "operator_mastr_number",
+          "year",
+          "carrier",
+          "customer_group",
+          "voltage_level",
+          "component",
+          "utilisation"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "source_sha256"
+            ],
+            "reference": {
+              "resource": "price_sheets",
+              "fields": [
+                "sha256"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      },
+      "review": {
+        "path": null,
+        "badge": null
+      }
+    },
+    {
+      "@id": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/price_sheets.csv",
+      "name": "price_sheets",
+      "topics": [],
+      "title": "Price sheets of German electricity DSOs",
+      "path": "data/price_sheets.csv",
+      "description": "Each listed price sheet with URL, SHA-256 and which fees were read.",
+      "languages": [
+        "en-GB"
+      ],
+      "subject": [
+        {
+          "name": "fee",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020126"
+        },
+        {
+          "name": "distribution grid",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+        }
+      ],
+      "keywords": [
+        "grid fees",
+        "Netzentgelte",
+        "electricity",
+        "distribution system operators",
+        "Germany"
+      ],
+      "publicationDate": null,
+      "context": {
+        "title": "Open Grid Fees",
+        "homepage": "https://github.com/open-energy-data-server/open-grid-fees",
+        "documentation": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/docs/data.md",
+        "sourceCode": "https://github.com/open-energy-data-server/open-grid-fees",
+        "publisher": null,
+        "publisherLogo": null,
+        "contact": "sejdija@fh-aachen.de",
+        "fundingAgency": null,
+        "fundingAgencyLogo": null,
+        "grantNo": null
+      },
+      "spatial": {
+        "location": {
+          "address": null,
+          "@id": null,
+          "latitude": null,
+          "longitude": null
+        },
+        "extent": {
+          "name": "Germany",
+          "@id": "https://www.wikidata.org/wiki/Q183",
+          "resolutionValue": null,
+          "resolutionUnit": "DSO",
+          "boundingBox": [
+            5.87,
+            47.27,
+            15.04,
+            55.06
+          ],
+          "crs": "EPSG:4326"
+        }
+      },
+      "temporal": {
+        "referenceDate": null,
+        "timeseries": [
+          {
+            "start": "2009-01-01T00:00:00+01:00",
+            "end": "2027-12-31T23:59:59+01:00",
+            "resolutionValue": "1",
+            "resolutionUnit": "a",
+            "alignment": null,
+            "aggregationType": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Price sheets (Preisblätter) of the German electricity DSOs",
+          "authors": [
+            "the DSOs listed in price_sheets.csv"
+          ],
+          "description": "Grid fees published by each DSO under § 20 (1) and § 21 (4) EnWG. price_sheets.csv names the URL and SHA-256 of each sheet; the sheet of the DSO is binding.",
+          "publicationYear": null,
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/price_sheets.csv",
+          "sourceLicenses": []
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "instruction": "You are free to share and change, but you must attribute.",
+          "attribution": "© Open Grid Fees Contributors",
+          "copyrightStatement": "https://github.com/open-energy-data-server/open-grid-fees#licences-and-citation"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Jonathan Sejdija",
+          "path": "https://orcid.org/0009-0009-3615-4160",
+          "organization": "FH Aachen University of Applied Sciences",
+          "roles": [
+            "DataCollector",
+            "DataCurator",
+            "ContactPerson"
+          ],
+          "date": null,
+          "object": "data and metadata",
+          "comment": null
+        },
+        {
+          "title": "Open Grid Fees Contributors",
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/graphs/contributors",
+          "organization": null,
+          "roles": [
+            "DataCollector"
+          ],
+          "date": null,
+          "object": "data",
+          "comment": null
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "operator_mastr_number",
+            "description": "MaStR number of the DSO (SNB...)",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unique individual identifier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010037"
+              },
+              {
+                "name": "distribution grid",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "operator_name",
+            "description": "name of the DSO",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "organisation",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00030022"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "year",
+            "description": "year the fees apply to",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "year",
+                "@id": "http://purl.obolibrary.org/obo/UO_0000036"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "carrier",
+            "description": "energy carrier of the grid: electricity",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "energy carrier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020039"
+              }
+            ],
+            "valueReference": [
+              {
+                "value": "electricity",
+                "name": "electrical energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000139"
+              }
+            ]
+          },
+          {
+            "name": "url",
+            "description": "URL of the price sheet",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "sha256",
+            "description": "SHA-256 of the downloaded file, empty if it was never downloaded",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unique individual identifier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010037"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "fetched_at",
+            "description": "when this file was first downloaded (UTC)",
+            "type": "datetime",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "fetch_error",
+            "description": "error of the last download",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "rlm_levels",
+            "description": "number of RLM voltage levels read",
+            "type": "integer",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "electricity grid voltage level",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00410060"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "slp",
+            "description": "1: the SLP prices were read, 0: not",
+            "type": "integer",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "read_error",
+            "description": "why nothing was read, if known",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          }
+        ],
+        "primaryKey": [
+          "operator_mastr_number",
+          "year",
+          "carrier",
+          "url"
+        ],
+        "foreignKeys": []
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      },
+      "review": {
+        "path": null,
+        "badge": null
+      }
+    },
+    {
+      "@id": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/coverage.csv",
+      "name": "coverage",
+      "topics": [],
+      "title": "Coverage of the grid fees",
+      "path": "data/coverage.csv",
+      "description": "Share of the postcodes whose main DSO has fees, per year and customer group.",
+      "languages": [
+        "en-GB"
+      ],
+      "subject": [
+        {
+          "name": "fee",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020126"
+        },
+        {
+          "name": "distribution grid",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+        }
+      ],
+      "keywords": [
+        "grid fees",
+        "Netzentgelte",
+        "electricity",
+        "distribution system operators",
+        "Germany"
+      ],
+      "publicationDate": null,
+      "context": {
+        "title": "Open Grid Fees",
+        "homepage": "https://github.com/open-energy-data-server/open-grid-fees",
+        "documentation": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/docs/data.md",
+        "sourceCode": "https://github.com/open-energy-data-server/open-grid-fees",
+        "publisher": null,
+        "publisherLogo": null,
+        "contact": "sejdija@fh-aachen.de",
+        "fundingAgency": null,
+        "fundingAgencyLogo": null,
+        "grantNo": null
+      },
+      "spatial": {
+        "location": {
+          "address": null,
+          "@id": null,
+          "latitude": null,
+          "longitude": null
+        },
+        "extent": {
+          "name": "Germany",
+          "@id": "https://www.wikidata.org/wiki/Q183",
+          "resolutionValue": null,
+          "resolutionUnit": "Germany",
+          "boundingBox": [
+            5.87,
+            47.27,
+            15.04,
+            55.06
+          ],
+          "crs": "EPSG:4326"
+        }
+      },
+      "temporal": {
+        "referenceDate": null,
+        "timeseries": [
+          {
+            "start": "2009-01-01T00:00:00+01:00",
+            "end": "2027-12-31T23:59:59+01:00",
+            "resolutionValue": "1",
+            "resolutionUnit": "a",
+            "alignment": null,
+            "aggregationType": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Price sheets (Preisblätter) of the German electricity DSOs",
+          "authors": [
+            "the DSOs listed in price_sheets.csv"
+          ],
+          "description": "Grid fees published by each DSO under § 20 (1) and § 21 (4) EnWG. price_sheets.csv names the URL and SHA-256 of each sheet; the sheet of the DSO is binding.",
+          "publicationYear": null,
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/price_sheets.csv",
+          "sourceLicenses": []
+        },
+        {
+          "title": "Marktstammdatenregister (MaStR), full export",
+          "authors": [
+            "Bundesnetzagentur"
+          ],
+          "description": "The register of the German electricity and gas market: grid operators, grid connection points and solar units with their postcodes.",
+          "publicationYear": null,
+          "path": "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+          "sourceLicenses": [
+            {
+              "name": "DL-DE-BY-2.0",
+              "title": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+              "path": "https://www.govdata.de/dl-de/by-2-0",
+              "instruction": "You are free to share and change, but you must attribute the source and state changes.",
+              "attribution": "© Bundesnetzagentur, Marktstammdatenregister (www.marktstammdatenregister.de); modified: selected fields, aggregated per DSO and postcode",
+              "copyrightStatement": "https://www.marktstammdatenregister.de/MaStR/Datendownload"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "instruction": "You are free to share and change, but you must attribute.",
+          "attribution": "© Open Grid Fees Contributors",
+          "copyrightStatement": "https://github.com/open-energy-data-server/open-grid-fees#licences-and-citation"
+        },
+        {
+          "name": "DL-DE-BY-2.0",
+          "title": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+          "path": "https://www.govdata.de/dl-de/by-2-0",
+          "instruction": "You are free to share and change, but you must attribute the source and state changes.",
+          "attribution": "© Bundesnetzagentur, Marktstammdatenregister (www.marktstammdatenregister.de); modified: selected fields, aggregated per DSO and postcode",
+          "copyrightStatement": "https://www.marktstammdatenregister.de/MaStR/Datendownload"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Jonathan Sejdija",
+          "path": "https://orcid.org/0009-0009-3615-4160",
+          "organization": "FH Aachen University of Applied Sciences",
+          "roles": [
+            "DataCollector",
+            "DataCurator",
+            "ContactPerson"
+          ],
+          "date": null,
+          "object": "data and metadata",
+          "comment": null
+        },
+        {
+          "title": "Open Grid Fees Contributors",
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/graphs/contributors",
+          "organization": null,
+          "roles": [
+            "DataCollector"
+          ],
+          "date": null,
+          "object": "data",
+          "comment": null
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "description": "year the fees apply to",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "year",
+                "@id": "http://purl.obolibrary.org/obo/UO_0000036"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "carrier",
+            "description": "energy carrier of the grid: electricity",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "energy carrier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020039"
+              }
+            ],
+            "valueReference": [
+              {
+                "value": "electricity",
+                "name": "electrical energy",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000139"
+              }
+            ]
+          },
+          {
+            "name": "customer_group",
+            "description": "rlm: consumers with load profile metering; slp: consumers with a standard load profile (households, small businesses)",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "consumer",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000105"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "operators",
+            "description": "DSOs with fees of the customer group for the year",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "zip_codes",
+            "description": "postcodes whose main DSO has fees",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "zip_code_share",
+            "description": "share of all postcodes in postcode_operators.csv",
+            "type": "decimal",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "fraction value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140127"
+              }
+            ],
+            "valueReference": []
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "carrier",
+          "customer_group"
+        ],
+        "foreignKeys": []
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      },
+      "review": {
+        "path": null,
+        "badge": null
+      }
+    },
+    {
+      "@id": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/operators.csv",
+      "name": "operators",
+      "topics": [],
+      "title": "German electricity DSOs",
+      "path": "data/operators.csv",
+      "description": "Every electricity DSO in the MaStR with its postcodes, counted from the grid connection points of the solar units.",
+      "languages": [
+        "en-GB"
+      ],
+      "subject": [
+        {
+          "name": "fee",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020126"
+        },
+        {
+          "name": "distribution grid",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+        }
+      ],
+      "keywords": [
+        "grid fees",
+        "Netzentgelte",
+        "electricity",
+        "distribution system operators",
+        "Germany"
+      ],
+      "publicationDate": null,
+      "context": {
+        "title": "Open Grid Fees",
+        "homepage": "https://github.com/open-energy-data-server/open-grid-fees",
+        "documentation": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/docs/data.md",
+        "sourceCode": "https://github.com/open-energy-data-server/open-grid-fees",
+        "publisher": null,
+        "publisherLogo": null,
+        "contact": "sejdija@fh-aachen.de",
+        "fundingAgency": null,
+        "fundingAgencyLogo": null,
+        "grantNo": null
+      },
+      "spatial": {
+        "location": {
+          "address": null,
+          "@id": null,
+          "latitude": null,
+          "longitude": null
+        },
+        "extent": {
+          "name": "Germany",
+          "@id": "https://www.wikidata.org/wiki/Q183",
+          "resolutionValue": null,
+          "resolutionUnit": "DSO",
+          "boundingBox": [
+            5.87,
+            47.27,
+            15.04,
+            55.06
+          ],
+          "crs": "EPSG:4326"
+        }
+      },
+      "temporal": {
+        "referenceDate": null,
+        "timeseries": [
+          {
+            "start": "2009-01-01T00:00:00+01:00",
+            "end": "2027-12-31T23:59:59+01:00",
+            "resolutionValue": "1",
+            "resolutionUnit": "a",
+            "alignment": null,
+            "aggregationType": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Marktstammdatenregister (MaStR), full export",
+          "authors": [
+            "Bundesnetzagentur"
+          ],
+          "description": "The register of the German electricity and gas market: grid operators, grid connection points and solar units with their postcodes.",
+          "publicationYear": null,
+          "path": "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+          "sourceLicenses": [
+            {
+              "name": "DL-DE-BY-2.0",
+              "title": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+              "path": "https://www.govdata.de/dl-de/by-2-0",
+              "instruction": "You are free to share and change, but you must attribute the source and state changes.",
+              "attribution": "© Bundesnetzagentur, Marktstammdatenregister (www.marktstammdatenregister.de); modified: selected fields, aggregated per DSO and postcode",
+              "copyrightStatement": "https://www.marktstammdatenregister.de/MaStR/Datendownload"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "DL-DE-BY-2.0",
+          "title": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+          "path": "https://www.govdata.de/dl-de/by-2-0",
+          "instruction": "You are free to share and change, but you must attribute the source and state changes.",
+          "attribution": "© Bundesnetzagentur, Marktstammdatenregister (www.marktstammdatenregister.de); modified: selected fields, aggregated per DSO and postcode",
+          "copyrightStatement": "https://www.marktstammdatenregister.de/MaStR/Datendownload"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Jonathan Sejdija",
+          "path": "https://orcid.org/0009-0009-3615-4160",
+          "organization": "FH Aachen University of Applied Sciences",
+          "roles": [
+            "DataCollector",
+            "DataCurator",
+            "ContactPerson"
+          ],
+          "date": null,
+          "object": "data and metadata",
+          "comment": null
+        },
+        {
+          "title": "Open Grid Fees Contributors",
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/graphs/contributors",
+          "organization": null,
+          "roles": [
+            "DataCollector"
+          ],
+          "date": null,
+          "object": "data",
+          "comment": null
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "operator_mastr_number",
+            "description": "MaStR number of the DSO (SNB...)",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unique individual identifier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010037"
+              },
+              {
+                "name": "distribution grid",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "name",
+            "description": "name of the DSO",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "organisation",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00030022"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "bdew_code",
+            "description": "market partner ID (BDEW code) of the role Anschlussnetzbetreiber",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unique individual identifier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010037"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "website",
+            "description": "website from the MaStR",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "postal_code",
+            "description": "postcode of the DSO's address",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "city",
+            "description": "city of the DSO's address",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "units",
+            "description": "solar units connected to the DSO",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "solar power unit",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000034"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "zip_codes",
+            "description": "postcodes with at least one of these units",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "main_zip_codes",
+            "description": "postcodes in which the DSO has the most units",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "main_zip_code_share",
+            "description": "main_zip_codes / all postcodes",
+            "type": "decimal",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "fraction value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140127"
+              }
+            ],
+            "valueReference": []
+          }
+        ],
+        "primaryKey": [
+          "operator_mastr_number"
+        ],
+        "foreignKeys": []
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      },
+      "review": {
+        "path": null,
+        "badge": null
+      }
+    },
+    {
+      "@id": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/data/postcode_operators.csv",
+      "name": "postcode_operators",
+      "topics": [],
+      "title": "DSOs of each German postcode",
+      "path": "data/postcode_operators.csv",
+      "description": "The DSOs of each postcode and their share of its solar units.",
+      "languages": [
+        "en-GB"
+      ],
+      "subject": [
+        {
+          "name": "fee",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00020126"
+        },
+        {
+          "name": "distribution grid",
+          "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+        }
+      ],
+      "keywords": [
+        "grid fees",
+        "Netzentgelte",
+        "electricity",
+        "distribution system operators",
+        "Germany"
+      ],
+      "publicationDate": null,
+      "context": {
+        "title": "Open Grid Fees",
+        "homepage": "https://github.com/open-energy-data-server/open-grid-fees",
+        "documentation": "https://github.com/open-energy-data-server/open-grid-fees/blob/main/docs/data.md",
+        "sourceCode": "https://github.com/open-energy-data-server/open-grid-fees",
+        "publisher": null,
+        "publisherLogo": null,
+        "contact": "sejdija@fh-aachen.de",
+        "fundingAgency": null,
+        "fundingAgencyLogo": null,
+        "grantNo": null
+      },
+      "spatial": {
+        "location": {
+          "address": null,
+          "@id": null,
+          "latitude": null,
+          "longitude": null
+        },
+        "extent": {
+          "name": "Germany",
+          "@id": "https://www.wikidata.org/wiki/Q183",
+          "resolutionValue": null,
+          "resolutionUnit": "postcode",
+          "boundingBox": [
+            5.87,
+            47.27,
+            15.04,
+            55.06
+          ],
+          "crs": "EPSG:4326"
+        }
+      },
+      "temporal": {
+        "referenceDate": null,
+        "timeseries": [
+          {
+            "start": "2009-01-01T00:00:00+01:00",
+            "end": "2027-12-31T23:59:59+01:00",
+            "resolutionValue": "1",
+            "resolutionUnit": "a",
+            "alignment": null,
+            "aggregationType": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Marktstammdatenregister (MaStR), full export",
+          "authors": [
+            "Bundesnetzagentur"
+          ],
+          "description": "The register of the German electricity and gas market: grid operators, grid connection points and solar units with their postcodes.",
+          "publicationYear": null,
+          "path": "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+          "sourceLicenses": [
+            {
+              "name": "DL-DE-BY-2.0",
+              "title": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+              "path": "https://www.govdata.de/dl-de/by-2-0",
+              "instruction": "You are free to share and change, but you must attribute the source and state changes.",
+              "attribution": "© Bundesnetzagentur, Marktstammdatenregister (www.marktstammdatenregister.de); modified: selected fields, aggregated per DSO and postcode",
+              "copyrightStatement": "https://www.marktstammdatenregister.de/MaStR/Datendownload"
+            }
+          ]
+        }
+      ],
+      "licenses": [
+        {
+          "name": "DL-DE-BY-2.0",
+          "title": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+          "path": "https://www.govdata.de/dl-de/by-2-0",
+          "instruction": "You are free to share and change, but you must attribute the source and state changes.",
+          "attribution": "© Bundesnetzagentur, Marktstammdatenregister (www.marktstammdatenregister.de); modified: selected fields, aggregated per DSO and postcode",
+          "copyrightStatement": "https://www.marktstammdatenregister.de/MaStR/Datendownload"
+        }
+      ],
+      "contributors": [
+        {
+          "title": "Jonathan Sejdija",
+          "path": "https://orcid.org/0009-0009-3615-4160",
+          "organization": "FH Aachen University of Applied Sciences",
+          "roles": [
+            "DataCollector",
+            "DataCurator",
+            "ContactPerson"
+          ],
+          "date": null,
+          "object": "data and metadata",
+          "comment": null
+        },
+        {
+          "title": "Open Grid Fees Contributors",
+          "path": "https://github.com/open-energy-data-server/open-grid-fees/graphs/contributors",
+          "organization": null,
+          "roles": [
+            "DataCollector"
+          ],
+          "date": null,
+          "object": "data",
+          "comment": null
+        }
+      ],
+      "type": "table",
+      "format": "CSV",
+      "encoding": "UTF-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "zip_code",
+            "description": "postcode",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
+            "name": "operator_mastr_number",
+            "description": "MaStR number of the DSO (SNB...)",
+            "type": "text",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "unique individual identifier",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00010037"
+              },
+              {
+                "name": "distribution grid",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00110020"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "units",
+            "description": "solar units of the postcode connected to the DSO",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "solar power unit",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00000034"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "share",
+            "description": "units / all units of the postcode",
+            "type": "decimal",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [
+              {
+                "name": "fraction value",
+                "@id": "https://openenergyplatform.org/ontology/oeo/OEO_00140127"
+              }
+            ],
+            "valueReference": []
+          },
+          {
+            "name": "main_operator",
+            "description": "1 for the DSO with the most units (the lower MaStR number on a tie)",
+            "type": "integer",
+            "nullable": false,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          }
+        ],
+        "primaryKey": [
+          "zip_code",
+          "operator_mastr_number"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "operator_mastr_number"
+            ],
+            "reference": {
+              "resource": "operators",
+              "fields": [
+                "operator_mastr_number"
+              ]
+            }
+          }
+        ]
+      },
+      "dialect": {
+        "delimiter": ",",
+        "decimalSeparator": "."
+      },
+      "review": {
+        "path": null,
+        "badge": null
+      }
+    }
+  ],
+  "metaMetadata": {
+    "metadataVersion": "OEMetadata-2.0.4",
+    "metadataLicense": {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero v1.0 Universal",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0"
+    }
+  }
+}

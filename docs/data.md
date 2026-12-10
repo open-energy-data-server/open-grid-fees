@@ -106,6 +106,18 @@ The DSOs of each postcode, counted from the grid connection points of its solar 
 | `share` | `units` / all units of the postcode |
 | `main_operator` | `1` for the DSO with the most units (the lower MaStR number on a tie) |
 
+## metadata.json
+
+The metadata of all files in the Open Energy Metadata standard
+([OEMetadata](https://github.com/OpenEnergyPlatform/oemetadata) 2.0), used by the
+[Open Energy Platform](https://openenergyplatform.org): title, description, licence,
+sources and temporal and spatial coverage of each file, and the type, unit and meaning
+of each column. Columns are linked to terms of the
+[Open Energy Ontology](https://openenergyplatform.org/ontology/) where one exists, e.g.
+`value` to "fee" (OEO_00020126) and `voltage_level` to the OEO voltage levels. `build`
+writes the file, and a test checks it against the OEMetadata schema and the CSV
+headers.
+
 ## Reading the MaStR
 
 `open-grid-fees mastr` reads the export with `open_grid_fees/mastr.py`, which streams the

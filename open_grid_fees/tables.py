@@ -4,6 +4,7 @@
 """Reading and writing the CSV files of the dataset."""
 
 import csv
+import json
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -25,4 +26,13 @@ def write_csv(path: Path, columns: list[str], rows: Iterable[dict]) -> None:
         writer = csv.DictWriter(file, columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+    partial.replace(path)
+
+
+def write_json(path: Path, data: dict) -> None:
+    """Writes data as indented JSON, replacing the file only once it is written."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_name(f"{path.name}.partial")
+    text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    partial.write_text(text, encoding="utf-8")
     partial.replace(path)

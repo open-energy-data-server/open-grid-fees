@@ -33,6 +33,7 @@ All files are in [`data/`](data/), as CSV (UTF-8, comma-separated). See
 | `coverage.csv` | share of the postcodes whose main DSO has fees, per year and customer group | CC BY 4.0 and DL-DE-BY-2.0 |
 | `operators.csv` | every electricity DSO in the MaStR with its postcodes | DL-DE-BY-2.0 |
 | `postcode_operators.csv` | the DSOs of each postcode and their share | DL-DE-BY-2.0 |
+| `metadata.json` | metadata of all files in the [OEMetadata](https://github.com/OpenEnergyPlatform/oemetadata) standard 2.0, linked to the Open Energy Ontology | CC0 1.0 |
 
 Currently read:
 
