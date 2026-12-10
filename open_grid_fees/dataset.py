@@ -15,6 +15,10 @@ from pathlib import Path
 from open_grid_fees.extract import pdf_text
 from open_grid_fees.fetch import SHEET_COLUMNS, cache_path
 from open_grid_fees.parsers.common import VOLTAGE_LEVELS
+from open_grid_fees.parsers.controllable import (
+    FIRST_YEAR as FIRST_CONTROLLABLE_YEAR,
+)
+from open_grid_fees.parsers.controllable import parse_controllable_prices
 from open_grid_fees.parsers.rlm import parse_rlm_prices
 from open_grid_fees.parsers.slp import parse_slp_prices
 
@@ -42,7 +46,7 @@ COVERAGE_COLUMNS = [
     "zip_codes",
     "zip_code_share",
 ]
-CUSTOMER_GROUPS = ("rlm", "slp")
+CUSTOMER_GROUPS = ("rlm", "slp", "controllable")
 
 # (component, utilisation, unit, field of RlmPrices)
 RLM_FEES = (
@@ -55,6 +59,11 @@ RLM_FEES = (
 SLP_FEES = (
     ("base_price", "EUR/a", "base_price_eur_per_year"),
     ("energy_price", "ct/kWh", "energy_price_ct_per_kwh"),
+)
+# (module, component, unit, field of ControllablePrices)
+CONTROLLABLE_FEES = (
+    ("1", "module_1_discount", "EUR/a", "module_1_discount_eur_per_year"),
+    ("2", "module_2_energy_price", "ct/kWh", "module_2_energy_price_ct_per_kwh"),
 )
 
 
@@ -89,7 +98,8 @@ def build_fees(
         updated.append(sheet)
         key = (sheet["operator_mastr_number"], sheet["carrier"], sheet["year"])
         if not sheet["sha256"]:
-            sheet["rlm_levels"] = sheet["slp"] = sheet["read_error"] = ""
+            for column in ("rlm_levels", "slp", "modules_14a", "read_error"):
+                sheet[column] = ""
             continue
         content = read_cached(cache_dir, sheet["sha256"])
         if content is None:
@@ -97,13 +107,17 @@ def build_fees(
             log.warning("%s %s: file missing", sheet["operator_name"], sheet["year"])
             missing.add(key)
             continue
-        prices, slp = {}, None
+        prices, slp, controllable = {}, None, None
         try:
             text = pdf_text(content)
             sheet["read_error"] = check_text(text, sheet["year"])
             if not sheet["read_error"]:
                 prices = parse_rlm_prices(text)
                 slp = parse_slp_prices(text)
+                if slp is not None:
+                    controllable = parse_controllable_prices(
+                        text, slp.energy_price_ct_per_kwh, int(sheet["year"])
+                    )
         except Exception as error:
             log.exception("cannot read %s", sheet["url"])
             sheet["read_error"] = f"cannot read the file: {error}"
@@ -116,7 +130,13 @@ def build_fees(
             )
         sheet["rlm_levels"] = str(len(prices))
         sheet["slp"] = "0" if slp is None else "1"
-        readings.setdefault(key, []).append((sheet, prices, slp))
+        modules = {
+            module: getattr(controllable, field)
+            for module, _, _, field in CONTROLLABLE_FEES
+            if controllable is not None and getattr(controllable, field) is not None
+        }
+        sheet["modules_14a"] = "+".join(modules)
+        readings.setdefault(key, []).append((sheet, prices, slp, modules))
 
     fees = []
     for row in previous_fees:
@@ -135,7 +155,7 @@ def build_fees(
             "carrier": sheet["carrier"],
         }
         rlm = merge(
-            [{level: (r, s["sha256"]) for level, r in p.items()} for s, p, _ in files]
+            [{level: (r, s["sha256"]) for level, r in p.items()} for s, p, *_ in files]
         )
         for level, (reading, sha256) in sorted(rlm.items()):
             for component, utilisation, unit, field in RLM_FEES:
@@ -152,7 +172,7 @@ def build_fees(
                         "source_sha256": sha256,
                     }
                 )
-        slp = merge([{"slp": (r, s["sha256"])} if r else {} for s, _, r in files])
+        slp = merge([{"slp": (r, s["sha256"])} if r else {} for s, _, r, _ in files])
         if "slp" in slp:
             reading, sha256 = slp["slp"]
             for component, unit, field in SLP_FEES:
@@ -166,6 +186,25 @@ def build_fees(
                         "utilisation": "",
                         "unit": unit,
                         "value": getattr(reading, field),
+                        "source_sha256": sha256,
+                    }
+                )
+        modules = merge(
+            [{m: (v, s["sha256"]) for m, v in found.items()} for s, *_, found in files]
+        )
+        for module, component, unit, _ in CONTROLLABLE_FEES:
+            if module in modules:
+                value, sha256 = modules[module]
+                fees.append(
+                    {
+                        **source,
+                        "customer_group": "controllable",
+                        "voltage_level": "",
+                        "voltage_level_name": "",
+                        "component": component,
+                        "utilisation": "",
+                        "unit": unit,
+                        "value": value,
                         "source_sha256": sha256,
                     }
                 )
@@ -238,6 +277,8 @@ def has_fees(sheet: dict[str, str], customer_group: str) -> bool:
     """Tells whether fees of the customer group were read from a sheet."""
     if customer_group == "rlm":
         return sheet["rlm_levels"] not in ("", "0")
+    if customer_group == "controllable":
+        return bool(sheet.get("modules_14a"))
     return sheet["slp"] == "1"
 
 
@@ -260,6 +301,8 @@ def coverage(
     rows = []
     for year in years:
         for group in CUSTOMER_GROUPS:
+            if group == "controllable" and int(year) < FIRST_CONTROLLABLE_YEAR:
+                continue
             with_fees = {
                 sheet["operator_mastr_number"]
                 for sheet in sheets
@@ -330,7 +373,11 @@ def sheet_status(files: list[dict[str, str]]) -> str:
     if any(has_fees(f, group) for f in files for group in CUSTOMER_GROUPS):
         levels = sum(int(f["rlm_levels"] or 0) for f in files)
         status = f"RLM: {levels} voltage levels"
-        return status + (", SLP" if any(has_fees(f, "slp") for f in files) else "")
+        if any(has_fees(f, "slp") for f in files):
+            status += ", SLP"
+        if any(has_fees(f, "controllable") for f in files):
+            status += ", § 14a"
+        return status
     for f in files:
         if f["fetch_error"] and not f["sha256"]:
             # e.g. "403 Client Error: Forbidden for url: ..." -> "403 Client Error: Forbidden"

@@ -133,7 +133,9 @@ COMMON_FIELDS = {
         False,
         None,
         "rlm: consumers with load profile metering; slp: consumers with a "
-        "standard load profile (households, small businesses)",
+        "standard load profile (households, small businesses); controllable: "
+        "controllable consumption devices under § 14a EnWG (heat pumps, "
+        "wallboxes)",
         [CONSUMER],
     ),
     "zip_code": ("text", False, None, "postcode", []),
@@ -161,7 +163,8 @@ FIELDS = {
             "text",
             False,
             None,
-            "power_price, energy_price or base_price (slp only)",
+            "power_price, energy_price, base_price (slp), module_1_discount or "
+            "module_2_energy_price (controllable)",
             [FEE],
         ),
         "utilisation": (
@@ -175,7 +178,8 @@ FIELDS = {
             "text",
             False,
             None,
-            "EUR/kW/a (power price), ct/kWh (energy price) or EUR/a (base price)",
+            "EUR/kW/a (power price), ct/kWh (energy prices) or EUR/a (base price, "
+            "discount)",
             [],
         ),
         "value": (
@@ -218,6 +222,13 @@ FIELDS = {
             [VOLTAGE_LEVEL],
         ),
         "slp": ("integer", True, None, "1: the SLP prices were read, 0: not", []),
+        "modules_14a": (
+            "text",
+            True,
+            None,
+            "modules of § 14a EnWG read: 1, 2 or 1+2",
+            [],
+        ),
         "read_error": (
             "text",
             True,

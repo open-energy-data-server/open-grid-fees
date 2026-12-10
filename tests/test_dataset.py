@@ -22,6 +22,7 @@ def _sheet(number="SNB916123648602", year="2026", sha256="abc", rlm_levels="", s
         "fetch_error": "",
         "rlm_levels": rlm_levels,
         "slp": slp,
+        "modules_14a": "",
         "read_error": "",
     }
 
@@ -48,6 +49,12 @@ def cache(tmp_path, monkeypatch):
     monkeypatch.setattr(dataset, "read_cached", read_by_name)
     (tmp_path / "abc.pdf").write_text(VALID + ROWS_WRAPPED)
     (tmp_path / "slp.pdf").write_text(VALID + ROWS_WRAPPED + SLP_NET_AND_GROSS)
+    # Modul 1 and 2 for the SLP energy price of 9,32 ct/kWh
+    (tmp_path / "modules.pdf").write_text(
+        VALID
+        + SLP_NET_AND_GROSS
+        + "Modul 1 Pauschale Reduzierung -137,13\nModul 2 Arbeitspreis 3,73\n"
+    )
     (tmp_path / "gas.pdf").write_text("Preisblatt Gas 2026")
     (tmp_path / "old.pdf").write_text("Gültig ab 1. Januar 2023" + ROWS_WRAPPED)
     (tmp_path / "scan.pdf").write_text("  \n")
@@ -114,6 +121,23 @@ def test_build_fees_writes_the_slp_prices(cache):
     assert fees[-2:] == slp
 
 
+def test_build_fees_writes_the_modules_of_controllable_devices(cache):
+    fees, sheets = dataset.build_fees([_sheet(sha256="modules")], cache)
+    assert sheets[0]["modules_14a"] == "1+2"
+    controllable = [f for f in fees if f["customer_group"] == "controllable"]
+    assert [(f["component"], f["unit"], f["value"]) for f in controllable] == [
+        ("module_1_discount", "EUR/a", 137.13),
+        ("module_2_energy_price", "ct/kWh", 3.73),
+    ]
+    assert dataset.has_fees(sheets[0], "controllable")
+
+
+def test_sheets_without_modules_have_no_controllable_fees(cache):
+    fees, sheets = dataset.build_fees([_sheet(sha256="slp")], cache)
+    assert sheets[0]["modules_14a"] == ""
+    assert not [f for f in fees if f["customer_group"] == "controllable"]
+
+
 POSTCODES = [
     {
         "zip_code": "47051",
@@ -170,6 +194,14 @@ def test_coverage_counts_the_main_operators():
             "operators": 1,
             "zip_codes": 1,
             "zip_code_share": 0.5,
+        },
+        {
+            "year": "2026",
+            "carrier": "electricity",
+            "customer_group": "controllable",
+            "operators": 0,
+            "zip_codes": 0,
+            "zip_code_share": 0.0,
         },
     ]
 

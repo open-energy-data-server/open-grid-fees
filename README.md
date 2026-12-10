@@ -40,7 +40,9 @@ Currently read:
 - consumers with load profile metering (RLM): power price (EUR/kW/a) and energy price
   (ct/kWh) per voltage level, below and from an annual utilisation time of 2,500 h;
 - consumers with a standard load profile (SLP), e.g. households: base price (EUR/a) and
-  energy price (ct/kWh) of the standard tariff.
+  energy price (ct/kWh) of the standard tariff;
+- controllable consumption devices under § 14a EnWG, e.g. heat pumps and wallboxes: the
+  discount of Modul 1 (EUR/a) and the energy price of Modul 2 (ct/kWh), from 2024.
 
 All prices are net. The years reach back to 2009, as far as the DSOs still publish their
 past sheets; `coverage.csv` shows the coverage of each year.
@@ -113,7 +115,8 @@ MaStR export ──mastr──> data/operators.csv, data/postcode_operators.csv
    The sheets have no common layout, so several parsers try the known layouts. An RLM
    value is kept only if it passes the check of Anlage 4 StromNEV: both price pairs of a
    voltage level must cost the same at 2,500 h. SLP prices must lie within plausible
-   bounds, match their gross prices and agree between the parsers. An unknown layout
+   bounds, match their gross prices and agree between the parsers. The § 14a modules
+   must match the formula of the BNetzA. An unknown layout
    leads to missing values, not to wrong ones. A sheet that does not name its year, or
    is valid from 1 January of the next year, is not read, as its URL may serve the
    sheet of another year. See [docs/parsers.md](docs/parsers.md).
@@ -149,8 +152,8 @@ code. See [CONTRIBUTING.md](CONTRIBUTING.md).
   does not tell it reliably. Sheets of the next year are preliminary until the DSO
   publishes the final ones, usually in December, and `fetch` then replaces them if the
   URL stays the same.
-- Not read yet: monthly power prices, SLP special tariffs and § 14a EnWG modules,
-  metering, gas.
+- Not read yet: monthly power prices, SLP special tariffs, Modul 3 of § 14a EnWG
+  (time-variable prices), metering, gas.
 - The DSOs of a postcode are counted from its solar units: postcodes without solar units
   are missing, and a postcode served by several DSOs is assigned to the one with the most
   units (`main_operator`). `share` gives the split.

@@ -32,6 +32,7 @@ SHEET_COLUMNS = [
     "fetch_error",
     "rlm_levels",
     "slp",
+    "modules_14a",
     "read_error",
 ]
 
