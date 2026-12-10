@@ -51,3 +51,11 @@ def test_a_number_matching_by_chance_far_from_a_module_is_not_read():
 def test_the_text_of_another_module_ends_the_search():
     text = "Modul 1 (pauschal)\nModul 2\nSteuerbare Verbrauchseinrichtung 111,93"
     assert parse_controllable_prices(text, 5.96, 2026) is None
+
+
+def test_a_price_with_three_decimals_is_kept():
+    # SWE Netz 2025: 40 % of 7,57 ct/kWh, printed with three decimals
+    text = "Modul 2                           3,028       Arbeitspreis in ct/kWh"
+    assert parse_controllable_prices(text, 7.57, 2025) == ControllablePrices(
+        None, 3.028
+    )

@@ -95,7 +95,7 @@ def find(lines: list[str], module: int, expected: float, tolerance: float) -> se
                 break  # the text of another module begins
             for value in candidates(lines[j]):
                 if abs(value - expected) <= tolerance:
-                    found.add(round(value, 2))
+                    found.add(round(value, 4))  # as printed, without float noise
     return found
 
 
