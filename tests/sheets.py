@@ -493,3 +493,65 @@ NET_AND_GROSS_TABLES = """
                Umspannung MS/NS      36,49     5,96     143,25    1,70
                Niederspannung (NS)   36,37     6,12     132,96    2,26
 """
+
+
+# N-ERGIE Netz 2026: Modul 1 and 2 with net and gross prices; SLP energy price 5,96 ct/kWh
+MODULES_14A_TABLE = """
+        Modul 1 (pauschale Netzentgeltreduzierung)
+        Die Höhe der pauschalen Netzentgeltreduzierung (Modul 1) ist vom Netzbetreiber gemäß einer bundeseinheitlich geltenden
+        Formel zu bilden und setzt sich zusammen aus einer sog. Bereitstellungsprämie und einer netzbetreiberindividuellen
+        Stabilitätsprämie. Weitere Details sind der Festlegung der BNetzA (BK8-22/010-A) zu entnehmen.
+                                           Netzentgeltreduzierung
+              Pauschale Netzentgeltreduzierung* [€/a]
+                                              Netto (Brutto)
+        Steuerbare Verbrauchseinrichtung     111,93 (133,20)
+        *Bei der Berechnung der Reduzierung wurde der AP in Höhe von 5,96 ct/kWh (Niederspannung
+        ohne registrierender Lastgangmessung) verwendet.
+        Die Höhe der pauschalen Netzentgeltreduzierung darf das Netznutzungsentgelt, welches vom Betreiber ohne pauschale
+        Netzentgeltreduzierung an dem Zählpunkt zu entrichten wäre, nicht übersteigen. Ein negatives Netzentgelt ist nicht möglich.
+        Modul 2 (prozentuale Arbeitspreisreduzierung)
+        Diese Auswahlmöglichkeit besteht ausschließlich bei einer über einen separaten Zählpunkt (gesonderte Messeinrichtung nötig)
+        erfassten SteuVE ohne registrierende Leistungsmessung. Bei Modul 2 erfolgt eine prozentuale Reduzierung des Arbeitspreises
+        für den Verbrauch der SteuVE um 60 %, wobei auf den Arbeitspreis in der Niederspannung abgestellt wird.
+                                           Arbeitspreis [ct/kWh]
+              Prozentuale Arbeitspreisreduzierung*
+                                              Netto (Brutto)
+        Steuerbare Verbrauchseinrichtung      2,38 (2,83)
+        *Reduzierung des AP in Höhe von 5,96 ct/kWh um 60 % (Niederspannung ohne registrierender
+        Lastgangmessung)
+"""
+
+
+# EWE NETZ 2026: article numbers with a daily discount and EUR/kWh; SLP energy price 3,20 ct/kWh
+MODULES_14A_ARTICLE_IDS = """
+                                       Artikel-ID [1-02-0-015] Pauschale Reduzierung nach Modul 1 (BK6-22-300; BK8-22/010-A) -0,24994521 €/Tag
+                                       Artikel-ID [1-02-0-016] Arbeitspreis nach Modul 2 (BK6-22-300; BK8-22/010-A) 0,01280000 €/kWh
+"""
+
+
+# Bonn-Netz 2025: a discount of 115,30 EUR/a, not the 115,15 EUR/a of the formula; SLP energy price 6,39 ct/kWh
+MODULES_14A_DEVIATING = """
+               Modul, wird Modul 1 als „Defaultmodul“ zur Anwendung gebracht.
+                                                                Pauschale
+               Entnahme ohne registrierende Grundpreis Arbeitspreis
+                                                                Reduzierung
+               Leistungsmessung (Niederspannung)
+                                              €/a      ct/kWh     €/a
+               Modul 1 – pauschale Reduzierung (netto) 74,95 6,39 -115,30
+               Modul 1 – pauschale Reduzierung (brutto) 89,19 7,60 -137,21
+               Modul 2 – reduzierter Arbeitspreis (netto) 0,00 2,56 –
+               Modul 2 – reduzierter Arbeitspreis (brutto) 0,00 3,05 –
+"""
+
+
+# Bielefelder Netz 2026: Modul 1 as 'Pauschale Netzentgeltreduzierung' beside the RLM prices; SLP energy price 5,65 ct/kWh
+MODULE_1_UNNAMED = """
+                        Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis Pauschale Netzent-
+          Netzkunden mit                                          geltreduzierung
+          Lastgangzählung [€/kW/a]  [Cent/kWh] [€/kW/a] [Cent/kWh]
+                                                                      [€/a]
+          Umspannung
+          Mittelspannung/   13,67     6,07      132,15     1,33      -109,61
+          Niederspannung
+          Niederspannung    15,46     6,98      107,40     3,30      -109,61
+"""

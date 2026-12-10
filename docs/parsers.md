@@ -63,6 +63,33 @@ The two prices cannot be checked against each other. A reading is used only if
   taken;
 - all parsers that find prices in a sheet agree on them.
 
+## § 14a EnWG modules (`parsers/controllable.py`)
+
+Controllable consumption devices (heat pumps, wallboxes, storage, air conditioning) in the
+low voltage grid pay reduced fees if the DSO may control them (BNetzA BK6-22-300 and
+BK8-22/010-A):
+
+- Modul 1: a flat discount per year on the grid fee;
+- Modul 2: a reduced energy price for a device with its own meter.
+
+Both follow from the SLP energy price by a formula of the BNetzA, which checks the
+reading:
+
+```
+module_1_discount     = 80 EUR / 1.19 + 20 % * 3,750 kWh * energy_price
+module_2_energy_price = 40 % * energy_price
+```
+
+The parser looks for a number matching the formula, within 0.04 EUR/a or 0.01 ct/kWh,
+in the 15 lines after a mention of the module: "Modul 1", "pauschale
+Netzentgeltreduzierung", "prozentuale Arbeitspreisreduzierung" or the article numbers
+`1-02-0-015` and `1-02-0-016`. The mention of another module ends the search. Discounts
+per day and prices in EUR/kWh are converted. The modules are read only from 2024, and
+only if the SLP prices of the sheet were read.
+
+A DSO whose fees deviate from the formula, e.g. as it computed with another energy price,
+gets no value for the module. Modul 3 (time-variable energy prices) is not read yet.
+
 ## Adding a layout
 
 1. Extract the text: `python -c "from pathlib import Path; from open_grid_fees.extract import pdf_text; print(pdf_text(Path('sheet.pdf').read_bytes()))"`
