@@ -24,6 +24,7 @@ FEE_COLUMNS = [
     "operator_mastr_number",
     "operator_name",
     "year",
+    "carrier",
     "customer_group",
     "voltage_level",
     "voltage_level_name",
@@ -35,6 +36,7 @@ FEE_COLUMNS = [
 ]
 COVERAGE_COLUMNS = [
     "year",
+    "carrier",
     "customer_group",
     "operators",
     "zip_codes",
@@ -77,13 +79,15 @@ def build_fees(
         the fees of that DSO and year are taken from previous_fees.
     """
     updated = []
-    readings: dict[tuple[str, str], list] = {}  # (DSO, year) -> [(sheet, rlm, slp)]
-    missing: set[tuple[str, str]] = set()
+    # (DSO, carrier, year) -> [(sheet, rlm, slp)]
+    readings: dict[tuple[str, str, str], list] = {}
+    missing: set[tuple[str, str, str]] = set()
     for row in sheets:
         # columns of older versions of the file are dropped, new ones added
         sheet = {column: row.get(column, "") for column in SHEET_COLUMNS}
+        sheet["carrier"] = sheet["carrier"] or "electricity"
         updated.append(sheet)
-        key = (sheet["operator_mastr_number"], sheet["year"])
+        key = (sheet["operator_mastr_number"], sheet["carrier"], sheet["year"])
         if not sheet["sha256"]:
             sheet["rlm_levels"] = sheet["slp"] = sheet["read_error"] = ""
             continue
@@ -114,11 +118,12 @@ def build_fees(
         sheet["slp"] = "0" if slp is None else "1"
         readings.setdefault(key, []).append((sheet, prices, slp))
 
-    fees = [
-        {column: row[column] for column in FEE_COLUMNS}
-        for row in previous_fees
-        if (row["operator_mastr_number"], row["year"]) in missing
-    ]
+    fees = []
+    for row in previous_fees:
+        fee = {column: row.get(column, "") for column in FEE_COLUMNS}
+        fee["carrier"] = fee["carrier"] or "electricity"
+        if (fee["operator_mastr_number"], fee["carrier"], fee["year"]) in missing:
+            fees.append(fee)
     for key, files in readings.items():
         if key in missing:
             continue
@@ -127,6 +132,7 @@ def build_fees(
             "operator_mastr_number": sheet["operator_mastr_number"],
             "operator_name": sheet["operator_name"],
             "year": sheet["year"],
+            "carrier": sheet["carrier"],
         }
         rlm = merge(
             [{level: (r, s["sha256"]) for level, r in p.items()} for s, p, _ in files]
@@ -167,6 +173,7 @@ def build_fees(
         key=lambda r: (
             r["operator_mastr_number"],
             str(r["year"]),
+            r["carrier"],
             r["customer_group"],
             int(r["voltage_level"] or 0),
         )
@@ -238,7 +245,7 @@ def coverage(
     postcodes: list[dict[str, str]], sheets: list[dict[str, str]]
 ) -> list[dict]:
     """Returns for each year and customer group the share of postcodes whose main
-    DSO has fees.
+    electricity DSO has fees.
 
     Args:
         postcodes: rows of data/postcode_operators.csv
@@ -256,13 +263,16 @@ def coverage(
             with_fees = {
                 sheet["operator_mastr_number"]
                 for sheet in sheets
-                if sheet["year"] == year and has_fees(sheet, group)
+                if sheet["year"] == year
+                and sheet.get("carrier", "electricity") in ("", "electricity")
+                and has_fees(sheet, group)
             }
             covered = sum(1 for nr in main_operator.values() if nr in with_fees)
             share = covered / len(main_operator) if main_operator else 0
             rows.append(
                 {
                     "year": year,
+                    "carrier": "electricity",
                     "customer_group": group,
                     "operators": len(with_fees),
                     "zip_codes": covered,

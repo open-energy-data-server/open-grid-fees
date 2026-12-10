@@ -157,6 +157,7 @@ def test_coverage_counts_the_main_operators():
     assert dataset.coverage(POSTCODES, sheets) == [
         {
             "year": "2026",
+            "carrier": "electricity",
             "customer_group": "rlm",
             "operators": 1,
             "zip_codes": 1,
@@ -164,6 +165,7 @@ def test_coverage_counts_the_main_operators():
         },
         {
             "year": "2026",
+            "carrier": "electricity",
             "customer_group": "slp",
             "operators": 1,
             "zip_codes": 1,
@@ -251,3 +253,9 @@ def test_a_damaged_file_is_not_read(tmp_path):
     (tmp_path / f"{sha256}.pdf").write_bytes(content[:5])
     assert dataset.read_cached(tmp_path, sha256) is None
     assert dataset.read_cached(tmp_path, "0" * 64) is None
+
+
+def test_fees_name_their_carrier(cache):
+    fees, sheets = dataset.build_fees([_sheet()], cache)
+    assert {f["carrier"] for f in fees} == {"electricity"}
+    assert sheets[0]["carrier"] == "electricity"

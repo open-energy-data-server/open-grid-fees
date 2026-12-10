@@ -25,6 +25,7 @@ SHEET_COLUMNS = [
     "operator_mastr_number",
     "operator_name",
     "year",
+    "carrier",
     "url",
     "sha256",
     "fetched_at",
@@ -83,6 +84,7 @@ def fetch_sheets(
         row["operator_mastr_number"] = sheet.operator_mastr_number
         row["operator_name"] = sheet.operator_name
         row["year"] = str(sheet.year)
+        row["carrier"] = sheet.carrier
         row["url"] = sheet.url
         cached = bool(row["sha256"]) and cache_path(cache_dir, row["sha256"]).exists()
         if cached and sheet.year < current_year:

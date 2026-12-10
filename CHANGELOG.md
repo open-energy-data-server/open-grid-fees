@@ -11,3 +11,5 @@ SPDX-License-Identifier: CC-BY-4.0
 - First version: RLM grid fees and SLP base and energy prices of the listed DSOs, DSOs
   and postcodes from the MaStR.
 - A year may list several files of a DSO, e.g. one per voltage level.
+- A column `carrier` (`electricity`) in the data files, so that gas grid fees can be
+  added without changing the format.

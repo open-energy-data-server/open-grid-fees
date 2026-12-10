@@ -28,7 +28,7 @@ All files are in [`data/`](data/), as CSV (UTF-8, comma-separated). See
 
 | file | content | licence |
 |---|---|---|
-| `grid_fees.csv` | one row per price: DSO, year, customer group, voltage level, component, unit, value | CC BY 4.0 |
+| `grid_fees.csv` | one row per price: DSO, year, carrier, customer group, voltage level, component, unit, value | CC BY 4.0 |
 | `price_sheets.csv` | each listed price sheet with URL, SHA-256 and which fees were read | CC BY 4.0 |
 | `coverage.csv` | share of the postcodes whose main DSO has fees, per year and customer group | CC BY 4.0 and DL-DE-BY-2.0 |
 | `operators.csv` | every electricity DSO in the MaStR with its postcodes | DL-DE-BY-2.0 |

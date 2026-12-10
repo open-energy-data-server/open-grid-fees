@@ -26,6 +26,8 @@ class PriceSheet:
     operator_name: str
     year: int
     url: str
+    # only electricity so far; the column keeps the data format stable for gas
+    carrier: str = "electricity"
 
 
 class SourceError(ValueError):

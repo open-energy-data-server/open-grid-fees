@@ -11,6 +11,7 @@ One row per price. Sorted by DSO, year, customer group and voltage level.
 | `operator_mastr_number` | MaStR number of the DSO (`SNB...`) |
 | `operator_name` | name of the DSO |
 | `year` | year the fees apply to |
+| `carrier` | `electricity`; reserved for gas grid fees later |
 | `customer_group` | `rlm`: consumers with load profile metering; `slp`: consumers without, with a standard load profile (households, small businesses) |
 | `voltage_level` | 1 = HöS, 2 = HöS/HS, 3 = HS, 4 = HS/MS, 5 = MS, 6 = MS/NS, 7 = NS; empty for `slp` |
 | `voltage_level_name` | short name of the voltage level, e.g. `MS/NS` |
@@ -53,6 +54,7 @@ are merged; a voltage level on which they disagree is dropped. `source_sha256` i
 | column | content |
 |---|---|
 | `operator_mastr_number`, `operator_name`, `year`, `url` | as listed |
+| `carrier` | `electricity` |
 | `sha256` | SHA-256 of the downloaded file, empty if it was never downloaded |
 | `fetched_at` | when this file (this `sha256`) was first downloaded (UTC) |
 | `fetch_error` | error of the last download; `sha256` then still names the last file if the URL is unchanged, and `build` keeps its fees |
@@ -65,6 +67,7 @@ are merged; a voltage level on which they disagree is dropped. `source_sha256` i
 | column | content |
 |---|---|
 | `year` | year |
+| `carrier` | `electricity`: the postcodes are assigned to electricity DSOs |
 | `customer_group` | `rlm` or `slp` |
 | `operators` | DSOs with fees of the customer group for the year |
 | `zip_codes` | postcodes whose main DSO has fees |
