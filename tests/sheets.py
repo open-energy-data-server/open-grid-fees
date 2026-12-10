@@ -555,3 +555,56 @@ MODULE_1_UNNAMED = """
           Niederspannung
           Niederspannung    15,46     6,98      107,40     3,30      -109,61
 """
+
+
+# Regionetz 2026: Modul 3 with labelled rows, net and gross; SLP energy price 9,32 ct/kWh
+MODULE_3_LABELS = """
+       Modul 1 (ganztägig) und
+       Modul 3 - täglich 6:00 bis 16:30 Uhr und 20:15 bis 0:00 Uhr    9,32        11,09
+       (Standardlasttarifstufe) **            41,65       49,56
+       Modul 3 - täglich 0:00 bis 6:00 Uhr (Niedriglasttarifstufe) ** 2,42        2,88
+       Modul 3 - täglich 16:30 bis 20:15 Uhr (Hochlasttarifstufe) **  13,98       16,64
+"""
+
+
+# MITNETZ Strom 2026: a header with the tariffs and a row of net and gross prices; SLP energy price 6,31 ct/kWh
+MODULE_3_COLUMNS = """
+          Die Anwendung der drei Tarifstufen nach Modul 3 erfolgt gem. nachfolgender Tabelle*:
+                              Standardtarifstufe Hochlasttarifstufe Niedrigtarifstufe
+          Preise
+                                 ct/kWh       ct/kWh       ct/kWh
+          Entnahme            Netto Brutto Netto Brutto Netto Brutto
+          Niederspannung      6,31  7,51   12,62 15,02   0,69 0,82
+"""
+
+
+# Stadtwerke Bochum Netz 2026: Modul 3 without the standard tariff, below Modul 2,
+# whose price of 40 % of the SLP energy price of 6,72 ct/kWh equals the NT
+MODULE_3_WITHOUT_STANDARD = """
+       Modul 1
+                                                           € / Jahr  ct / kWh
+       Netznutzungsentgelt Niederspannung                   80,00     6,72
+                                                             Pauschaler Rabatt
+       Modul 1 - Entgeltreduzierung
+                                                                 € / a
+       pauschal                                                 -117,63
+                                                               Arbeitspreis
+       Modul 2
+                                                                ct / kWh
+       Netznutzungsentgelt Niederspannung                        2,69
+                                                           Hochtarif Niedertarif
+       Modul 3 in Ergänzung zu Modul 1*
+                                                           ct / kWh  ct / kWh
+       Netznutzungsentgelt Niederspannung                   7,93      2,69
+"""
+
+
+# Stromnetz Berlin 2026: article numbers 1-02-0-017 and 1-02-0-018; SLP energy price 7,46 ct/kWh
+MODULE_3_ARTICLE_IDS = """
+            Arbeitspreis Hochlasttarifzeit nach Modul 3, § 14a EnWG (Tarifzeit in Erläuterungen): Grundpreis-/ Arbeitspreissystem
+   1-02-0-017 Marktlokation nach Modul 3 der Festlegungen zu Netzentgelten für steuerbare Verbrauchseinrichtungen und steuerbare 13,94 16,59 ct/kWh
+            Netzanschlüsse nach § 14a EnWG, BK6-22-300 und BK8-22/010-A
+            Arbeitspreis Niedriglasttarifzeit nach Modul 3, §14a EnWG (Tarifzeit in Erläuterungen): Grundpreis-/ Arbeitspreissystem
+   1-02-0-018 Marktlokation nach Modul 3 der Festlegungen zu Netzentgelten für steuerbare Verbrauchseinrichtungen und steuerbare 2,61 3,11 ct/kWh
+            Netzanschlüssen nach § 14a EnWG, BK6-22-300 und BK8-22/010-A
+"""

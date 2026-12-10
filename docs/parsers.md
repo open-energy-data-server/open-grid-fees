@@ -88,7 +88,32 @@ per day and prices in EUR/kWh are converted. The modules are read only from 2024
 only if the SLP prices of the sheet were read.
 
 A DSO whose fees deviate from the formula, e.g. as it computed with another energy price,
-gets no value for the module. Modul 3 (time-variable energy prices) is not read yet.
+gets no value for the module.
+
+### Modul 3 (`parsers/time_variable.py`)
+
+Since April 2025, a device with a smart meter may combine Modul 1 with Modul 3: three
+energy prices by time of day. The BNetzA bounds them (BDEW Anwendungshilfe Modul 3):
+
+| tariff | price |
+|---|---|
+| standard (ST) | the SLP energy price |
+| high (HT) | above the ST, at most twice the ST |
+| low (NT) | 10 to 40 % of the ST |
+
+Two parsers look for the HT and the NT within 40 lines after a mention of Modul 3:
+
+| parser | layout | example |
+|---|---|---|
+| `parse_labels` | a line naming the tariff ("Hochlasttarifstufe", "HT", "Niedrigtarif", article numbers `1-02-0-017` and `1-02-0-018`) with its price, or a line of tariff prices within two lines around it | Regionetz, Stromnetz Berlin |
+| `parse_rows` | a row of tariff prices below a header naming the HT and the NT | MITNETZ Strom, Bonn-Netz |
+
+A line of tariff prices holds the ST, or only prices within the bounds of the
+tariffs and their gross prices, so that a row of another table, e.g. RLM prices, is
+not read. Gross prices are ignored. A reading needs the HT and the NT, each with one
+price: many DSOs set the NT to 40 % of the ST, which is the energy price of Modul 2
+as well, so an NT alone may be the price of Modul 2. The time windows are not read
+yet.
 
 ## Adding a layout
 
