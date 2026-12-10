@@ -111,8 +111,9 @@ MaStR export ──mastr──> data/operators.csv, data/postcode_operators.csv
    value is kept only if it passes the check of Anlage 4 StromNEV: both price pairs of a
    voltage level must cost the same at 2,500 h. SLP prices must lie within plausible
    bounds, match their gross prices and agree between the parsers. An unknown layout
-   leads to missing values, not to wrong ones. A sheet that does not name its year is
-   not read, as its URL may serve the sheet of another year. See [docs/parsers.md](docs/parsers.md).
+   leads to missing values, not to wrong ones. A sheet that does not name its year, or
+   is valid from 1 January of the next year, is not read, as its URL may serve the
+   sheet of another year. See [docs/parsers.md](docs/parsers.md).
 4. `mastr` derives the DSOs and their postcodes from the MaStR: the DSO of the grid
    connection point of each solar unit, counted per postcode.
 

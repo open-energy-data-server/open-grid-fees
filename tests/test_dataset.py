@@ -202,3 +202,22 @@ def test_ranking_adds_up_the_files_of_a_year():
     ]
     rows = dataset.ranking(operators, files, 2026, top=1)
     assert rows[0]["status"] == "RLM: 2 voltage levels, SLP"
+
+
+@pytest.mark.parametrize(
+    ("text", "error"),
+    [
+        ("Preisblatt 2026, gültig ab 01.01.2026", ""),
+        ("Preisblatt gültig ab 1. Januar 2026, § 14a seit 01.01.2024", ""),
+        ("Preisblatt 2026, Übergang bis 01.01.2029", ""),
+        ("Preisblatt 2025", "the sheet does not name the year 2026"),
+        (
+            "gültig ab 01.01.2027, ersetzt das Preisblatt 2026",
+            "valid from 1 January 2027",
+        ),
+        ("   ", "no text"),
+    ],
+)
+def test_check_text(text, error):
+    found = dataset.check_text(text, "2026")
+    assert (error in found and bool(found)) if error else found == ""

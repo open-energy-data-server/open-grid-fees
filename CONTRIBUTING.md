@@ -28,7 +28,7 @@ contributions, from easy to involved.
    Use the sheet with the fees for electricity, not gas, and the URL of the PDF itself.
    If a DSO publishes final fees after preliminary ones, replace the URL of that year.
    Sheets of past years are welcome too. Prefer URLs that contain the year: a URL of
-   the "current" sheet serves another sheet next year, which `build` then rejects.
+   the "current" sheet serves another sheet next year, which `build` may not notice.
    If a DSO publishes a file per voltage level, list the files of the year:
 
    ```yaml

@@ -7,6 +7,7 @@ The build is offline and deterministic: the same cached files give the same CSV 
 """
 
 import logging
+import re
 from pathlib import Path
 
 from open_grid_fees.extract import pdf_text
@@ -172,14 +173,27 @@ def merge(files: list[dict]) -> dict:
     return merged
 
 
+# a start of validity such as "01.01.2026" or "1. Januar 2026"
+VALID_FROM = re.compile(
+    r"(?<![\d.])(?:0?1\.\s?0?1\.\s?|1\.\s*Januar\s*)(\d{4})\b", re.I
+)
+
+
 def check_text(text: str, year: str) -> str:
     """Returns why the fees of a year cannot be read from the text of a sheet, or an
-    empty string. A sheet must name the year, which catches URLs that serve the sheet
-    of another year."""
+    empty string.
+
+    A sheet must name the year, and it must not name the 1 January of the following
+    year without naming the 1 January of its own. This catches a URL that serves the
+    sheet of an earlier year or, mostly, of the following year. It is no proof: a
+    sheet often names other years, e.g. the start of a rule in 2024."""
     if not text.strip():
         return "the file has no text, e.g. a scan"
     if year not in text:
         return f"the sheet does not name the year {year}"
+    starts = set(VALID_FROM.findall(text))
+    if str(int(year) + 1) in starts and year not in starts:
+        return f"the sheet is valid from 1 January {int(year) + 1}"
     return ""
 
 
