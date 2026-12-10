@@ -112,8 +112,31 @@ A line of tariff prices holds the ST, or only prices within the bounds of the
 tariffs and their gross prices, so that a row of another table, e.g. RLM prices, is
 not read. Gross prices are ignored. A reading needs the HT and the NT, each with one
 price: many DSOs set the NT to 40 % of the ST, which is the energy price of Modul 2
-as well, so an NT alone may be the price of Modul 2. The time windows are not read
-yet.
+as well, so an NT alone may be the price of Modul 2.
+
+### Time windows of Modul 3 (`parsers/time_windows.py`)
+
+The windows are read from sheets whose prices of Modul 3 were read, near a mention of
+Modul 3. Only lines with whole quarter hours count, e.g. `17:30 - 19:30`, `17 Uhr bis
+22 Uhr`; a window cut at the end of a line, e.g. `von 23 Uhr bis`, gives no windows.
+
+| layout | example |
+|---|---|
+| a line naming one tariff with its windows | `Hochtarif 8,48 16:45 – 19:45` (Bielefelder Netz) |
+| a column per quarter, a dash where Modul 3 does not apply | `Zeiten Hochlasttarif (HT) 17:30 - 19:30  -  -  17:30 - 19:30` (AllgäuNetz) |
+| cells of several lines: the windows of a tariff above and below its label | Stadtwerke Mühlacker, eneREGIO, WEMAG Netz |
+
+In a table of cells, a line of windows without a label belongs to the label above or
+below it. The labels of a table stand all at the top of their cells, all at the bottom
+or all in the middle, half a line off at most, counting blank lines. Each way to split
+the lines that fits one of these and covers the day once with the three tariffs is
+tried; if they give different windows, the sheet gives none.
+
+The quarters are read from the columns, or from a statement such as `Q1 + Q4`,
+`Q1 bis Q4`, `im 1., 2. und 4. Quartal`, `im ersten und vierten Quartal` or a row of
+`Ja` and `Nein` below the four quarters. General rules such as "in mindestens zwei
+Quartalen" are skipped. A sheet stating two different sets of quarters gives no
+windows.
 
 ## Adding a layout
 

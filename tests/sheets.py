@@ -608,3 +608,201 @@ MODULE_3_ARTICLE_IDS = """
    1-02-0-018 Marktlokation nach Modul 3 der Festlegungen zu Netzentgelten für steuerbare Verbrauchseinrichtungen und steuerbare 2,61 3,11 ct/kWh
             Netzanschlüssen nach § 14a EnWG, BK6-22-300 und BK8-22/010-A
 """
+
+
+# Bielefelder Netz 2026: a cell of the ST over several lines, the quarters as a row of
+# "Ja" and "Nein"
+MODULE_3_WINDOWS_ROWS = """
+          Niederspannung   2,26
+
+          Modul 3 (zeitvariable Netzentgelte) 1)
+
+          Gültigkeit der 3 Tarifstufen:
+
+                           Q1        Q2        Q3        Q4
+
+          Quartale      01.01.-31.03. 01.04.-30.06. 01.07.-30.09. 01.10.-31.12.
+
+          Anwendung im
+                            Ja       Nein     Nein       Ja
+          Jahr 2026
+
+          Arbeitspreis der 3 Tarifstufen:
+
+                              Arbeitspreis
+          Tarifstufen                             Uhrzeiten
+                              [Cent/kWh]
+
+                                                 00:00 – 00:45
+          Standardtarif         5,65             05:30 – 16:45
+                                                 19:45 – 00:00
+
+          Hochtarif             8,48             16:45 – 19:45
+
+          Niedertarif           0,92             00:45 – 05:30
+
+"""
+
+
+# AllgäuNetz 2026: a column per quarter, with a dash where Modul 3 does not apply
+MODULE_3_WINDOWS_COLUMNS = """
+
+                    steuerbare VE  gem. § 14a EnWG   (Modul  3) Standardtarif (ST)                    96,00                    114,24                    8,63                    10,27
+                    steuerbare VE  gem. § 14a EnWG   (Modul  3) Hochlasttarif (HT)                    96,00                    114,24                    13,84                    16,47
+                    steuerbare VE  gem. § 14a EnWG   (Modul  3) Niederlasttarif (NT)                    96,00                    114,24                    3,45                    4,11
+
+                    Zeitfenster für Modul 3                    Quartal 1                   Quartal 2                Quartal 3                Quartal 4
+                    Zeiten Hochlasttarif (HT)                    17:30  - 19:30                    -                    -                  17:30 - 19:30
+
+                    Zeiten Niederlasttarif (NT)                    02:00  - 04:00                    -                    -                  02:00 - 04:00
+                    in den restlichen Zeiträumen kommt der Standardtarif (ST) zur Abrechnung
+
+"""
+
+
+# Stadtwerke Mühlacker 2025: labels in the middle of cells of several lines
+MODULE_3_WINDOWS_MIDDLE = """
+          mit den drei Netzentgelttarifen werden kalenderjährlich festgelegt und gelten für das gesamte
+          Netzgebiet. Der Gültigkeitszeitraum von Modul 3 darf auf einzelne Quartale beschränkt werden, muss
+          aber in mindestens zwei Quartalen eines Jahres abgerechnet werden.
+          Gemäß der Festlegung BK8-22-010-A erfolgt die Abrechnung von Modul 3 erstmalig ab dem
+          01.04.2025.
+
+          Gültigkeit der 3 Tarifstufen:
+
+                      Q1         Q2         Q3         Q4
+          Quartale 01.01.-31.03. 01.04.-30.06. 01.07.-30.09. 01.10.-31.12.
+          2025        Ja         Nein       Nein       Ja
+
+                         Arbeitspreis               Uhrzeiten
+          Tarifstufe   Cent/kWh (netto) 1
+                                                   00:30 - 01:15
+                                                   07:30 - 11:45
+          Standardtarif     12,39
+                                                   13:45 - 16:45
+                                                   18:30 - 22:00
+                                                   00:00 - 00:30
+                                                   11:45 - 13:45
+          Hochtarif         17,20
+                                                   16:45 - 18:30
+                                                   22:00 - 00:00
+          Niedrigtarif      1,24                   01:15 - 07:30
+"""
+
+
+# eneREGIO 2026: labels at the top of their cells
+MODULE_3_WINDOWS_TOP = """
+
+          Modul 3 - zeitvariable Netzentgelte
+
+          Gültigkeitszeiträume der drei Tarifstufen
+
+          Quartale
+                                      Q1        Q2         Q3         Q4
+                                  01.01. - 31.03. 01.04. - 30.06. 01.07. - 30.09. 01.10. - 31.12.
+          2026                        Ja         Ja        Ja         Ja
+
+                                            Arbeitspreis
+                                                                 Zeiträume
+          Art der Entnahmestelle
+                                      Cent/kWh      Cent/kWh
+                                       (netto)      (brutto)
+          Standarttarif (ST)            8,72         10,38      07:30 - 12:45
+                                                                14:00 - 17:30
+
+                                                                19:45 - 21:45
+
+          Hochtarif (HT)                15,50        18,45      12:45 - 14:00
+
+                                                                17:30 - 19:45
+
+          Niedrigtarif (NT)             3,49          4,15      00:00 - 07:30
+
+                                                                21:45 - 24:00
+"""
+
+
+# Mittelhessen Netz 2026: several windows a line, the quarters as "Q1 bis Q4"
+MODULE_3_WINDOWS_STATED = """
+               Zeitvariable Netznutzungsentgelte
+    Arbeitspreis HT                                   8,31 Ct/kWh  9,89 Ct/kWh
+
+    Arbeitspreis ST                                   4,23 Ct/kWh  5,03 Ct/kWh
+
+    Arbeitspreis NT                                   1,69 Ct/kWh  2,01 Ct/kWh
+
+    Grundpreis                                         95,00 €/a    113,05 €/a
+
+    pauschale Reduzierung                             -98,95 €/a   -117,75 €/a
+    Q1 bis Q4
+    HT-Zeiten: 17:00-20:00 Uhr | 22:00-23:00 Uhr
+    NT-Zeiten: 11:00-15:00 Uhr | 23:00-06:00 Uhr
+    ST-Zeiten: 06:00-11:00 Uhr | 15:00-17:00 Uhr | 20:00-22:00 Uhr
+"""
+
+
+# Stadtwerke Schwäbisch Hall 2026: the quarters in a sentence
+MODULE_3_WINDOWS_SENTENCE = """
+             Modul 3 (zeitvariables Netzentgelt)
+
+             Modul 3 steht ausschließlich Verbrauchern mit Entnahme ohne Leistungsmessung mit einem
+             intelligentem Messsystem und in Verbindung mit Modul 1 zur Verfügung und kommt erstmalig
+             ab dem 01.04.2025 zur Abrechnung.
+
+             Die drei Tarifstufen kommen nur im 1., 2. und 4. Quartal zur Abrechnung. Im 3. Quartal erfolgt
+             die Abrechnung zum Standardtarif.
+
+                                 Arbeitspreis    Zeiten
+                                     [ct/kWh]
+                                            07:00 - 10:00
+                      Standardtarif    5,53 14:00 - 18:00
+                                            20:00 - 22:00
+                                            10:00 - 14:00
+                         Hochtarif     8,14
+                                            18:00 - 20:00
+                                            00:00 - 07:00
+                        Niedrigtarif   1,11
+                                            22:00 - 00:00
+"""
+
+
+# Energie Waldeck-Frankenberg 2027: the cells fit two ways, the NT could be
+# 00:00-06:30 or 15:00-06:30
+MODULE_3_WINDOWS_AMBIGUOUS = """
+          Die Abrechnung des zeitvariablen Netzentgelts erfolgt anhand der folgenden Tarifstufen in den
+          ausgewiesenen Quartalen:
+
+                                                  Arbeitspreis
+                    Tarifstufe
+                                                   Ct/kWh
+                  Hochlasttarifstufe             10,27 (12,22)
+                 Standardlasttarifstufe           5,91 (7,03)
+                 Niedriglasttarifstufe            0,59 (0,70)
+
+          Die ausgewiesenen Tarifstufen finden zu folgenden Zeiten Anwendung:
+
+                Modul 3      1. Quartal 2. Quartal 3. Quartal 4. Quartal
+                Quartale    (01.01 – 31.03) (01.04 – 30.06) (01.07 – 30.09) (01.10 – 31.12)
+             Hochlastzeitfenster 11:00 bis 15:00 11:00 bis 15:00 11:00 bis 15:00 11:00 bis 15:00
+
+                            06:30 bis 11:00 06:30 bis 11:00 06:30 bis 11:00 06:30 bis 11:00
+            Standardlastzeitfenster
+                            15:00 bis 00:00 15:00 bis 00:00 15:00 bis 00:00 15:00 bis 00:00
+            Niedriglastzeitfenster 00:00 bis 06:30 00:00 bis 06:30 00:00 bis 06:30 00:00 bis 06:30
+
+"""
+
+
+# EAM Netz 2026: a window of the NT goes on in the next line
+MODULE_3_WINDOWS_CUT = """
+          Das Modul 3 kann vom Betreiber einer oder mehrerer steuerbarer Verbrauchseinrichtungen
+          in Ergänzung zu Modul 1 ausgewählt werden. Dabei gelten folgende Rahmenbedingungen:
+           Jede der oben aufgeführten Tarifstufen wird im Verlauf von 24 Stunden eines Tages min-
+            destens einmal zur Anwendung gebracht.
+
+           Die Hochlasttarifstufe (HT) kommt im Zeitraum von17 Uhr bis 22 Uhr zur Anwendung.
+           Die Niedriglasttarifstufe (NT) kommt im Zeitraum von11 Uhr bis 15 Uhr sowie von23 Uhr
+            bis 6 Uhr des Folgetages zur Anwendung.
+
+           In den übrigen Stunden eines Tages kommt die Standardtarifstufe (ST) zur Anwendung.
+"""
