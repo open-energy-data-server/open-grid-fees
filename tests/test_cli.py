@@ -5,6 +5,7 @@
 import shutil
 from pathlib import Path
 
+import pytest
 from open_grid_fees import cli, dataset
 from open_grid_fees.tables import read_csv, write_csv
 
@@ -26,6 +27,13 @@ def test_check_reports_invalid_sources(tmp_path):
     (tmp_path / "sources").mkdir()
     (tmp_path / "sources" / "price_sheets.yml").write_text("- name: X\n")
     assert cli.main(["--root", str(tmp_path), "check"]) == 1
+
+
+def test_mastr_refuses_an_http_url(tmp_path):
+    with pytest.raises(SystemExit, match="https"):
+        cli.main(
+            ["--root", str(tmp_path), "mastr", "--export", "http://example.org/x.zip"]
+        )
 
 
 def test_build_and_ranking(tmp_path, monkeypatch, capsys):

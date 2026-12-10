@@ -38,6 +38,8 @@ class Paths:
 
 def cmd_mastr(paths: Paths, args: argparse.Namespace) -> None:
     export = args.export
+    if export is not None and export.startswith("http://"):
+        raise SystemExit("the MaStR export must be downloaded with https://")
     if export is None or export.startswith("https://"):
         http = fetch.session()
         url = export or mastr.find_export_url(http)
@@ -89,6 +91,8 @@ def cmd_build(paths: Paths, args: argparse.Namespace) -> None:
 def cmd_check(paths: Paths, args: argparse.Namespace) -> None:
     sheets = load_price_sheets(paths.sources)
     operators = {r["operator_mastr_number"] for r in read_csv(paths.data("operators"))}
+    if not operators:
+        log.warning("no data/operators.csv, the MaStR numbers are not checked")
     unknown = sorted(
         {s.operator_mastr_number for s in sheets} - operators if operators else set()
     )
