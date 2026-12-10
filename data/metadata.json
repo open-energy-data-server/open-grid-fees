@@ -200,7 +200,7 @@
           },
           {
             "name": "customer_group",
-            "description": "rlm: consumers with load profile metering; slp: consumers with a standard load profile (households, small businesses)",
+            "description": "rlm: consumers with load profile metering; slp: consumers with a standard load profile (households, small businesses); controllable: controllable consumption devices under § 14a EnWG (heat pumps, wallboxes)",
             "type": "text",
             "nullable": false,
             "unit": null,
@@ -278,7 +278,7 @@
           },
           {
             "name": "component",
-            "description": "power_price, energy_price or base_price (slp only)",
+            "description": "power_price, energy_price, base_price (slp), module_1_discount or module_2_energy_price (controllable)",
             "type": "text",
             "nullable": false,
             "unit": null,
@@ -306,7 +306,7 @@
           },
           {
             "name": "unit",
-            "description": "EUR/kW/a (power price), ct/kWh (energy price) or EUR/a (base price)",
+            "description": "EUR/kW/a (power price), ct/kWh (energy prices) or EUR/a (base price, discount)",
             "type": "text",
             "nullable": false,
             "unit": null,
@@ -636,6 +636,15 @@
             "valueReference": []
           },
           {
+            "name": "modules_14a",
+            "description": "modules of § 14a EnWG read: 1, 2 or 1+2",
+            "type": "text",
+            "nullable": true,
+            "unit": null,
+            "isAbout": [],
+            "valueReference": []
+          },
+          {
             "name": "read_error",
             "description": "why nothing was read, if known",
             "type": "text",
@@ -852,7 +861,7 @@
           },
           {
             "name": "customer_group",
-            "description": "rlm: consumers with load profile metering; slp: consumers with a standard load profile (households, small businesses)",
+            "description": "rlm: consumers with load profile metering; slp: consumers with a standard load profile (households, small businesses); controllable: controllable consumption devices under § 14a EnWG (heat pumps, wallboxes)",
             "type": "text",
             "nullable": false,
             "unit": null,

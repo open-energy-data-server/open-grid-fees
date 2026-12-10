@@ -31,9 +31,13 @@ year,carrier,customer_group,operators,zip_codes,zip_code_share
 2023,electricity,slp,37,1614,0.1977
 2024,electricity,rlm,64,2308,0.2828
 2024,electricity,slp,55,2147,0.263
+2024,electricity,controllable,53,2131,0.2611
 2025,electricity,rlm,75,2634,0.3227
 2025,electricity,slp,67,2497,0.3059
+2025,electricity,controllable,62,2407,0.2949
 2026,electricity,rlm,92,3980,0.4876
 2026,electricity,slp,81,3709,0.4544
+2026,electricity,controllable,75,3566,0.4369
 2027,electricity,rlm,77,2982,0.3654
 2027,electricity,slp,70,2745,0.3363
+2027,electricity,controllable,65,2655,0.3253
