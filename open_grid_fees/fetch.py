@@ -19,6 +19,8 @@ log = logging.getLogger(__name__)
 USER_AGENT = f"open-grid-fees/{__version__}"
 REQUEST_TIMEOUT = 60
 REQUEST_PAUSE = 1
+# price sheets have up to a few MB; larger responses are no price sheet
+MAX_FILE_BYTES = 50_000_000
 SHEET_COLUMNS = [
     "operator_mastr_number",
     "operator_name",
@@ -65,7 +67,8 @@ def fetch_sheets(
 
     Returns:
         The new rows of data/price_sheets.csv, one per listed file. A failed download
-        keeps the file of the last run if the URL is unchanged and names the error.
+        keeps the file of the last run if the URL is unchanged and names the error,
+        even if the file is missing from the cache, so that `build` keeps its fees.
     """
     previous = {
         (row["operator_mastr_number"], row["year"], row["url"]): row for row in state
@@ -75,22 +78,17 @@ def fetch_sheets(
         last = previous.get(
             (sheet.operator_mastr_number, str(sheet.year), sheet.url), {}
         )
-        cached = bool(last) and cache_path(cache_dir, last.get("sha256", "")).exists()
+        # columns of older versions of the file are dropped, new ones added
+        row = {column: last.get(column, "") for column in SHEET_COLUMNS}
+        row["operator_mastr_number"] = sheet.operator_mastr_number
+        row["operator_name"] = sheet.operator_name
+        row["year"] = str(sheet.year)
+        row["url"] = sheet.url
+        cached = bool(row["sha256"]) and cache_path(cache_dir, row["sha256"]).exists()
         if cached and sheet.year < current_year:
-            rows.append(last)
+            rows.append(row)
             continue
-        row = {
-            "operator_mastr_number": sheet.operator_mastr_number,
-            "operator_name": sheet.operator_name,
-            "year": str(sheet.year),
-            "url": sheet.url,
-            "sha256": last.get("sha256", "") if cached else "",
-            "fetched_at": last.get("fetched_at", "") if cached else "",
-            "fetch_error": "",
-            "rlm_levels": "",
-            "slp": "",
-            "read_error": "",
-        }
+        row["fetch_error"] = ""
         try:
             content = download(http, sheet.url)
         except (requests.RequestException, ValueError) as error:
@@ -98,8 +96,7 @@ def fetch_sheets(
             row["fetch_error"] = str(error)[:200]
         else:
             sha256 = hashlib.sha256(content).hexdigest()
-            cache_dir.mkdir(parents=True, exist_ok=True)
-            cache_path(cache_dir, sha256).write_bytes(content)
+            store(cache_dir, sha256, content)
             if sha256 != row["sha256"]:
                 row["fetched_at"] = datetime.now(UTC).isoformat(timespec="seconds")
             row["sha256"] = sha256
@@ -109,16 +106,31 @@ def fetch_sheets(
     return rows
 
 
+def store(cache_dir: Path, sha256: str, content: bytes) -> None:
+    """Writes a file into the cache. The file appears complete or not at all."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    path = cache_path(cache_dir, sha256)
+    part = path.with_suffix(".part")
+    part.write_bytes(content)
+    part.replace(path)
+
+
 def download(http: requests.Session, url: str) -> bytes:
     """Returns the PDF at url.
 
     Raises:
         requests.RequestException: if the download fails
-        ValueError: if the response is no PDF, e.g. a bot protection page
+        ValueError: if the response is no PDF, e.g. a bot protection page, or larger
+            than MAX_FILE_BYTES
     """
-    response = http.get(url, timeout=REQUEST_TIMEOUT)
-    response.raise_for_status()
-    if not response.content.startswith(b"%PDF"):
-        content_type = response.headers.get("Content-Type", "unknown")
-        raise ValueError(f"no PDF but {content_type}")
-    return response.content
+    with http.get(url, timeout=REQUEST_TIMEOUT, stream=True) as response:
+        response.raise_for_status()
+        content = b""
+        for chunk in response.iter_content(chunk_size=1 << 16):
+            content += chunk
+            if len(content) > MAX_FILE_BYTES:
+                raise ValueError(f"larger than {MAX_FILE_BYTES} bytes")
+        if not content.startswith(b"%PDF"):
+            content_type = response.headers.get("Content-Type", "unknown")
+            raise ValueError(f"no PDF but {content_type}")
+    return content

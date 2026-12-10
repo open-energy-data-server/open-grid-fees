@@ -24,6 +24,16 @@ class Response:
         if self.status_code >= 400:
             raise requests.HTTPError(f"{self.status_code} Forbidden")
 
+    def iter_content(self, chunk_size):
+        for start in range(0, len(self.content), chunk_size):
+            yield self.content[start : start + chunk_size]
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
 
 class Session:
     def __init__(self, responses: dict[str, Response]):
@@ -85,3 +95,35 @@ def test_files_of_one_year_are_kept_apart(tmp_path):
     assert session.calls == [SHEET.url, other.url]
     assert [r["url"] for r in rows] == [SHEET.url, other.url]
     assert rows[0]["sha256"] != rows[1]["sha256"]
+
+
+def test_a_lost_cache_keeps_the_last_file_if_the_download_fails(tmp_path):
+    session = Session({PAST.url: Response(PDF)})
+    first = fetch.fetch_sheets([PAST], [], tmp_path, session, current_year=2026)
+    for file in tmp_path.iterdir():
+        file.unlink()
+    session.responses[PAST.url] = Response(b"", 503)
+    rows = fetch.fetch_sheets([PAST], first, tmp_path, session, current_year=2026)
+    assert session.calls == [PAST.url, PAST.url]
+    assert rows[0]["sha256"] == first[0]["sha256"]
+    assert rows[0]["fetched_at"] == first[0]["fetched_at"]
+    assert "503" in rows[0]["fetch_error"]
+
+
+def test_rows_of_an_older_version_get_the_current_columns(tmp_path):
+    session = Session({PAST.url: Response(PDF)})
+    first = fetch.fetch_sheets([PAST], [], tmp_path, session, current_year=2026)
+    old = [{**first[0], "levels": "5", "operator_name": "Old name"}]
+    del old[0]["read_error"]
+    rows = fetch.fetch_sheets([PAST], old, tmp_path, session, current_year=2026)
+    assert list(rows[0]) == fetch.SHEET_COLUMNS
+    assert rows[0]["operator_name"] == PAST.operator_name
+
+
+def test_a_too_large_file_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch, "MAX_FILE_BYTES", 10)
+    session = Session({SHEET.url: Response(PDF)})
+    rows = fetch.fetch_sheets([SHEET], [], tmp_path, session, current_year=2026)
+    assert rows[0]["sha256"] == ""
+    assert "larger than 10 bytes" in rows[0]["fetch_error"]
+    assert list(tmp_path.iterdir()) == []
