@@ -98,11 +98,35 @@ Auslesung ermöglicht", we ask these DSOs to allow it.
 
 ## How it works
 
-```
-sources/price_sheets.yml ──fetch──> cache/<sha256>.pdf ──build──> data/grid_fees.csv
-   (maintained by hand)              (not in git)                 data/price_sheets.csv
-                                                                  data/coverage.csv
-MaStR export ──mastr──> data/operators.csv, data/postcode_operators.csv
+```mermaid
+flowchart LR
+    subgraph inputs["Inputs"]
+        direction TB
+        bnetza["BNetzA<br/>MaStR export (XML)"]
+        dso["DSO websites<br/>price sheets (PDF)"]
+        yml["sources/price_sheets.yml<br/>URL per DSO and year<br/><i>maintained by hand</i>"]
+    end
+
+    mastr(["mastr"])
+    fetch(["fetch"])
+    build(["build<br/>parse and check"])
+    cache[("cache/#lt;sha256#gt;.pdf<br/><i>not in git</i>")]
+
+    subgraph data["data/ (in git)"]
+        direction TB
+        operators["operators.csv"]
+        postcodes["postcode_operators.csv"]
+        sheets["price_sheets.csv"]
+        fees["grid_fees.csv"]
+        coverage["coverage.csv"]
+        meta["metadata.json"]
+    end
+
+    bnetza --> mastr --> operators & postcodes
+    dso & yml --> fetch --> cache --> build
+    fetch --> sheets
+    build --> fees & coverage & meta
+    postcodes -. postcodes per DSO .-> build
 ```
 
 1. `sources/price_sheets.yml` lists the URL of the price sheet of each DSO and year. This
@@ -112,16 +136,28 @@ MaStR export ──mastr──> data/operators.csv, data/postcode_operators.csv
    15 October (§ 20 (1) EnWG) and final fees in December or January.
 3. `build` reads the fees, offline and deterministic: the same files give the same data
    with the same version of pdfplumber and pdfminer.six.
-   The sheets have no common layout, so several parsers try the known layouts. An RLM
-   value is kept only if it passes the check of Anlage 4 StromNEV: both price pairs of a
-   voltage level must cost the same at 2,500 h. SLP prices must lie within plausible
-   bounds, match their gross prices and agree between the parsers. The § 14a modules
-   must match the formula of the BNetzA. An unknown layout
-   leads to missing values, not to wrong ones. A sheet that does not name its year, or
-   is valid from 1 January of the next year, is not read, as its URL may serve the
-   sheet of another year. See [docs/parsers.md](docs/parsers.md).
 4. `mastr` derives the DSOs and their postcodes from the MaStR: the DSO of the grid
    connection point of each solar unit, counted per postcode.
+
+The sheets have no common layout, so several parsers try the known layouts, and each
+value must pass a check before it enters the data:
+
+```mermaid
+flowchart LR
+    pdf["price sheet<br/>(PDF)"] --> year{"names<br/>its year?"}
+    year -- no --> skip["not read,<br/>read_error says why"]
+    year -- yes --> rlm["RLM parsers"] --> anlage4{"Anlage 4 StromNEV:<br/>both price pairs cost<br/>the same at 2,500 h?"}
+    year -- yes --> slp["SLP parsers"] --> plausible{"plausible,<br/>gross = net + 19 % VAT,<br/>parsers agree?"}
+    plausible -- yes --> module["§ 14a parser"] --> formula{"matches the<br/>BNetzA formula?"}
+    anlage4 -- yes --> fees[("grid_fees.csv")]
+    plausible -- yes --> fees
+    formula -- yes --> fees
+```
+
+A value that fails its check is left out: an unknown layout leads to a gap, not to a
+wrong value. A sheet that does not name its year, or is valid from 1 January of the next
+year, is not read, as its URL may serve the sheet of another year. See
+[docs/parsers.md](docs/parsers.md).
 
 A GitHub workflow runs `fetch` and `build` monthly, weekly from October to January when
 the DSOs publish the fees of the next year, and whenever `sources/price_sheets.yml`
