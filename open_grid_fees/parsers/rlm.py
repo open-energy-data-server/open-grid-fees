@@ -16,8 +16,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from open_grid_fees.parsers.common import (
+    MAX_LABEL_LENGTH,
     NUMBER,
     VOLTAGE,
+    is_hypothetical,
     label_sides,
     numbers,
     parse_number,
@@ -34,6 +36,10 @@ TOLERANCE_EUR_PER_KW = 0.5
 TOLERANCE_SHARE = 0.005
 # power prices per day (EUR/kW/d) are below this, annual ones above
 MAX_DAILY_POWER_PRICE = 2
+# the prices of a level follow its heading within this many lines
+MAX_BLOCK_LINES = 12
+
+
 # lower bounds of real prices, far below all known ones: smaller numbers are other
 # units (e.g. EUR/kW per day) for which the tolerance above is too wide
 MIN_POWER_PRICE_FROM_EUR_PER_KW = 10
@@ -103,10 +109,10 @@ def parse_article_ids(lines: list[str]) -> dict[int, RlmPrices]:
     2,500 h, 002/004: energy price). The first number after the article number is
     taken, which is the net price if gross prices follow. Prices per day and in
     EUR/kWh are converted."""
-    prices: dict[int, dict[int, float]] = {}
-    for line in lines:
+    prices: dict[tuple[int, int], set[float]] = {}
+    for i, line in enumerate(lines):
         match = ARTICLE_ID.search(line)
-        if not match:
+        if not match or is_hypothetical(lines, i):
             continue
         rest = VOLTAGE.sub(" ", line[match.end() :])
         found = list(NUMBER.finditer(rest))
@@ -120,11 +126,12 @@ def parse_article_ids(lines: list[str]) -> dict[int, RlmPrices]:
                 value = round(value * 365, 2)
             elif position in (2, 4) and EUR_PER_KWH.search(unit):
                 value = round(value * 100, 4)
-            prices.setdefault(level, {}).setdefault(position, value)
+            prices.setdefault((level, position), set()).add(value)
+    values = unique(prices)
     return {
-        level: RlmPrices(p[1], p[2], p[3], p[4])
-        for level, p in prices.items()
-        if len(p) == 4
+        level: RlmPrices(*(values[(level, position)] for position in (1, 2, 3, 4)))
+        for level in {level for level, _ in values}
+        if all((level, position) in values for position in (1, 2, 3, 4))
     }
 
 
@@ -136,17 +143,27 @@ def parse_rows(lines: list[str]) -> dict[int, RlmPrices]:
         if len(values) < 4:
             continue
         reading = next((c for c in _candidates(values) if c.is_consistent()), None)
-        if reading is not None:
+        if reading is not None and not is_hypothetical(lines, i):
             readings[i] = reading
     sides = label_sides(lines, list(readings))
-    prices: dict[int, RlmPrices] = {}
+    found: dict[int, set[RlmPrices]] = {}
     previous = None
     for i, reading in readings.items():
         level = row_level(lines, i, previous, sides[i])
         if level is not None:
-            prices.setdefault(level, reading)
+            found.setdefault(level, set()).add(reading)
             previous = level
-    return prices
+    return unique(found)
+
+
+def unique(found: dict) -> dict:
+    """Returns the single reading of each key. A key with different readings, e.g.
+    a level of the standard table and of a table of another tariff, is dropped, as
+    it is unclear which one is meant."""
+    for key, readings in found.items():
+        if len(readings) > 1:
+            log.warning("different prices for %s, dropped: %s", key, readings)
+    return {key: next(iter(r)) for key, r in found.items() if len(r) == 1}
 
 
 def is_daily(annual: float, daily: float) -> bool:
@@ -175,33 +192,44 @@ def parse_bands(lines: list[str]) -> dict[int, RlmPrices]:
         if band is not None and len(values) == 2:
             rows[i] = (band, values)
     sides = label_sides(lines, list(rows))
-    pairs: dict[tuple[int, str], tuple[float, float]] = {}
+    pairs: dict[tuple[int, str], set[tuple[float, float]]] = {}
     previous = None
     for i, (band, values) in rows.items():
         level = row_level(lines, i, previous, sides[i])
         if level is not None:
-            pairs.setdefault((level, band), (values[0], values[1]))
+            if not is_hypothetical(lines, i):
+                pairs.setdefault((level, band), set()).add((values[0], values[1]))
             previous = level
-    return {
-        level: RlmPrices(power, energy, *pairs[(level, "from")])
-        for (level, band), (power, energy) in pairs.items()
-        if band == "below" and (level, "from") in pairs
-    }
+    # rows of other tables under a band, e.g. monthly power prices, give no
+    # consistent prices with the other band
+    found: dict[int, set[RlmPrices]] = {}
+    for (level, band), below in pairs.items():
+        if band != "below":
+            continue
+        for low in below:
+            for high in pairs.get((level, "from"), ()):
+                reading = RlmPrices(*low, *high)
+                if reading.is_consistent():
+                    found.setdefault(level, set()).add(reading)
+    return unique(found)
 
 
 def parse_transposed(lines: list[str]) -> dict[int, RlmPrices]:
     """Reads tables with a block per voltage level, a row for the energy and one for
     the power price, and the bands in columns (net and gross, or net only)."""
     prices: dict[int, RlmPrices] = {}
-    level = None
+    level, start = None, 0
     rows: dict[str, list[float]] = {}
-    for line in lines:
+    for i, line in enumerate(lines):
         values = numbers(line)
         if not values:
-            if (found := voltage_level(line)) is not None:
-                level, rows = found, {}
+            # a short heading, not a level named in running text
+            if len(line.strip()) <= MAX_LABEL_LENGTH and (
+                (found := voltage_level(line)) is not None
+            ):
+                level, start, rows = found, i, {}
             continue
-        if level is None or level in prices:
+        if level is None or level in prices or i - start > MAX_BLOCK_LINES:
             continue
         lower = line.lower()
         if "arbeitspreis" in lower:

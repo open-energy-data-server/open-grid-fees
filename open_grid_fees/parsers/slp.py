@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from open_grid_fees.parsers.common import (
     NUMBER,
     VOLTAGE,
+    is_hypothetical,
     label,
     numbers,
     parse_number,
@@ -137,10 +138,10 @@ def parse_article_ids(lines: list[str]) -> SlpPrices | None:
     "1-02-0-001 ... Grundpreis 33,36 39,70 €/a". The first number after the
     article number is taken, which is the net price if a gross price follows. Prices
     per day and in EUR/kWh are converted."""
-    prices: dict[int, float] = {}
-    for line in lines:
+    prices: dict[int, set[float]] = {}
+    for i, line in enumerate(lines):
         match = ARTICLE_ID.search(line)
-        if not match:
+        if not match or is_hypothetical(lines, i):
             continue
         rest = VOLTAGE.sub(" ", line[match.end() :])
         found = list(NUMBER.finditer(rest))
@@ -155,10 +156,11 @@ def parse_article_ids(lines: list[str]) -> SlpPrices | None:
             value = round(value * 365, 2)
         elif position == 2 and EUR_PER_KWH.search(unit):
             value = round(value * 100, 4)
-        prices.setdefault(position, value)
-    if len(prices) < 2:
+        prices.setdefault(position, set()).add(value)
+    # an article listed with different prices, e.g. in two tables, is ambiguous
+    if any(len(prices.get(position, ())) != 1 for position in (1, 2)):
         return None
-    return SlpPrices(prices[1], prices[2])
+    return SlpPrices(*(next(iter(prices[position])) for position in (1, 2)))
 
 
 def parse_columns(lines: list[str]) -> SlpPrices | None:
@@ -169,6 +171,8 @@ def parse_columns(lines: list[str]) -> SlpPrices | None:
     for i, line in enumerate(lines):
         base, energy = BASE.search(line), ENERGY.search(line)
         if not base or not energy or len(line.split()) > MAX_HEADER_WORDS:
+            continue
+        if is_hypothetical(lines, i):
             continue
         columns = sorted(
             [(base.start(), "base"), (energy.start(), "energy")]
@@ -235,6 +239,8 @@ def parse_rows(lines: list[str]) -> SlpPrices | None:
     either order, net only or net and gross. Rows of special tariffs are skipped, and
     a special tariff between the two rows ends the table."""
     for i in range(len(lines)):
+        if is_hypothetical(lines, i):
+            continue
         for first, second in ((ROW_BASE, ROW_ENERGY), (ROW_ENERGY, ROW_BASE)):
             price = _price_row(lines, i, first)
             if price is None:

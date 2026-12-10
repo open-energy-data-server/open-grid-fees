@@ -337,3 +337,59 @@ SLP_NET_AND_GROSS_ROWS = """
           Nettopreis                  87,60               5,56  BIC HYVEDEMM498
           Bruttopreis                104,24               6,62  Persönlich haftender
 """
+
+
+# SWKiel Netz 2024: each label above its row, its abbreviation below
+LABELS_AROUND_ROWS = """
+       Nutzungsdauer           < 2500 h/Jahr               ≥ 2500 h/Jahr
+       Entnahmespan-   Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis
+       nungsebene         (netto)        (netto)       (netto)       (netto)
+       Hochspannung
+                        2,55 €/kW/Jahr 0,83 ct/kWh  22,27 €/kW/Jahr 0,04 ct/kWh
+       (HSP)
+       Umspannung
+                       12,29 €/kW/Jahr 2,06 ct/kWh  58,55 €/kW/Jahr 0,21 ct/kWh
+       (HSP/MSP)
+       Mittelspannung
+                       21,52 €/kW/Jahr 3,54 ct/kWh  94,41 €/kW/Jahr 0,61 ct/kWh
+       (MSP)
+       Umspannung
+                       47,97 €/kW/Jahr 5,42 ct/kWh 143,96 €/kW/Jahr 1,58 ct/kWh
+       (MSP/NSP)
+       Niederspannung
+                       94,14 €/kW/Jahr 7,60 ct/kWh 188,67 €/kW/Jahr 3,82 ct/kWh
+       (NSP)
+"""
+
+
+# Netze BW 2026: the real fees, then the hypothetical ones without the subsidy
+HYPOTHETICAL_TABLE = """
+                  Lastgangmessung
+                                           T < 2.500 h/a        T >= 2.500 h/a
+                                            m                    m
+                                     Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis
+                                        €/kW     Cent/kWh    €/kW      Cent/kWh
+            Hochspannungsnetz           16,51      5,27       141,51     0,27
+            Umspannung Hoch -/Mittelspannung 17,19 5,49      147,36      0,28
+            Mittelspannungsnetz         16,61      6,32      148,05      1,06
+            Umspannung Mittel -/Niederspannung 16,52 6,26    146,49      1,06
+            Niederspannungsnetz         18,64      7,49       171,87     1,36
+           veröffentlichen, wie es sich ohne Berücksichtigung des reduzierten Übertragungsnetzentgelts er gäbe.
+           Die nachfolgenden Entgelte dienen ausschließlich zu Informationszwecken und zeigen die Entgelte 2026,
+           wenn es keinen Zuschuss zur anteiligen Finanzierung der Übertragungsnetzkosten in Höhe von
+           6,5 Milliarden Euro in 2026 gegeben hätte.
+                                                 Jahresleistungspreissystem
+                Leistungspreissystem für
+            Entnahmestellen mit registrierender
+                                        Jahresbenutzungsdauer Jahresbenutzungsdauer
+                  Lastgangmessung
+                                           T < 2.500 h/a        T >= 2.500 h/a
+                                            m                    m
+                                     Leistungspreis Arbeitspreis Leistungspreis Arbeitspreis
+                                        €/kW     Cent/kWh    €/kW      Cent/kWh
+            Hochspannungsnetz           21,89      8,63      227,12      0,43
+            Umspannung Hoch -/Mittelspannung 21,96 8,64      227,28      0,43
+            Mittelspannungsnetz         22,29      8,66      207,02      1,27
+            Umspannung Mittel -/Niederspannung 21,32 8,11    191,90      1,29
+            Niederspannungsnetz         22,25      8,76      201,36      1,60
+"""

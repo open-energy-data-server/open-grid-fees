@@ -61,12 +61,13 @@ def voltage_level(text: str) -> int | None:
     """
     t = re.sub(r"(\w)- (\w)", r"\1\2", text.lower())  # "Mittelspan- nung"
     hoechst = re.search(r"h(ö|oe)chst(sp|-)|\bh(ö|oe)s\b", t)
-    hoch = re.search(r"hochsp|hoch-|\bhs\b", t)
+    hoch = re.search(r"hochsp|hoch-|\bhsp?\b", t)
     mittel = re.search(r"mittelsp|mittel-|\bms\b|\bmsp\b|\(m\)", t)
     nieder = re.search(r"niedersp|\bns\b|\bnsp\b|\(n\)|\(mn\)", t)
     # "HS/MS", "Hoch-/Mittelspannung": the transformation between two levels
     pair = re.search(
-        r"(\bh(ö|oe)s|\bhs|\bms|hoch-?|mittel-?)\s*/\s*(hs\b|ms\b|ns\b|mittel|nieder)",
+        r"(\bh(ö|oe)s|\bhsp?|\bmsp?|hoch-?|mittel-?)\s*/\s*"
+        r"(hsp?\b|msp?\b|nsp?\b|mittel|nieder)",
         t,
     )
     transformation = "umspann" in t or pair or re.search(r"\busp\b|\(mn\)", t)
@@ -87,10 +88,14 @@ def voltage_level(text: str) -> int | None:
         if mittel:  # "Umspannung zur Mittelspannung", "Umspannung in MS"
             return 4
         return None
-    for level, found in ((1, hoechst), (3, hoch), (5, mittel), (7, nieder)):
-        if found:
-            return level
-    return None
+    named = [
+        level
+        for level, found in ((1, hoechst), (3, hoch), (5, mittel), (7, nieder))
+        if found
+    ]
+    # a label naming two levels without a transformation, e.g. the labels of two
+    # rows read together, is ambiguous
+    return named[0] if len(named) == 1 else None
 
 
 def text_blocks(lines: list[str], index: int) -> tuple[str, str]:
@@ -124,9 +129,19 @@ def text_blocks(lines: list[str], index: int) -> tuple[str, str]:
             if len(stripped) > MAX_LABEL_LENGTH:
                 break
             found.append(label(stripped))
-            if len(found) == 2:
-                break
+            if len(found) == 2 or (
+                voltage_level(found[-1]) is not None and not continued(i, indices.step)
+            ):
+                break  # a line naming a level ends the label, unless it is wrapped
         return found
+
+    def continued(i: int, step: int) -> bool:
+        """Tells whether the label goes on beyond line i, e.g. "Hoch-/" above
+        "Mittelspannung"."""
+        upper = i - 1 if step < 0 else i
+        if not 0 <= upper < len(lines):
+            return False
+        return lines[upper][:column].rstrip().endswith(("/", "-"))
 
     above = block(range(index - 1, index - 4, -1))
     below = block(range(index + 1, index + 4))
@@ -198,3 +213,20 @@ def row_level(
     if "umspann" in f"{own} {above} {below}".lower() and previous in (1, 3, 5):
         return previous + 1
     return None
+
+
+# text introducing the hypothetical fees without the subsidy for the transmission
+# grid costs, which DSOs had to publish for 2026 beside their real fees
+HYPOTHETICAL = re.compile(
+    r"fiktiv|gegeben hätte|ohne (den |einen )?(ünb-|bundes)?zuschuss"
+    r"|§\s*118 abs(atz|\.)?\s*5a",
+    re.I,
+)
+# a table of hypothetical fees starts within this many lines of that text
+HYPOTHETICAL_LINES = 15
+
+
+def is_hypothetical(lines: list[str], index: int) -> bool:
+    """Tells whether the row at index belongs to a table of hypothetical fees."""
+    start = max(0, index - HYPOTHETICAL_LINES)
+    return any(HYPOTHETICAL.search(line) for line in lines[start : index + 1])

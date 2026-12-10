@@ -13,8 +13,10 @@ from tests.sheets import (
     BANDS,
     BANDS_DAILY,
     DAILY_POWER_PRICES,
+    HYPOTHETICAL_TABLE,
     INCLUDING_TRANSFORMATION,
     LABEL_OVERLAPS_PRICES,
+    LABELS_AROUND_ROWS,
     LABELS_BELOW,
     NET_AND_GROSS,
     ROWS_WRAPPED,
@@ -30,6 +32,10 @@ from tests.sheets import (
         ("MS/NS", 6),
         ("HöS/HS", 2),
         ("Umspannung Höchst-/Hochspannung", 2),
+        ("Hochspannung (HSP)", 3),
+        ("(MSP/NSP)", 6),
+        # the labels of two rows read together
+        ("Mittelspannung Niederspannung", None),
         ("Mittel-/Niederspannung", 6),
         ("Umspannung Hoch-/Mittelspannung", 4),
         ("Umspannung zur Mittelspannung", 4),
@@ -135,6 +141,26 @@ def test_consistency_check():
                 7: RlmPrices(32.91, 7.04, 53.56, 6.22),
             },
         ),
+        (
+            LABELS_AROUND_ROWS,
+            {
+                3: RlmPrices(2.55, 0.83, 22.27, 0.04),
+                4: RlmPrices(12.29, 2.06, 58.55, 0.21),
+                5: RlmPrices(21.52, 3.54, 94.41, 0.61),
+                6: RlmPrices(47.97, 5.42, 143.96, 1.58),
+                7: RlmPrices(94.14, 7.60, 188.67, 3.82),
+            },
+        ),
+        (
+            HYPOTHETICAL_TABLE,
+            {
+                3: RlmPrices(16.51, 5.27, 141.51, 0.27),
+                4: RlmPrices(17.19, 5.49, 147.36, 0.28),
+                5: RlmPrices(16.61, 6.32, 148.05, 1.06),
+                6: RlmPrices(16.52, 6.26, 146.49, 1.06),
+                7: RlmPrices(18.64, 7.49, 171.87, 1.36),
+            },
+        ),
     ],
     ids=[
         "rows_wrapped",
@@ -149,6 +175,8 @@ def test_consistency_check():
         "article_ids_unit_first",
         "labels_below",
         "bands_daily",
+        "labels_around_rows",
+        "hypothetical_table",
     ],
 )
 def test_parse_rlm_prices(sheet, expected):
@@ -171,3 +199,11 @@ def test_levels_with_the_same_prices_are_dropped():
 def test_prices_in_other_units_are_not_consistent():
     # EUR/kW per day and EUR/kWh: within the tolerance, but no annual prices
     assert not RlmPrices(0.0267, 0.0264, 0.1788, 0.0042).is_consistent()
+
+
+def test_a_level_with_different_prices_is_dropped():
+    # two tables whose rows are both labelled as the same level
+    table = "Hochspannungsnetz           16,51      5,27       141,51     0,27"
+    other = table.replace("16,51      5,27", "17,51      5,23")  # also consistent
+    assert 3 in parse_rlm_prices(table)
+    assert 3 not in parse_rlm_prices(table + "\n" * 7 + other)
