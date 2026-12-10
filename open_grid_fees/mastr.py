@@ -76,15 +76,29 @@ def download_export(http: requests.Session, url: str, directory: Path) -> Path:
     path = directory / url.rsplit("/", 1)[-1]
     if path.exists():
         return path
+    # an export is about 3 GB: keep only the one being downloaded
+    for old in directory.glob("*.zip"):
+        log.info("removing the old export %s", old.name)
+        old.unlink()
     partial = path.with_suffix(".part")
+    for old in directory.glob("*.part"):
+        if old != partial:
+            old.unlink()
     offset = partial.stat().st_size if partial.exists() else 0
     headers = {"Range": f"bytes={offset}-"} if offset else {}
     with http.get(
         url, headers=headers, stream=True, timeout=REQUEST_TIMEOUT
     ) as response:
+        if response.status_code == 416:  # the partial file is already complete
+            partial.rename(path)
+            return path
         response.raise_for_status()
-        mode = "ab" if response.status_code == 206 else "wb"
-        with partial.open(mode) as file:
+        resumed = response.status_code == 206
+        if resumed and not response.headers.get("Content-Range", "").startswith(
+            f"bytes {offset}-"
+        ):
+            raise ValueError("the server resumed the download at another position")
+        with partial.open("ab" if resumed else "wb") as file:
             for chunk in response.iter_content(CHUNK_SIZE):
                 file.write(chunk)
     partial.rename(path)

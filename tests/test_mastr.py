@@ -142,3 +142,66 @@ def test_an_export_without_assignments_fails():
         )
     with pytest.raises(ValueError, match="no solar unit"):
         mastr.build_tables(zipfile.ZipFile(buffer))
+
+
+class Download:
+    """A response to a download of the export."""
+
+    def __init__(self, status: int, content: bytes = b"", content_range: str = ""):
+        self.status_code = status
+        self.content = content
+        self.headers = {"Content-Range": content_range} if content_range else {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(self.status_code)
+
+    def iter_content(self, chunk_size):
+        yield self.content
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+class Http:
+    def __init__(self, response: Download):
+        self.response = response
+        self.headers: list[dict] = []
+
+    def get(self, url, headers=None, **kwargs):
+        self.headers.append(headers or {})
+        return self.response
+
+
+URL = "https://download.marktstammdatenregister.de/Gesamtdatenexport_20261209_26.2.zip"
+
+
+def test_download_resumes_a_partial_file(tmp_path):
+    (tmp_path / "Gesamtdatenexport_20261209_26.2.part").write_bytes(b"abc")
+    (tmp_path / "Gesamtdatenexport_20261101_26.1.zip").write_bytes(b"old")
+    http = Http(Download(206, b"def", "bytes 3-5/6"))
+    path = mastr.download_export(http, URL, tmp_path)
+    assert http.headers == [{"Range": "bytes=3-"}]
+    assert path.read_bytes() == b"abcdef"
+    assert [p.name for p in tmp_path.iterdir()] == [path.name]
+
+
+def test_download_restarts_if_the_server_ignores_the_range(tmp_path):
+    (tmp_path / "Gesamtdatenexport_20261209_26.2.part").write_bytes(b"abc")
+    path = mastr.download_export(Http(Download(200, b"abcdef")), URL, tmp_path)
+    assert path.read_bytes() == b"abcdef"
+
+
+def test_download_of_a_complete_partial_file(tmp_path):
+    (tmp_path / "Gesamtdatenexport_20261209_26.2.part").write_bytes(b"abcdef")
+    path = mastr.download_export(Http(Download(416)), URL, tmp_path)
+    assert path.read_bytes() == b"abcdef"
+
+
+def test_download_resumed_at_another_position_fails(tmp_path):
+    (tmp_path / "Gesamtdatenexport_20261209_26.2.part").write_bytes(b"abc")
+    with pytest.raises(ValueError, match="another position"):
+        mastr.download_export(Http(Download(206, b"x", "bytes 0-0/6")), URL, tmp_path)
