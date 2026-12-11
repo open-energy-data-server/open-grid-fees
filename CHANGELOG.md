@@ -18,5 +18,9 @@ SPDX-License-Identifier: CC-BY-4.0
   high and low energy prices of Modul 3, checked against the bounds of the BNetzA.
 - `data/time_windows.csv`: the daily windows of the high and low tariff of Modul 3, per
   quarter, from clear layouts only.
+- `open-grid-fees import` and `manual: true` in the list: sheets of DSOs that block
+  automated downloads are downloaded in a browser and imported. The seven E.ON DSOs
+  (Bayernwerk, Westnetz, SH Netz, E.DIS, LEW, Avacon, Syna) are imported so, with sheets
+  from 2017 on.
 - A column `carrier` (`electricity`) in the data files, so that gas grid fees can be
   added without changing the format.

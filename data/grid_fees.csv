@@ -517,6 +517,36 @@ SNB911641710114,Regionetz GmbH,2027,electricity,rlm,7,NS,power_price,from_2500h,
 SNB911641710114,Regionetz GmbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.26,fa7ffc1044938815affb87ed20180576e17b9537d91b83a98810788df53ac52c
 SNB911641710114,Regionetz GmbH,2027,electricity,slp,,,base_price,,EUR/a,41.65,fa7ffc1044938815affb87ed20180576e17b9537d91b83a98810788df53ac52c
 SNB911641710114,Regionetz GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,9.7,fa7ffc1044938815affb87ed20180576e17b9537d91b83a98810788df53ac52c
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,controllable,,,module_1_discount,,EUR/a,99.93,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,controllable,,,module_2_energy_price,,ct/kWh,1.74,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,6.73,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.44,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,22.34,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.38,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,89.96,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.67,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,5.99,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.27,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,110.81,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.07,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,6.65,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.3,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,107.68,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.26,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,7.07,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,4.33,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,97.13,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.73,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,5.81,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.82,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,147.21,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.16,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,8.41,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.78,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,102.1,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.03,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,slp,,,base_price,,EUR/a,73.0,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
+SNB911705062982,LEW Verteilnetz GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,4.36,b873742c7ee985dfcc2014315de9ca95afb540631f27eeb1fa54ef09bfaa50ca
 SNB912743424114,Energie- und Wasserversorgung Hamm GmbH,2009,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,5.63,328043c4e0c208265e7235f2f9714652d55c6eaf4b60429c1d4918fe71934a1c
 SNB912743424114,Energie- und Wasserversorgung Hamm GmbH,2009,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,1.46,328043c4e0c208265e7235f2f9714652d55c6eaf4b60429c1d4918fe71934a1c
 SNB912743424114,Energie- und Wasserversorgung Hamm GmbH,2009,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,36.6,328043c4e0c208265e7235f2f9714652d55c6eaf4b60429c1d4918fe71934a1c
@@ -1921,6 +1951,144 @@ SNB916663914472,inetz GmbH,2026,electricity,slp,,,base_price,,EUR/a,75.0,32e4437
 SNB916663914472,inetz GmbH,2026,electricity,slp,,,energy_price,,ct/kWh,5.99,32e443796b5d40fac546999cc924e627b55c8614499c631b87ec7468a2512416
 SNB916663914472,inetz GmbH,2027,electricity,slp,,,base_price,,EUR/a,75.0,d12225a28f2b2b875a59751acd24bc62c28598936d0a8d97110146607f416d77
 SNB916663914472,inetz GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,6.8,d12225a28f2b2b875a59751acd24bc62c28598936d0a8d97110146607f416d77
+SNB918250928893,Syna GmbH,2022,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,5.95,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.97,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,104.15,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.05,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,6.52,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.13,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,106.2,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.14,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,8.77,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,4.76,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,108.56,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.76,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,9.11,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,4.85,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,109.7,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.83,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,15.98,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,4.75,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,90.24,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.78,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,slp,,,base_price,,EUR/a,65.7,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2022,electricity,slp,,,energy_price,,ct/kWh,5.31,97c1d5b5c9fb9d899cb8df56e66c792c8d2627161066ea644892556e3fcdf039
+SNB918250928893,Syna GmbH,2023,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,7.53,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.7,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,120.36,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.19,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,7.95,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.9,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,124.95,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.22,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,10.38,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.61,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,127.88,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.91,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,11.22,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.83,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,129.89,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.08,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,19.94,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.77,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,107.21,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.28,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,slp,,,base_price,,EUR/a,73.0,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2023,electricity,slp,,,energy_price,,ct/kWh,6.52,6db59d950146c97d192b5c25482de3f0a773f0e15dfd8d28add141ebd2fb4246
+SNB918250928893,Syna GmbH,2024,electricity,controllable,,,module_1_discount,,EUR/a,138.33,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.79,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,12.42,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,7.69,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,196.34,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.34,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,12.67,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,7.84,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,199.84,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.35,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,15.83,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,8.42,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,190.16,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.44,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,16.16,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,8.53,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,191.88,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.5,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,24.3,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.37,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,165.21,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.74,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,slp,,,base_price,,EUR/a,87.84,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2024,electricity,slp,,,energy_price,,ct/kWh,9.48,ef8b19648921805de8087485c615adbd9459c1ed0c2307932d00a69a03a05e07
+SNB918250928893,Syna GmbH,2025,electricity,controllable,,,module_1_discount,,EUR/a,142.08,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.99,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,14.66,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,1.0,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,14.36,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,9.2,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,237.67,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.27,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,14.42,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,9.22,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,238.08,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.28,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,17.55,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,9.3,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,209.74,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.61,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,17.65,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,9.32,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,209.78,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.64,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,25.08,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,9.03,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,184.07,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.67,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,slp,,,base_price,,EUR/a,91.25,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2025,electricity,slp,,,energy_price,,ct/kWh,9.98,88a2cdc8b1328a2f9093c54b5fbe8ad0c9330bc1c1719f2c17c93650267b46a0
+SNB918250928893,Syna GmbH,2026,electricity,controllable,,,module_1_discount,,EUR/a,132.26,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.47,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,13.46,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.87,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,9.6,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,5.44,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,134.13,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.46,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,13.17,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,7.05,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,159.73,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.18,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,14.35,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,7.94,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,183.27,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.19,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,23.99,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.08,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,156.65,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.78,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,slp,,,base_price,,EUR/a,91.25,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2026,electricity,slp,,,energy_price,,ct/kWh,8.67,7ca92c7b7796f79fc724ab5352a9e603896ee7021e182548a83045b7b0504b73
+SNB918250928893,Syna GmbH,2027,electricity,controllable,,,module_1_discount,,EUR/a,134.81,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.6,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,12.49,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.9,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,11.35,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,6.93,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,182.72,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.07,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,15.05,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,8.08,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,183.66,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.34,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,15.91,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,8.3,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,185.42,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.51,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,23.46,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.38,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,169.79,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.52,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,slp,,,base_price,,EUR/a,94.9,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
+SNB918250928893,Syna GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,9.01,73860c184589931948bb7759f16f84d770836be7fdcbfe0369f99732aaf47702
 SNB918516395612,Bielefelder Netz GmbH,2024,electricity,controllable,,,module_1_discount,,EUR/a,125.06,683c1eec51f667498ff274ddfd7640081ecc75923273df9376542c69d513ce9e
 SNB918516395612,Bielefelder Netz GmbH,2024,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.08,683c1eec51f667498ff274ddfd7640081ecc75923273df9376542c69d513ce9e
 SNB918516395612,Bielefelder Netz GmbH,2024,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,8.93,683c1eec51f667498ff274ddfd7640081ecc75923273df9376542c69d513ce9e
@@ -2492,6 +2660,124 @@ SNB921695080347,Stadtwerke Tübingen GmbH,2027,electricity,controllable,,,module
 SNB921695080347,Stadtwerke Tübingen GmbH,2027,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,3.29,12931d3db853e664bba45e1a4bfc07d21b0fb055b9bbfd1fe8b96486859f26b6
 SNB921695080347,Stadtwerke Tübingen GmbH,2027,electricity,slp,,,base_price,,EUR/a,96.0,12931d3db853e664bba45e1a4bfc07d21b0fb055b9bbfd1fe8b96486859f26b6
 SNB921695080347,Stadtwerke Tübingen GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,8.22,12931d3db853e664bba45e1a4bfc07d21b0fb055b9bbfd1fe8b96486859f26b6
+SNB921897286493,Westnetz GmbH,2024,electricity,controllable,,,module_1_discount,,EUR/a,142.38,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,controllable,,,module_2_energy_price,,ct/kWh,4.01,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,37.86,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,5.19,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,133.88,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,1.35,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,21.91,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,7.11,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,189.16,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.42,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,22.15,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,6.76,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,177.9,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.53,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,22.16,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,7.14,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,162.66,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.52,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,22.43,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,7.64,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,167.68,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.83,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,22.71,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,7.71,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,78.46,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,5.48,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,slp,,,base_price,,EUR/a,76.86,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2024,electricity,slp,,,energy_price,,ct/kWh,10.02,b64403c4b0fc5fea469e3012cfa130eaf7d0c5bccda8699c200ebd3154d5f818
+SNB921897286493,Westnetz GmbH,2025,electricity,controllable,,,module_1_discount,,EUR/a,142.08,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.99,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,14.92,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,1.0,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,38.67,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,6.9,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,192.66,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.74,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,23.13,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,7.72,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,206.88,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.37,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,23.17,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,8.07,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,220.42,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.18,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,21.03,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,7.1,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,166.03,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.3,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,21.35,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,7.88,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,180.85,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.5,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,22.02,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.1,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,96.52,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,5.12,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,slp,,,base_price,,EUR/a,80.3,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2025,electricity,slp,,,energy_price,,ct/kWh,9.98,7a9ab72cacc8a096778f8a8950d2f25f7e914f9b5e653580d7632f8ccf86cdce
+SNB921897286493,Westnetz GmbH,2026,electricity,controllable,,,module_1_discount,,EUR/a,138.7,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.81,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,15.65,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.95,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,17.18,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,2.81,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,76.7,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.43,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,13.72,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.57,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,122.22,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.23,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,14.75,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.85,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,130.25,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.23,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,16.82,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.71,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,134.32,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.01,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,17.9,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.57,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,150.9,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.25,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,19.93,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.27,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,120.43,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,4.25,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,slp,,,base_price,,EUR/a,80.3,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2026,electricity,slp,,,energy_price,,ct/kWh,9.53,7573ac0abbefec6f4f5235e4ba118fe8b2baa1851dd6f993d54ab2a1d932d7a6
+SNB921897286493,Westnetz GmbH,2027,electricity,controllable,,,module_1_discount,,EUR/a,130.15,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.36,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,13.78,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.84,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,22.34,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.38,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,89.96,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.67,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,14.74,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.87,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,130.49,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.24,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,15.39,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.65,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,121.64,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.4,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,16.42,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.57,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,130.92,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.99,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,16.6,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.16,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,141.35,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.17,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,18.44,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,7.4,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,102.19,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,4.05,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,slp,,,base_price,,EUR/a,83.95,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
+SNB921897286493,Westnetz GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,8.39,b82b5a569f6c0bb4825b9fc53f85189f5d82f2d33b653adcb9ec0bcf1e4ba511
 SNB921899277833,NRM Netzdienste Rhein-Main GmbH,2023,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,15.76,4f647debe7b3a3569b958c5549017ed53147cf1627944f1c7a560af016b42fd2
 SNB921899277833,NRM Netzdienste Rhein-Main GmbH,2023,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,2.84,4f647debe7b3a3569b958c5549017ed53147cf1627944f1c7a560af016b42fd2
 SNB921899277833,NRM Netzdienste Rhein-Main GmbH,2023,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,71.36,4f647debe7b3a3569b958c5549017ed53147cf1627944f1c7a560af016b42fd2
@@ -5068,6 +5354,246 @@ SNB939724292715,Stadtwerke Rostock Netzgesellschaft mbH,2027,electricity,rlm,7,N
 SNB939724292715,Stadtwerke Rostock Netzgesellschaft mbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,0.43,31f715708cc9db2766adf4b99b0349a2e1a7c7936f8e98acf1f5bd44b8aeac48
 SNB939724292715,Stadtwerke Rostock Netzgesellschaft mbH,2027,electricity,slp,,,base_price,,EUR/a,30.0,31f715708cc9db2766adf4b99b0349a2e1a7c7936f8e98acf1f5bd44b8aeac48
 SNB939724292715,Stadtwerke Rostock Netzgesellschaft mbH,2027,electricity,slp,,,energy_price,,ct/kWh,4.04,31f715708cc9db2766adf4b99b0349a2e1a7c7936f8e98acf1f5bd44b8aeac48
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,16.97,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.3,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,94.15,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.22,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,15.85,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.95,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,111.69,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.12,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,16.05,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.05,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,114.85,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.1,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,12.78,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.55,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,139.12,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.5,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,12.85,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.66,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,142.5,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.47,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,14.17,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.63,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,115.65,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.57,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,slp,,,base_price,,EUR/a,60.0,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2017,electricity,slp,,,energy_price,,ct/kWh,6.22,f4dd291be0e270c02950cac8479aad8eece79e3f5cddfb1dc873ac86f2664923
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,15.49,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.86,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,109.18,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.11,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,16.79,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.84,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,109.85,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.11,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,16.88,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.91,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,112.13,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.1,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,11.61,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.14,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,129.92,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.41,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,11.71,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.22,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,132.19,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.4,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,13.11,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.18,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,107.66,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.4,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,slp,,,base_price,,EUR/a,62.05,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2018,electricity,slp,,,energy_price,,ct/kWh,5.5,04a5d02e5bc3ab18fea62d519cbc0191fbc338fdd13b4dfb0548ddc75a57cb8b
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,11.83,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,4.01,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,109.44,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.1,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,11.96,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.11,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,112.74,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.08,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,12.33,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.18,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,113.37,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.14,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,11.17,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.51,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,134.18,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.59,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,11.49,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.9,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,145.98,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.52,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,13.71,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.43,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,105.83,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.75,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,slp,,,base_price,,EUR/a,65.7,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2019,electricity,slp,,,energy_price,,ct/kWh,5.44,9f2790923e3897e64137cf7a9e5cf8e3626268f5f868e69a58a27863de56b765
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,11.79,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,4.01,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,109.68,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.09,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,12.72,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.28,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,116.7,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.12,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,13.5,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.26,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,114.1,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.24,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,13.05,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.75,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,144.97,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.47,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,13.69,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.34,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,162.83,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.37,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,14.92,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.83,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,112.57,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.93,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,slp,,,base_price,,EUR/a,69.54,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2020,electricity,slp,,,energy_price,,ct/kWh,5.88,269b5e9d84f4e96b2756b1906eb64f38b685e398433acf35883da334e594e0f6
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,10.88,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.2,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,87.82,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.13,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,11.8,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.44,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,93.9,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.15,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,12.9,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.53,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,94.64,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.26,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,13.51,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,4.91,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,123.38,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.52,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,13.59,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.57,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,141.62,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.45,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,15.04,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.05,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,97.75,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.75,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,slp,,,base_price,,EUR/a,69.35,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2021,electricity,slp,,,energy_price,,ct/kWh,5.2,94e4a73f6039bb63b843b32c6f2288ffd1e2a3089630349fd760aa01704c6969
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,10.57,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.34,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,93.29,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.03,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,11.82,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.53,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,97.26,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.12,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,12.77,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.6,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,97.29,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.21,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,13.69,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,4.99,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,125.31,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.52,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,13.7,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.72,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,146.21,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.42,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,15.48,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.06,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,95.77,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.85,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,slp,,,base_price,,EUR/a,69.35,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2022,electricity,slp,,,energy_price,,ct/kWh,5.26,947be2f53f42b2e70dc9145c8cc5c8af6602c253e5115befd82568b635062754
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,10.17,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.19,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,89.02,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.04,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,12.45,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.92,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,109.41,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.04,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,14.36,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.12,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,112.11,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.21,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,16.72,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.52,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,142.28,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.5,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,16.12,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.64,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,174.32,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.31,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,18.11,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,6.1,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,118.22,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.1,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,slp,,,base_price,,EUR/a,76.65,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2023,electricity,slp,,,energy_price,,ct/kWh,6.43,d63cc469b55cee9fe7bf023a02cc89a4d0879c004c27760ae4f8adf83de50282
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,controllable,,,module_1_discount,,EUR/a,131.58,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.43,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,20.22,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,5.83,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,158.99,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.28,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,21.15,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,6.06,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,164.85,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.31,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,23.07,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,6.28,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,168.26,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.47,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,23.62,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,7.44,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,190.8,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.75,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,23.46,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,8.95,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,238.13,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.36,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,25.15,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,7.91,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,157.29,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.62,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,slp,,,base_price,,EUR/a,98.82,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2024,electricity,slp,,,energy_price,,ct/kWh,8.58,2dd520a02f4ea0f83e52c328e1460ad11cf5287848c0d25640a921c434f22d04
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,controllable,,,module_1_discount,,EUR/a,122.35,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,controllable,,,module_2_energy_price,,ct/kWh,2.94,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,9.73,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.74,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,38.67,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,6.9,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,192.66,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.74,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,22.14,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,6.65,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,175.16,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.53,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,23.09,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,6.52,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,168.38,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.71,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,23.99,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,7.0,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,182.79,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.65,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,24.54,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,8.53,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,234.6,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.12,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,21.93,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,7.45,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,156.6,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.06,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,slp,,,base_price,,EUR/a,98.55,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
+SNB940352624434,Bayernwerk Netz GmbH,2025,electricity,slp,,,energy_price,,ct/kWh,7.35,e47f825a15e6c3f4194b0014998224ef78c2f3fb2fcec2df570277579d15a0d0
 SNB940437318166,NEW Netz GmbH,2024,electricity,controllable,,,module_1_discount,,EUR/a,136.98,60b0e8695a9efa6027decfd13cf2ebd661044371789f6e2510d2def83b5d44c1
 SNB940437318166,NEW Netz GmbH,2024,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.72,60b0e8695a9efa6027decfd13cf2ebd661044371789f6e2510d2def83b5d44c1
 SNB940437318166,NEW Netz GmbH,2024,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,21.6,60b0e8695a9efa6027decfd13cf2ebd661044371789f6e2510d2def83b5d44c1
@@ -5147,6 +5673,236 @@ SNB940437318166,NEW Netz GmbH,2027,electricity,rlm,7,NS,power_price,from_2500h,E
 SNB940437318166,NEW Netz GmbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.63,7cdbf521b98251f25c5e459462e760424789e6db5c92701c4173c80e84849d3d
 SNB940437318166,NEW Netz GmbH,2027,electricity,slp,,,base_price,,EUR/a,94.9,7cdbf521b98251f25c5e459462e760424789e6db5c92701c4173c80e84849d3d
 SNB940437318166,NEW Netz GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,7.21,7cdbf521b98251f25c5e459462e760424789e6db5c92701c4173c80e84849d3d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,21.72,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,2.35,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,54.72,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,1.02,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,26.28,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.9,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,103.08,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.83,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,45.6,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,3.72,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,72.6,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,2.64,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,50.88,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,4.64,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,98.16,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.75,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,49.08,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,6.46,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,98.64,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,4.48,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,slp,,,base_price,,EUR/a,58.4,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2017,electricity,slp,,,energy_price,,ct/kWh,9.88,6315b040818697354900ad62aa83c58854a1d3785592cdd010fa955253742f6d
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,19.8,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,1.92,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,42.36,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,1.02,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,24.0,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.7,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,99.0,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.69,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,37.92,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,3.32,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,68.4,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,2.1,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,42.72,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,4.01,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,86.28,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.27,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,39.96,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.03,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,72.48,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.73,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,slp,,,base_price,,EUR/a,62.05,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2018,electricity,slp,,,energy_price,,ct/kWh,7.51,7194fd92d323335dad53e927f57281b4668afa6b4d4440719b05781383bbc794
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,17.88,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,2.08,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,50.04,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.79,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,22.8,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.72,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,101.28,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.58,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,38.4,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,3.26,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,65.52,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,2.18,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,44.16,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,3.86,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,79.44,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.46,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,41.64,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,4.68,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,55.8,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,4.12,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,slp,,,base_price,,EUR/a,62.05,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2019,electricity,slp,,,energy_price,,ct/kWh,7.47,21ab2c67519de233eae56fe633d64c769f0f9eeac9c9837d443c66d0e5422c7b
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,17.81,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,2.14,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,52.43,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.76,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,23.74,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.59,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,95.46,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.72,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,38.78,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,3.29,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,66.25,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,2.2,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,42.73,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,4.24,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,93.67,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.2,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,43.65,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,4.77,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,63.45,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.98,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,slp,,,base_price,,EUR/a,62.22,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2020,electricity,slp,,,energy_price,,ct/kWh,7.51,b85601ce21d332efadfca69e5330bf1e80cef2d98ccea6008965ce58974ec4d9
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,19.13,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,2.3,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,56.33,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.81,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,25.25,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.81,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,101.52,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.76,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,41.06,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,3.49,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,70.14,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,2.32,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,44.26,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,4.39,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,97.01,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.28,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,44.26,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,4.83,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,64.33,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,4.03,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,slp,,,base_price,,EUR/a,65.7,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2021,electricity,slp,,,energy_price,,ct/kWh,7.48,7d71675a5b43ec9866090fb58ff4cbb8f3e0c26268efaedae92bc744ef7593f5
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,20.34,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,2.45,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,59.9,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.86,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,26.6,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.02,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,106.95,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.8,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,43.55,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,3.7,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,74.4,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,2.47,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,46.0,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,4.57,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,100.82,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.37,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,47.85,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.14,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,69.81,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,4.26,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,slp,,,base_price,,EUR/a,69.35,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2022,electricity,slp,,,energy_price,,ct/kWh,7.92,e9f2bb4d0da3e6631fe44e746541f4e7ba64a804fd7ab1c5c795707f5ccddeab
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,33.43,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.02,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,98.42,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,1.42,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,36.42,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,5.5,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,146.44,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,1.1,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,61.02,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.18,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,104.24,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,3.45,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,66.96,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.65,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,146.76,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,3.45,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,68.0,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,7.3,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,99.22,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,6.06,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,slp,,,base_price,,EUR/a,76.65,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2023,electricity,slp,,,energy_price,,ct/kWh,11.89,5fd4d957c024b78ea5612af13aff6cb6286e19cc49cd12e500f020b06697f58d
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,controllable,,,module_1_discount,,EUR/a,153.03,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,controllable,,,module_2_energy_price,,ct/kWh,4.58,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,31.11,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.74,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,91.6,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,1.32,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,34.19,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,5.16,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,137.46,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,1.03,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,58.55,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,4.97,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,100.02,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,3.31,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,64.04,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.36,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,140.39,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,3.3,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,66.32,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,7.12,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,96.77,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,5.91,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,slp,,,base_price,,EUR/a,76.86,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2024,electricity,slp,,,energy_price,,ct/kWh,11.44,1aff711277da8a2864fcf3ff9d23c92cc33a978cbd21ef430a59e540f97dc8e5
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,controllable,,,module_1_discount,,EUR/a,108.25,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,controllable,,,module_2_energy_price,,ct/kWh,2.19,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,8.8,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.55,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,8.49,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,2.04,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,49.25,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.41,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,10.3,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,2.47,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,59.74,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.49,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,23.54,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,2.51,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,58.11,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.13,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,33.0,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,3.11,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,77.31,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.33,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,33.17,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,4.76,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,57.13,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.8,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,slp,,,base_price,,EUR/a,76.65,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2026,electricity,slp,,,energy_price,,ct/kWh,5.47,4e9faabf137aa101382bb688d305c998a99608deb7905c6e40a8f24b52cc2108
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,controllable,,,module_1_discount,,EUR/a,108.33,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,controllable,,,module_2_energy_price,,ct/kWh,2.19,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,8.5,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.55,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,8.67,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,2.08,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,50.28,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.42,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,10.55,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,2.53,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,61.24,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.51,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,24.27,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,2.59,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,59.92,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.16,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,33.64,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,3.17,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,78.81,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.36,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,33.67,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,4.83,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,57.99,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.86,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,slp,,,base_price,,EUR/a,80.3,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
+SNB941690671609,E.DIS Netz GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,5.48,fb932cd562d327eedf3c20d9ac85aee843c03bf48a815a6dfb2593a20ea36e56
 SNB942238573102,wesernetz Bremen GmbH,2025,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,8.62,e743b5d91211781accd9b757ccc2c91a29250eb08e2bb0d98cbe3010e70763c8
 SNB942238573102,wesernetz Bremen GmbH,2025,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,5.06,e743b5d91211781accd9b757ccc2c91a29250eb08e2bb0d98cbe3010e70763c8
 SNB942238573102,wesernetz Bremen GmbH,2025,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,120.26,e743b5d91211781accd9b757ccc2c91a29250eb08e2bb0d98cbe3010e70763c8
@@ -10697,6 +11453,334 @@ SNB985704986426,wesernetz Bremerhaven GmbH,2027,electricity,rlm,7,NS,power_price
 SNB985704986426,wesernetz Bremerhaven GmbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,4.02,2337aa15ae5efe9bcb77443254a71e6f85103d5944806f8b123b3157a4ae5e34
 SNB985704986426,wesernetz Bremerhaven GmbH,2027,electricity,slp,,,base_price,,EUR/a,70.0,2337aa15ae5efe9bcb77443254a71e6f85103d5944806f8b123b3157a4ae5e34
 SNB985704986426,wesernetz Bremerhaven GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,5.38,2337aa15ae5efe9bcb77443254a71e6f85103d5944806f8b123b3157a4ae5e34
+SNB990362338043,Avacon Netz GmbH,2024,electricity,controllable,,,module_1_discount,,EUR/a,137.43,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.74,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,15.42,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,5.29,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,138.29,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.38,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,18.42,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,6.04,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,157.04,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.49,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,19.21,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,6.81,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,179.78,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.38,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,23.32,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,7.74,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,185.67,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.25,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,27.55,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,8.12,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,175.96,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.18,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,32.58,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.45,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,167.77,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.04,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,slp,,,base_price,,EUR/a,80.52,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2024,electricity,slp,,,energy_price,,ct/kWh,9.36,3c4646136ece166d8a10e8224b4d239844ed4e403162b8b5cf627cd289eb5434
+SNB990362338043,Avacon Netz GmbH,2025,electricity,controllable,,,module_1_discount,,EUR/a,135.25,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.63,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,12.61,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.91,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,38.67,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,6.9,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,192.66,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.74,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,19.83,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,6.5,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,169.03,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.53,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,22.72,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,6.74,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,166.69,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.98,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,27.28,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,7.01,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,173.31,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.17,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,26.97,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,7.95,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,172.24,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.14,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,32.64,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.47,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,168.09,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.05,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,slp,,,base_price,,EUR/a,80.3,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2025,electricity,slp,,,energy_price,,ct/kWh,9.07,7a8689461ed0a8e20318d40b5512b28aad7dfc47edcf7823aa94061b8fadeace
+SNB990362338043,Avacon Netz GmbH,2026,electricity,controllable,,,module_1_discount,,EUR/a,112.53,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,controllable,,,module_2_energy_price,,ct/kWh,2.41,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,8.41,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.6,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,17.18,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,2.81,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,76.7,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.43,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,10.56,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.46,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,89.99,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.28,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,13.63,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.04,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,100.01,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.59,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,14.87,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,4.94,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,118.41,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.8,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,19.38,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.71,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,123.78,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.54,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,24.16,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,6.27,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,124.45,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.26,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,slp,,,base_price,,EUR/a,80.3,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2026,electricity,slp,,,energy_price,,ct/kWh,6.04,80845c31d9e7ca091503cd6ff3d2c8310437ad5ec74c5594790ff8598662d0a4
+SNB990362338043,Avacon Netz GmbH,2027,electricity,controllable,,,module_1_discount,,EUR/a,117.71,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,controllable,,,module_2_energy_price,,ct/kWh,2.69,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,9.67,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.67,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,11.27,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.7,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,96.11,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.3,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,13.89,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.12,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,101.92,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.6,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,15.56,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.17,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,123.88,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.83,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,20.23,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.96,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,129.23,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.6,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,25.91,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,6.72,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,133.44,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.42,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,slp,,,base_price,,EUR/a,80.3,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990362338043,Avacon Netz GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,6.73,7eff37a0da7c41be387fa96309e93bc4b8303c2a653c1dd8b8bddbb11b210266
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,13.66,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,4.35,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,116.76,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.23,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,15.37,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.76,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,119.96,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.58,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,17.13,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,5.03,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,120.74,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.88,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,24.22,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.29,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,122.18,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.37,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,29.28,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.74,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,114.0,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.35,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,43.54,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,7.07,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,134.29,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.44,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,slp,,,base_price,,EUR/a,62.05,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2018,electricity,slp,,,energy_price,,ct/kWh,8.2,b77a095f749019159bc28b4eabf31f072d612ef6555417240228e9dc065244e0
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,12.45,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,4.28,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,117.31,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.08,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,17.63,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.93,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,118.9,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.88,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,20.75,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.96,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,106.88,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,1.52,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,27.33,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.52,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,122.12,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.73,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,33.2,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.6,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,132.44,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.63,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,47.57,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,7.19,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,128.11,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.97,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,slp,,,base_price,,EUR/a,62.05,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2019,electricity,slp,,,energy_price,,ct/kWh,8.54,a219c07930fde53282fdd362571caadb0214f5d83332f8defebcdd6409edb897
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,10.83,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.73,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,102.54,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.07,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,16.09,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.66,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,114.13,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.74,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,19.98,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.99,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,110.11,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,1.38,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,30.15,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.92,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,128.99,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.97,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,37.67,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,7.16,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,152.7,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.56,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,46.66,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.18,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,152.12,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.96,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,slp,,,base_price,,EUR/a,69.54,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2020,electricity,slp,,,energy_price,,ct/kWh,9.39,594e7d74d2d1c593d812b79e0a1a37b2fb337b3afc2bf642b689962c6440ede1
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,9.44,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.09,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,83.61,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.12,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,16.59,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.79,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,117.05,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.77,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,20.29,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,5.05,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,111.32,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,1.41,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,29.83,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.87,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,137.73,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.55,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,38.52,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.95,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,159.57,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.1,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,46.17,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.04,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,148.92,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.93,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,slp,,,base_price,,EUR/a,69.35,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2021,electricity,slp,,,energy_price,,ct/kWh,9.22,226b1fc296ead42981af2a408e24febbdae4ec33f6529cd27ca4f8ddfccf4b7f
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,9.24,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,3.02,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,81.83,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.12,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,17.07,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,4.84,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,117.51,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.82,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,20.68,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,5.21,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,115.67,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,1.41,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,31.12,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,6.08,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,142.08,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.64,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,40.37,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,7.28,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,167.22,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.21,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,48.9,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.59,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,160.37,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,4.13,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,slp,,,base_price,,EUR/a,73.0,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2022,electricity,slp,,,energy_price,,ct/kWh,9.85,5021acb967fc3d85bbb80944a6863d7cd988f217f067a80b48591a70d9fa3656
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,8.45,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,2.76,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,74.8,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.11,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,23.77,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,6.71,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,162.43,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,1.16,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,27.29,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,6.97,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,156.05,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,1.82,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,41.49,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,8.01,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,186.2,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,2.22,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,51.09,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,9.18,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,210.3,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.81,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,62.02,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,10.85,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,202.1,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,5.25,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,slp,,,base_price,,EUR/a,94.9,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2023,electricity,slp,,,energy_price,,ct/kWh,12.58,6b826035b5185c384c8618e7c7b639eb2669f0dc305523669d3b69ca020e0d52
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,controllable,,,module_1_discount,,EUR/a,167.05,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,controllable,,,module_2_energy_price,,ct/kWh,5.32,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,14.77,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,4.79,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,129.66,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.19,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,27.12,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,7.29,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,172.65,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,1.47,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,29.4,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,7.51,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,168.12,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,1.96,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,44.7,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,8.63,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,200.65,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,2.39,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,52.35,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,9.4,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,215.47,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,2.88,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,65.07,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,11.39,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,212.06,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,5.51,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,slp,,,base_price,,EUR/a,95.16,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2024,electricity,slp,,,energy_price,,ct/kWh,13.31,d4cb2358f1deb3ba5983923e53d1054b253f7c282fd7494287b4968ad995426e
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,controllable,,,module_1_discount,,EUR/a,132.85,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.5,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,13.3,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,0.88,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,2,HöS/HS,power_price,below_2500h,EUR/kW/a,38.67,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,2,HöS/HS,energy_price,below_2500h,ct/kWh,6.9,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,2,HöS/HS,power_price,from_2500h,EUR/kW/a,192.66,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,2,HöS/HS,energy_price,from_2500h,ct/kWh,0.74,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,16.2,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.63,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,77.72,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,1.17,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,18.06,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.61,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,103.3,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,1.2,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,25.76,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,4.97,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,115.61,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,1.38,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,33.87,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.08,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,139.43,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,1.86,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,47.0,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,8.22,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,153.15,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.98,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,slp,,,base_price,,EUR/a,94.9,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
+SNB990857029876,Schleswig-Holstein Netz GmbH,2025,electricity,slp,,,energy_price,,ct/kWh,8.75,71c9f9368404c33bac5d645892ea8ab175ef382bed00a16794eec97cedb9270a
 SNB991882909515,FairNetz GmbH,2022,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,6.93,0de6906ece5bf44da1d141566f72e77ec72cfb62d2ebe70a1856453142206e38
 SNB991882909515,FairNetz GmbH,2022,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.28,0de6906ece5bf44da1d141566f72e77ec72cfb62d2ebe70a1856453142206e38
 SNB991882909515,FairNetz GmbH,2022,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,105.18,0de6906ece5bf44da1d141566f72e77ec72cfb62d2ebe70a1856453142206e38
