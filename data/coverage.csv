@@ -21,7 +21,7 @@ year,carrier,customer_group,operators,zip_codes,zip_code_share
 2018,electricity,slp,12,752,0.0921
 2019,electricity,rlm,19,889,0.1089
 2019,electricity,slp,13,777,0.0952
-2020,electricity,rlm,23,1125,0.1378
+2020,electricity,rlm,24,1132,0.1387
 2020,electricity,slp,17,1009,0.1236
 2021,electricity,rlm,28,1222,0.1497
 2021,electricity,slp,22,1106,0.1355
@@ -29,9 +29,9 @@ year,carrier,customer_group,operators,zip_codes,zip_code_share
 2022,electricity,slp,25,1128,0.1382
 2023,electricity,rlm,44,1756,0.2151
 2023,electricity,slp,37,1614,0.1977
-2024,electricity,rlm,64,2308,0.2828
-2024,electricity,slp,55,2147,0.263
-2024,electricity,controllable,53,2131,0.2611
+2024,electricity,rlm,65,2315,0.2836
+2024,electricity,slp,56,2154,0.2639
+2024,electricity,controllable,54,2138,0.2619
 2025,electricity,rlm,75,2634,0.3227
 2025,electricity,slp,67,2497,0.3059
 2025,electricity,controllable,62,2407,0.2949

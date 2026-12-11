@@ -7834,32 +7834,32 @@ SNB969534177940,ovag Netz GmbH,2027,electricity,rlm,7,NS,power_price,from_2500h,
 SNB969534177940,ovag Netz GmbH,2027,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,2.52,544ac5bdaa1e74d9bd46ee652e6ba57528b639de9f1a4beac3520ab5f98df6c9
 SNB969534177940,ovag Netz GmbH,2027,electricity,slp,,,base_price,,EUR/a,80.3,544ac5bdaa1e74d9bd46ee652e6ba57528b639de9f1a4beac3520ab5f98df6c9
 SNB969534177940,ovag Netz GmbH,2027,electricity,slp,,,energy_price,,ct/kWh,7.96,544ac5bdaa1e74d9bd46ee652e6ba57528b639de9f1a4beac3520ab5f98df6c9
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,controllable,,,module_1_discount,,EUR/a,108.93,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,controllable,,,module_2_energy_price,,ct/kWh,2.22,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,8.62,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,1.67,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,23.62,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.76,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,112.06,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.22,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,24.87,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.4,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,126.53,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.33,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,26.66,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.22,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,143.72,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.53,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,27.87,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.14,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,161.21,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.81,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,31.93,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,6.72,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,152.18,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.91,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,slp,,,base_price,,EUR/a,87.6,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
-SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,slp,,,energy_price,,ct/kWh,5.56,52e294a1f132fb8865b4651bdb4bcfe86c3bd3ac6ffea61a3ee96a59a95035b4
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,controllable,,,module_1_discount,,EUR/a,108.93,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,controllable,,,module_2_energy_price,,ct/kWh,2.22,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,8.62,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,controllable,,,module_3_energy_price_low,,ct/kWh,1.67,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,23.62,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.76,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,112.06,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,3,HS,energy_price,from_2500h,ct/kWh,0.22,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,24.87,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,4.4,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,126.53,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.33,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,26.66,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,5.22,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,143.72,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.53,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,27.87,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,6.14,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,161.21,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.81,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,31.93,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,6.72,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,152.18,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.91,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,slp,,,base_price,,EUR/a,87.6,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
+SNB970821959712,TEN Thüringer Energienetze GmbH & Co. KG,2026,electricity,slp,,,energy_price,,ct/kWh,5.56,e0c8d992fbc01efa621977b5e94006b9212cb4cd59bceb50e7456fb30251b810
 SNB971087047229,Stadtwerke Karlsruhe Netzservice GmbH,2023,electricity,rlm,3,HS,power_price,below_2500h,EUR/kW/a,11.76,75a40d7125f381a28e0812aa3b1c62d97a0e55a48aa8b2a627edb25d5fc12e71
 SNB971087047229,Stadtwerke Karlsruhe Netzservice GmbH,2023,electricity,rlm,3,HS,energy_price,below_2500h,ct/kWh,3.76,75a40d7125f381a28e0812aa3b1c62d97a0e55a48aa8b2a627edb25d5fc12e71
 SNB971087047229,Stadtwerke Karlsruhe Netzservice GmbH,2023,electricity,rlm,3,HS,power_price,from_2500h,EUR/kW/a,101.12,75a40d7125f381a28e0812aa3b1c62d97a0e55a48aa8b2a627edb25d5fc12e71
@@ -9254,6 +9254,22 @@ SNB979557818782,EGT Energie GmbH,2019,electricity,rlm,7,NS,power_price,from_2500
 SNB979557818782,EGT Energie GmbH,2019,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,0.73,b03e88834f13dfad6ac3a96400fd8483e1478753402a40910f168c9243608fb6
 SNB979557818782,EGT Energie GmbH,2019,electricity,slp,,,base_price,,EUR/a,45.0,b03e88834f13dfad6ac3a96400fd8483e1478753402a40910f168c9243608fb6
 SNB979557818782,EGT Energie GmbH,2019,electricity,slp,,,energy_price,,ct/kWh,5.14,b03e88834f13dfad6ac3a96400fd8483e1478753402a40910f168c9243608fb6
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,12.24,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.62,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,95.02,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.31,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,12.36,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,4.51,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,113.38,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.47,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,14.65,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,5.32,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,134.6,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.52,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,15.79,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,5.5,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,124.54,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
+SNB979557818782,EGT Energie GmbH,2020,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.15,8b35c790220bef0510a08570da62abeae8505fe2d8df03c6a64c85dfd83e0d0f
 SNB979557818782,EGT Energie GmbH,2021,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,14.41,65a690f00b456845dcd8ec6029f6e8261680bc58b3557d1d4416d113285d3a34
 SNB979557818782,EGT Energie GmbH,2021,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,3.98,65a690f00b456845dcd8ec6029f6e8261680bc58b3557d1d4416d113285d3a34
 SNB979557818782,EGT Energie GmbH,2021,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,107.2,65a690f00b456845dcd8ec6029f6e8261680bc58b3557d1d4416d113285d3a34
@@ -9308,6 +9324,26 @@ SNB979557818782,EGT Energie GmbH,2023,electricity,rlm,7,NS,power_price,from_2500
 SNB979557818782,EGT Energie GmbH,2023,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,3.24,0cbb5bc8942140c8ed824e5a7ff844fb8388a53b92f42c167fab985a66d9cd43
 SNB979557818782,EGT Energie GmbH,2023,electricity,slp,,,base_price,,EUR/a,72.0,0cbb5bc8942140c8ed824e5a7ff844fb8388a53b92f42c167fab985a66d9cd43
 SNB979557818782,EGT Energie GmbH,2023,electricity,slp,,,energy_price,,ct/kWh,6.9,0cbb5bc8942140c8ed824e5a7ff844fb8388a53b92f42c167fab985a66d9cd43
+SNB979557818782,EGT Energie GmbH,2024,electricity,controllable,,,module_1_discount,,EUR/a,134.73,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.6,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,4,HS/MS,power_price,below_2500h,EUR/kW/a,12.15,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,4,HS/MS,energy_price,below_2500h,ct/kWh,7.19,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,4,HS/MS,power_price,from_2500h,EUR/kW/a,171.56,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,4,HS/MS,energy_price,from_2500h,ct/kWh,0.82,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,5,MS,power_price,below_2500h,EUR/kW/a,10.67,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,5,MS,energy_price,below_2500h,ct/kWh,9.18,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,5,MS,power_price,from_2500h,EUR/kW/a,229.39,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,5,MS,energy_price,from_2500h,ct/kWh,0.43,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,6,MS/NS,power_price,below_2500h,EUR/kW/a,12.88,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,6,MS/NS,energy_price,below_2500h,ct/kWh,10.58,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,6,MS/NS,power_price,from_2500h,EUR/kW/a,263.67,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,6,MS/NS,energy_price,from_2500h,ct/kWh,0.54,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,7,NS,power_price,below_2500h,EUR/kW/a,18.71,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,7,NS,energy_price,below_2500h,ct/kWh,10.77,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,7,NS,power_price,from_2500h,EUR/kW/a,253.72,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,rlm,7,NS,energy_price,from_2500h,ct/kWh,1.37,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,slp,,,base_price,,EUR/a,96.0,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
+SNB979557818782,EGT Energie GmbH,2024,electricity,slp,,,energy_price,,ct/kWh,9.0,8212d3e3647d13601830ac9da9e4c08f0c6db8f7142e0505a769e8f2139489a9
 SNB979557818782,EGT Energie GmbH,2025,electricity,controllable,,,module_1_discount,,EUR/a,140.73,95fbc7013dde954f4ef5e2de476fc7c86bbb4bad2a3f67ab79954d1ad49ddf56
 SNB979557818782,EGT Energie GmbH,2025,electricity,controllable,,,module_2_energy_price,,ct/kWh,3.92,95fbc7013dde954f4ef5e2de476fc7c86bbb4bad2a3f67ab79954d1ad49ddf56
 SNB979557818782,EGT Energie GmbH,2025,electricity,controllable,,,module_3_energy_price_high,,ct/kWh,13.74,95fbc7013dde954f4ef5e2de476fc7c86bbb4bad2a3f67ab79954d1ad49ddf56
