@@ -14,7 +14,9 @@ MASTR_NUMBER = re.compile(r"SNB\d{12}")
 # grid fees are regulated by the StromNEV of July 2005
 FIRST_YEAR = 2005
 REQUIRED_KEYS = {"mastr_number", "name", "price_sheets"}
-OPTIONAL_KEYS = {"note"}
+# manual: the DSO blocks automated downloads; its sheets are imported by hand with
+# `open-grid-fees import` and never downloaded
+OPTIONAL_KEYS = {"note", "manual"}
 
 
 @dataclass(frozen=True)
@@ -26,6 +28,8 @@ class PriceSheet:
     operator_name: str
     year: int
     url: str
+    # imported by hand, not downloaded
+    manual: bool = False
     # only electricity so far; the column keeps the data format stable for gas
     carrier: str = "electricity"
 
@@ -59,6 +63,9 @@ def load_price_sheets(path: Path) -> list[PriceSheet]:
                 f"{where}: missing {sorted(missing)}, unknown {sorted(unknown)}"
             )
             continue
+        manual = operator.get("manual", False)
+        if not isinstance(manual, bool):
+            errors.append(f"{where}: manual must be true or false, not {manual!r}")
         number = operator["mastr_number"]
         if not MASTR_NUMBER.fullmatch(str(number)):
             errors.append(f"{where}: {number} is no MaStR number of a DSO (SNB...)")
@@ -83,7 +90,9 @@ def load_price_sheets(path: Path) -> list[PriceSheet]:
                 if not str(url).startswith("https://"):
                     errors.append(f"{where}: {year}: {url} is no https URL")
                 else:
-                    sheets.append(PriceSheet(number, operator["name"], year, url))
+                    sheets.append(
+                        PriceSheet(number, operator["name"], year, url, manual is True)
+                    )
     if errors:
         raise SourceError("\n".join(errors))
     return sheets

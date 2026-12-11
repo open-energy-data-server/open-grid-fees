@@ -109,3 +109,29 @@ def test_build_and_ranking(tmp_path, monkeypatch, capsys):
         "| 1 | Netze Duisburg GmbH | SNB916123648602 | 1 | 100.0 % |"
         in capsys.readouterr().out
     )
+
+
+def test_import_adds_a_listed_sheet(tmp_path):
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "price_sheets.yml").write_text(
+        "- mastr_number: SNB916123648602\n  name: Netz X\n  manual: true\n"
+        "  price_sheets:\n    2026: https://x/2026.pdf\n"
+    )
+    pdf = tmp_path / "download.pdf"
+    pdf.write_bytes(b"%PDF-1.7 sheet")
+    assert (
+        cli.main(["--root", str(tmp_path), "import", "https://x/2026.pdf", str(pdf)])
+        == 0
+    )
+    (row,) = read_csv(tmp_path / "data" / "price_sheets.csv")
+    assert row["year"] == "2026" and row["sha256"] and row["fetch_error"] == ""
+    assert (tmp_path / "cache" / f"{row['sha256']}.pdf").exists()
+
+
+def test_import_refuses_an_unlisted_url(tmp_path):
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "price_sheets.yml").write_text("[]\n")
+    pdf = tmp_path / "download.pdf"
+    pdf.write_bytes(b"%PDF-1.7 sheet")
+    with pytest.raises(SystemExit, match="not listed"):
+        cli.main(["--root", str(tmp_path), "import", "https://x/2026.pdf", str(pdf)])

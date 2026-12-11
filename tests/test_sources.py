@@ -94,6 +94,11 @@ def test_a_year_may_list_several_files(tmp_path):
         ),
         ("- SNB916123648602", "no DSO with keys"),
         (
+            "- mastr_number: SNB916123648602\n  name: X\n  manual: yes please\n"
+            "  price_sheets:\n    2026: https://x",
+            "manual must be true or false",
+        ),
+        (
             "- mastr_number: SNB916123648602\n  name: X\n  price_sheets: [https://x]",
             "must map years to URLs",
         ),
@@ -119,3 +124,12 @@ def test_repository_sources_are_valid():
 def test_repository_sources_are_sorted_by_name():
     names = [entry["name"].lower() for entry in yaml.safe_load(SOURCES.read_text())]
     assert names == sorted(names)
+
+
+def test_manual_dsos_are_marked(tmp_path):
+    entry = (
+        "- mastr_number: SNB916123648602\n  name: X\n  manual: true\n"
+        "  price_sheets:\n    2026: https://x/2026.pdf"
+    )
+    (sheet,) = load_price_sheets(_write(tmp_path, entry))
+    assert sheet.manual

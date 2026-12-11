@@ -104,8 +104,8 @@ are merged; a voltage level on which they disagree is dropped. `source_sha256` i
 | `operator_mastr_number`, `operator_name`, `year`, `url` | as listed |
 | `carrier` | `electricity` |
 | `sha256` | SHA-256 of the downloaded file, empty if it was never downloaded |
-| `fetched_at` | when this file (this `sha256`) was first downloaded (UTC) |
-| `fetch_error` | error of the last download; `sha256` then still names the last file if the URL is unchanged, and `build` keeps its fees |
+| `fetched_at` | when this file (this `sha256`) was first downloaded or imported (UTC) |
+| `fetch_error` | error of the last download; `sha256` then still names the last file if the URL is unchanged, and `build` keeps its fees. For DSOs that block automated downloads (`manual: true` in the list), sheets are imported by hand and never downloaded; `not imported yet` marks a listed sheet that was not imported |
 | `rlm_levels` | number of RLM voltage levels read; `0`: none, e.g. the parsers do not know the layout |
 | `slp` | `1`: the SLP prices were read, `0`: not |
 | `modules_14a` | the § 14a EnWG modules read, e.g. `1+2+3`; empty: none |

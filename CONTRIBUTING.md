@@ -54,6 +54,25 @@ contributions, from easy to involved.
 
 No time for a pull request? Open an issue with the template "Add or update a price sheet".
 
+### DSOs that block automated downloads
+
+Some DSOs answer automated downloads with a bot challenge (e.g. Cloudflare). This
+project does not circumvent it. Their sheets are downloaded in a browser and imported:
+
+1. Mark the DSO with `manual: true` in `sources/price_sheets.yml` and list the URL of
+   each sheet as usual; `fetch` then never downloads it.
+2. Import each downloaded file under its URL:
+
+   ```bash
+   open-grid-fees import https://www.example.de/.../Preisblatt-2026.pdf ~/Downloads/Preisblatt-2026.pdf
+   open-grid-fees build
+   ```
+
+   `import` stores the file in `cache/` and its SHA-256 in `data/price_sheets.csv`.
+   The fees stay in the dataset when others build it without the file, as for any
+   sheet whose file is missing from the cache. Do not commit the PDFs.
+3. Open a pull request with the changed `sources/price_sheets.yml` and `data/`.
+
 ## 2. Teach the parsers a new layout
 
 The parsers are in `open_grid_fees/parsers/`, one module per customer group with one

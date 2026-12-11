@@ -19,6 +19,7 @@ log = logging.getLogger(__name__)
 USER_AGENT = f"open-grid-fees/{__version__}"
 REQUEST_TIMEOUT = 60
 REQUEST_PAUSE = 1
+NOT_IMPORTED = "not imported yet: the DSO blocks automated downloads"
 # price sheets have up to a few MB; larger responses are no price sheet
 MAX_FILE_BYTES = 50_000_000
 SHEET_COLUMNS = [
@@ -58,7 +59,8 @@ def fetch_sheets(
 
     Sheets of past years are final and downloaded only if their URL changed or the
     file is missing from the cache. Sheets of the current and later years are
-    downloaded on every run, as the DSOs replace preliminary fees.
+    downloaded on every run, as the DSOs replace preliminary fees. Sheets imported
+    by hand (manual) are never downloaded; their rows are kept as imported.
 
     Args:
         sheets: the listed price sheets
@@ -87,6 +89,10 @@ def fetch_sheets(
         row["year"] = str(sheet.year)
         row["carrier"] = sheet.carrier
         row["url"] = sheet.url
+        if sheet.manual:
+            row["fetch_error"] = "" if row["sha256"] else NOT_IMPORTED
+            rows.append(row)
+            continue
         cached = bool(row["sha256"]) and cache_path(cache_dir, row["sha256"]).exists()
         if cached and sheet.year < current_year:
             rows.append(row)
@@ -106,6 +112,42 @@ def fetch_sheets(
             log.info("%s %s: %s", sheet.operator_name, sheet.year, sha256[:12])
         rows.append(row)
         time.sleep(REQUEST_PAUSE)
+    return rows
+
+
+def import_sheet(
+    sheet: PriceSheet, content: bytes, state: list[dict[str, str]], cache_dir: Path
+) -> list[dict[str, str]]:
+    """Stores a price sheet downloaded by hand in the cache and returns the rows of
+    data/price_sheets.csv with the row of the sheet updated (or added).
+
+    Raises:
+        ValueError: if the content is no PDF
+    """
+    if not content.startswith(b"%PDF"):
+        raise ValueError("the file is no PDF")
+    sha256 = hashlib.sha256(content).hexdigest()
+    store(cache_dir, sha256, content)
+    rows = [{column: r.get(column, "") for column in SHEET_COLUMNS} for r in state]
+    key = (sheet.operator_mastr_number, str(sheet.year), sheet.url)
+    row = next(
+        (r for r in rows if (r["operator_mastr_number"], r["year"], r["url"]) == key),
+        None,
+    )
+    if row is None:
+        row = dict.fromkeys(SHEET_COLUMNS, "")
+        row.update(
+            operator_mastr_number=sheet.operator_mastr_number,
+            operator_name=sheet.operator_name,
+            year=str(sheet.year),
+            carrier=sheet.carrier,
+            url=sheet.url,
+        )
+        rows.append(row)
+    if row["sha256"] != sha256:
+        row["fetched_at"] = datetime.now(UTC).isoformat(timespec="seconds")
+    row["sha256"] = sha256
+    row["fetch_error"] = ""
     return rows
 
 

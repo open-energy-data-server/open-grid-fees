@@ -68,6 +68,35 @@ def cmd_fetch(paths: Paths, args: argparse.Namespace) -> None:
     log.info("%d price sheets, %d failed", len(rows), len(failed))
 
 
+def cmd_import(paths: Paths, args: argparse.Namespace) -> None:
+    listed = [s for s in load_price_sheets(paths.sources) if s.url == args.url]
+    if not listed:
+        raise SystemExit(f"{args.url} is not listed in sources/price_sheets.yml")
+    sheet = listed[0]
+    if not sheet.manual:
+        log.warning("%s is not marked manual; fetch will download it", sheet.url)
+    try:
+        rows = fetch.import_sheet(
+            sheet,
+            args.file.read_bytes(),
+            read_csv(paths.data("price_sheets")),
+            paths.cache,
+        )
+    except ValueError as error:
+        raise SystemExit(f"{args.file}: {error}") from error
+    order = {
+        (s.operator_mastr_number, str(s.year), s.url): i
+        for i, s in enumerate(load_price_sheets(paths.sources))
+    }
+    rows.sort(
+        key=lambda r: order.get(
+            (r["operator_mastr_number"], r["year"], r["url"]), len(order)
+        )
+    )
+    write_csv(paths.data("price_sheets"), fetch.SHEET_COLUMNS, rows)
+    log.info("%s %s imported; run build to read it", sheet.operator_name, sheet.year)
+
+
 def cmd_build(paths: Paths, args: argparse.Namespace) -> None:
     fees, sheets, windows = dataset.build_fees(
         read_csv(paths.data("price_sheets")),
@@ -142,6 +171,13 @@ def parser() -> argparse.ArgumentParser:
 
     command = commands.add_parser("fetch", help="download the listed price sheets")
     command.set_defaults(func=cmd_fetch)
+
+    command = commands.add_parser(
+        "import", help="add a price sheet downloaded by hand (for manual DSOs)"
+    )
+    command.add_argument("url", help="URL of the sheet in sources/price_sheets.yml")
+    command.add_argument("file", type=Path, help="the downloaded PDF")
+    command.set_defaults(func=cmd_import)
 
     command = commands.add_parser(
         "build", help="read the fees of the downloaded price sheets (offline)"

@@ -127,3 +127,39 @@ def test_a_too_large_file_fails(tmp_path, monkeypatch):
     assert rows[0]["sha256"] == ""
     assert "larger than 10 bytes" in rows[0]["fetch_error"]
     assert list(tmp_path.iterdir()) == []
+
+
+MANUAL = PriceSheet(
+    "SNB916123648602", "Netze Duisburg GmbH", 2026, "https://x/m.pdf", manual=True
+)
+
+
+def test_manual_sheets_are_never_downloaded(tmp_path):
+    session = Session({})
+    rows = fetch.fetch_sheets([MANUAL], [], tmp_path, session, current_year=2026)
+    assert session.calls == []
+    assert rows[0]["sha256"] == ""
+    assert rows[0]["fetch_error"] == fetch.NOT_IMPORTED
+
+
+def test_imported_sheets_are_kept_by_fetch(tmp_path):
+    rows = fetch.import_sheet(MANUAL, PDF, [], tmp_path)
+    sha256 = hashlib.sha256(PDF).hexdigest()
+    assert rows[0]["sha256"] == sha256 and rows[0]["fetched_at"]
+    assert (tmp_path / f"{sha256}.pdf").read_bytes() == PDF
+    # the cache of the CI has no imported files; fetch keeps the row anyway
+    again = fetch.fetch_sheets([MANUAL], rows, tmp_path / "ci", Session({}), 2026)
+    assert again[0]["sha256"] == sha256
+    assert again[0]["fetch_error"] == ""
+
+
+def test_import_replaces_the_file_of_the_sheet(tmp_path):
+    rows = fetch.import_sheet(MANUAL, PDF, [], tmp_path)
+    rows = fetch.import_sheet(MANUAL, PDF + b" final", rows, tmp_path)
+    assert len(rows) == 1
+    assert rows[0]["sha256"] == hashlib.sha256(PDF + b" final").hexdigest()
+
+
+def test_import_refuses_a_page(tmp_path):
+    with pytest.raises(ValueError, match="no PDF"):
+        fetch.import_sheet(MANUAL, b"<html>", [], tmp_path)
