@@ -30,9 +30,13 @@
 
 - mastr_number: SNB990362338043
   name: Avacon Netz GmbH
-  note: blocks automated downloads (Cloudflare challenge)
+  note: blocks automated downloads (Cloudflare); sheets are imported by hand
+  manual: true
   price_sheets:
-    2026: https://www.avacon-netz.de/content/dam/revu-global/avacon-netz/documents/netzentgelte-strom/2026/Preisbl%C3%A4tter_AVANG_Strom_01.01.2026.pdf
+    2024: https://www.avacon-netz.de/content/dam/revu-global/avacon-netz/documents/netzentgelte-strom/2024/Preisbl%C3%A4tter_AVANG_Strom_01.01.2024_(31.12.2023)_Anpassung%2015.03.pdf
+    2025: https://www.avacon-netz.de/content/dam/revu-global/avacon-netz/documents/netzentgelte-strom/2025/Preisbl%C3%A4tter_AVANG_Strom__01.01.2025.pdf
+    2026: https://www.avacon-netz.de/content/dam/revu-global/avacon-netz/documents/netzentgelte-strom/2026/Preisbl%C3%A4tter_AVANG_Strom_01.01.2026%20(1).pdf
+    2027: https://www.avacon-netz.de/content/dam/revu-global/avacon-netz/documents/netzentgelte-strom/2027/Preisbl%C3%A4tter_AVANG_Strom_01.01.2027.pdf
 
 - mastr_number: SNB973356062049
   name: Bad Honnef AG
@@ -44,6 +48,21 @@
   price_sheets:
     2026: https://a.storyblok.com/f/307935/x/d69043aead/nne_strom_2026_preisblatt_final.pdf
     2027: https://a.storyblok.com/f/307935/x/a192bdfc3e/nne_strom_2027_preisblatt_vorlaufig.pdf
+
+- mastr_number: SNB940352624434
+  name: Bayernwerk Netz GmbH
+  note: blocks automated downloads (Cloudflare); sheets are imported by hand
+  manual: true
+  price_sheets:
+    2017: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/20170606_Preisblaetter_Strom_2017_gesamt.pdf
+    2018: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/20171004_Preisblaetter_Strom_2018_gesamt.pdf
+    2019: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/20181212_bage_preisblaetterstrom2019gesamtneu.pdf
+    2020: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/20191212-bage-preisblaetter-strom-2020-gesamt.pdf
+    2021: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/20210301-bayernwerk-preisblaetter-strom-2021-gesamt.pdf
+    2022: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/20211215-bayernwerk-preisblaetter-strom-2022-gesamt.pdf
+    2023: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/20221219-bayernwerk-preisblaetter-strom-2023-gesamt.pdf
+    2024: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/bayernwerk-preisblaetter-strom-2024-gesamt.pdf
+    2025: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/bayernwerk-preisblatt-netzentgelte-2025.pdf
 
 - mastr_number: SNB918516395612
   name: Bielefelder Netz GmbH
@@ -116,6 +135,22 @@
     2025: https://www.ew-netze.de/sites/default/files/media_document/2025-04/20241220_Netzentgelte-%C3%9Cberlandwerk-Mittelbaden_2025__0.pdf
     2026: https://www.ew-netze.de/sites/default/files/media_document/2026-03/Preisblatt_NNE_2026_E-Werk-Netze_1.pdf
     2027: https://www.ew-netze.de/sites/default/files/media_document/2026-10/Vorl%C3%A4ufige%20Netzentgelte%202027%20der%20E-Werk%20Netze%20GmbH%20%26%20Co.%20KG.pdf
+
+- mastr_number: SNB941690671609
+  name: E.DIS Netz GmbH
+  note: blocks automated downloads (Cloudflare); sheets are imported by hand
+  manual: true
+  price_sheets:
+    2017: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20170101.pdf
+    2018: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20180101.pdf
+    2019: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20190101.pdf
+    2020: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20200101.pdf
+    2021: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20210101.pdf
+    2022: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20220101.pdf
+    2023: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20230101.pdf
+    2024: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20240101.pdf
+    2026: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20260101.pdf
+    2027: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20270101.pdf
 
 - mastr_number: SNB971311555230
   name: EAM Netz GmbH
@@ -361,6 +396,13 @@
     2025: https://www.kwmk-netz.de/fileadmin/user_upload/Netzbetrieb/Marktpartner/Stromlieferanten/Netzentgelte/preisblatt_strom_2025-kw_main-kinzig_endgueltig.pdf
     2026: https://www.kwmk-netz.de/fileadmin/user_upload/Netzbetrieb/Marktpartner/Stromlieferanten/Netzentgelte/preisblatt_strom_2026_kw-main-kinzig_netzentgelte_endgueltig_gesamt.pdf
     2027: https://www.kwmk-netz.de/fileadmin/user_upload/Netzbetrieb/Marktpartner/Stromlieferanten/Netzentgelte/preisblatt_strom_2027-kw_main-kinzig-vorlaeufig.pdf
+
+- mastr_number: SNB911705062982
+  name: LEW Verteilnetz GmbH
+  note: blocks automated downloads (Cloudflare); sheets are imported by hand
+  manual: true
+  price_sheets:
+    2027: https://www.lew-verteilnetz.de/media/r30neyj5/20261203-lvn_netzentgelte-strom-ab-01012027.pdf
 
 - mastr_number: SNB977443469322
   name: LokalWerke GmbH
@@ -621,6 +663,20 @@
       - https://www.sachsen-netze.de/dam/jcr:e75af6a2-1d06-488a-9a4a-6a8089e2c14d/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-2027.pdf
       - https://www.sachsen-netze.de/dam/jcr:da7fe7c5-6f26-4bd2-8ef2-43775961802a/Preise-Netznutzung-Strom-Umspannung-Hoch-Mittelspannung-2027.pdf
       - https://www.sachsen-netze.de/dam/jcr:220586c9-3595-4b01-830c-46fdec94ee9c/Preise-Netznutzung-Strom-Umspannung-Mittel-Niederspannung-2027.pdf
+
+- mastr_number: SNB990857029876
+  name: Schleswig-Holstein Netz GmbH
+  note: blocks automated downloads (Cloudflare); sheets are imported by hand
+  manual: true
+  price_sheets:
+    2018: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2018_netzentgelte/shn_finale_preisblaetterab01012018.pdf
+    2019: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2019_netzentgelte/shng_netzentgeltestromab01012019.pdf
+    2020: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2020_netzentgelte/sh_netz_netzentgelte_strom_ab_01012020.pdf
+    2021: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2021_netzentgelte/SHNG_Netzentgelte%20Strom_ab_01.01.2021.pdf
+    2022: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2022_netzentgelte/SHNG_finale%20Netzentgelte%20Strom_ab_01.01.2022.pdf
+    2023: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2023_netzentgelte/SHNG_finale%20Netzentgelte%20Strom%20ab%2001.01.2023.pdf
+    2024: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2024_netzentgelte/sh-netz_finale_Netzentgelte_strom_ab_01012024.pdf
+    2025: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2025_netzentgelt/finale_netzentgelte_strom_ab_01012025.pdf
 
 - mastr_number: SNB980883363112
   name: Stadtnetze Münster GmbH
@@ -896,6 +952,18 @@
     2026: https://www.netze-solingen.de/fileadmin/SWS_Netze/Marktpartner/Veroeffentlichungspflichten_Strom/Netzengelte_Strom_Preisblaetter/2025_12_16_Endgueltige_Entgelte_fuer_Netznutzung_Strom_gueltig_ab_01-01-2026.pdf
     2027: https://www.netze-solingen.de/fileadmin/SWS_Netze/Marktpartner/Veroeffentlichungspflichten_Strom/Netzengelte_Strom_Preisblaetter/2026_10_15_VORLAEUFIGE_Entgelte_fuer_Netznutzung_Strom_gueltig_ab_01-01-2027.pdf
 
+- mastr_number: SNB918250928893
+  name: Syna GmbH
+  note: blocks automated downloads (Cloudflare); sheets are imported by hand
+  manual: true
+  price_sheets:
+    2022: https://www.syna.de/content/dam/syna-de/dokumente/netz/netzentgelte-strom/preisblaetter-strom-2022-syna-gmb.pdf
+    2023: https://www.syna.de/content/dam/syna-de/dokumente/netz/netzentgelte-strom/preisblaetter-strom-2023-syna-gmbh.pdf
+    2024: https://www.syna.de/content/dam/syna-de/dokumente/netz/netzentgelte-strom/preisblaetter-strom-2024-syna-gmbh.pdf
+    2025: https://www.syna.de/content/dam/syna-de/dokumente/netz/netzentgelte-strom/preisblaetter-strom-2025-syna-gmbh.pdf
+    2026: https://www.syna.de/content/dam/syna-de/dokumente/netz/netzentgelte-strom/preisblaetter-strom-2026-syna-gmbh.pdf
+    2027: https://www.syna.de/content/dam/syna-de/dokumente/netz/netzentgelte-strom/preisblaetter-strom-2027-syna-gmbh.pdf
+
 - mastr_number: SNB970821959712
   name: TEN Thüringer Energienetze GmbH & Co. KG
   price_sheets:
@@ -959,6 +1027,16 @@
     2025: https://www.ww-netz.com/fileadmin/WWN/Wir/Unternehmen/Netzdaten/Strom/Netzentgelte/2024-12-19_Preisblatt.pdf
     2026: https://www.ww-netz.com/fileadmin/WWN/Wir/Unternehmen/Netzdaten/Strom/Netzentgelte/2025-12-11_Preisblatt.pdf
     2027: https://www.ww-netz.com/fileadmin/WWN/Wir/Unternehmen/Netzdaten/Strom/Netzentgelte/2026-11-16_Preisblatt.pdf
+
+- mastr_number: SNB921897286493
+  name: Westnetz GmbH
+  note: blocks automated downloads (Cloudflare); sheets are imported by hand
+  manual: true
+  price_sheets:
+    2024: https://www.westnetz.de/content/dam/revu-global/westnetz/documents/ueber-westnetz/unser-netz/netzentgelte-strom/preisblaetter-westnetz-strom-01-01-2024.pdf
+    2025: https://www.westnetz.de/content/dam/revu-global/westnetz/documents/ueber-westnetz/unser-netz/netzentgelte-strom/preisblaetter-westnetz-strom-01-01-2025.pdf
+    2026: https://www.westnetz.de/content/dam/revu-global/westnetz/documents/ueber-westnetz/unser-netz/netzentgelte-strom/preisblaetter-westnetz-strom-01-01-2026.pdf
+    2027: https://www.westnetz.de/content/dam/revu-global/westnetz/documents/ueber-westnetz/unser-netz/netzentgelte-strom/preisblaetter-westnetz-strom-01-01-2027.pdf
 
 - mastr_number: SNB914306944756
   name: WSW Netz GmbH
