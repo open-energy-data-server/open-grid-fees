@@ -5,13 +5,14 @@
 
 import argparse
 import logging
+import os
 import sys
 import zipfile
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from open_grid_fees import dataset, fetch, mastr, metadata
+from open_grid_fees import dataset, fetch, mastr, metadata, zenodo
 from open_grid_fees.sources import SourceError, load_price_sheets
 from open_grid_fees.tables import read_csv, write_csv, write_json
 
@@ -150,6 +151,32 @@ def cmd_ranking(paths: Paths, args: argparse.Namespace) -> None:
         )
 
 
+def cmd_zenodo(paths: Paths, args: argparse.Namespace) -> None:
+    token = os.environ.get("ZENODO_TOKEN")
+    if not token:
+        raise SystemExit("set ZENODO_TOKEN to a token with deposit:write and actions")
+    base = zenodo.SANDBOX if args.sandbox else zenodo.ZENODO
+    try:
+        deposition = zenodo.release(
+            zenodo.Zenodo(token, base),
+            paths.root,
+            args.version.removeprefix("v"),
+            args.date or datetime.now(UTC).date().isoformat(),
+            concept_id=args.concept,
+            community=args.community,
+            publish=args.publish,
+        )
+    except zenodo.ZenodoError as error:
+        raise SystemExit(str(error)) from error
+    state = "published" if args.publish else "draft, review and publish it on Zenodo"
+    log.info("%s: %s", state, deposition["links"].get("html", deposition["id"]))
+    if deposition.get("doi"):
+        log.info(
+            "DOI %s, concept DOI %s", deposition["doi"], deposition.get("conceptdoi")
+        )
+    log.info("concept record id: %s", deposition.get("conceptrecid"))
+
+
 def parser() -> argparse.ArgumentParser:
     main_parser = argparse.ArgumentParser(
         prog="open-grid-fees",
@@ -183,6 +210,24 @@ def parser() -> argparse.ArgumentParser:
         "build", help="read the fees of the downloaded price sheets (offline)"
     )
     command.set_defaults(func=cmd_build)
+
+    command = commands.add_parser(
+        "zenodo", help="upload the data files as a new version of the Zenodo record"
+    )
+    command.add_argument("version", help="version of the dataset, e.g. 0.1.0")
+    command.add_argument(
+        "--concept",
+        help="concept record id of the record; without it, a new record is created",
+    )
+    command.add_argument("--date", help="publication date (default: today)")
+    command.add_argument("--community", help="request this Zenodo community")
+    command.add_argument(
+        "--sandbox", action="store_true", help="use sandbox.zenodo.org"
+    )
+    command.add_argument(
+        "--publish", action="store_true", help="publish (default: leave a draft)"
+    )
+    command.set_defaults(func=cmd_zenodo)
 
     command = commands.add_parser("check", help="validate sources/price_sheets.yml")
     command.set_defaults(func=cmd_check)
