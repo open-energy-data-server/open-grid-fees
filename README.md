@@ -72,13 +72,13 @@ and the reason where none is read:
 
 | # | DSO | postcodes | share | cumulative | 2026 sheet |
 |---:|---|---:|---:|---:|---|
-| 1 | Bayernwerk Netz GmbH | 1025 | 12.6 % | 12.6 % | 2026 not imported yet (Cloudflare) |
+| 1 | Bayernwerk Netz GmbH | 1025 | 12.6 % | 12.6 % | RLM: 6 voltage levels, SLP, § 14a |
 | 2 | Netze BW GmbH | 570 | 7.0 % | 19.5 % | RLM: 5 voltage levels, SLP, § 14a |
 | 3 | Westnetz GmbH | 502 | 6.2 % | 25.7 % | RLM: 6 voltage levels, SLP, § 14a |
-| 4 | Schleswig-Holstein Netz GmbH | 310 | 3.8 % | 29.5 % | 2026 not imported yet (Cloudflare) |
+| 4 | Schleswig-Holstein Netz GmbH | 310 | 3.8 % | 29.5 % | RLM: 6 voltage levels, SLP, § 14a |
 | 5 | Mitteldeutsche Netzgesellschaft Strom mbH | 304 | 3.7 % | 33.2 % | RLM: 5 voltage levels, SLP, § 14a |
 | 6 | E.DIS Netz GmbH | 241 | 3.0 % | 36.2 % | RLM: 5 voltage levels, SLP, § 14a |
-| 7 | LEW Verteilnetz GmbH | 238 | 2.9 % | 39.1 % | 2026 not imported yet (Cloudflare) |
+| 7 | LEW Verteilnetz GmbH | 238 | 2.9 % | 39.1 % | tables are images (2026 only) |
 | 8 | Avacon Netz GmbH | 215 | 2.6 % | 41.7 % | RLM: 6 voltage levels, SLP, § 14a |
 | 9 | EWE NETZ GmbH | 211 | 2.6 % | 44.3 % | RLM: 4 voltage levels, SLP, § 14a |
 | 10 | N-ERGIE Netz GmbH | 209 | 2.6 % | 46.9 % | RLM: 5 voltage levels, SLP, § 14a |
