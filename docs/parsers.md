@@ -141,8 +141,8 @@ windows.
 ## Adding a layout
 
 1. Extract the text: `python -c "from pathlib import Path; from open_grid_fees.extract import pdf_text; print(pdf_text(Path('sheet.pdf').read_bytes()))"`
-2. Add a short excerpt of the table to `tests/sheets.py` and the expected prices to
-   `test_parse_rlm_prices` (`tests/test_parsers.py`) or `test_parse_slp_prices`
-   (`tests/test_slp.py`).
+2. Add a short excerpt of the table to `tests/sheets.py` and the expected values to the
+   test of the parser: `tests/test_parsers.py` (RLM), `test_slp.py`,
+   `test_controllable.py`, `test_time_variable.py` or `test_time_windows.py`.
 3. Extend the parser that is closest to the layout, or add a function to `PARSERS`.
 4. `pytest` must read all excerpts.

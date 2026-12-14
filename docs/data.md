@@ -36,11 +36,11 @@ The annual grid fee of an SLP consumer is
 base_price + energy_price / 100 * energy [kWh]
 ```
 
-These are the prices of the standard SLP tariff, which nearly all SLP consumers connected to
-the low voltage grid pay. Special tariffs (storage heaters, heat pumps, § 14a EnWG modules,
-low and high tariffs) are not included. Base prices per day are converted to annual ones in
-sheets with article numbers; in other layouts they fail the plausibility bounds and are not
-read.
+These are the prices of the standard SLP tariff in the low voltage grid. Special tariffs
+(storage heaters, interruptible devices, low and high tariffs) are not included; the
+§ 14a modules are in `controllable`. Base prices per day are converted to annual ones in
+sheets with article numbers; in other layouts they fail the plausibility bounds and are
+not read.
 
 Controllable consumption devices under § 14a EnWG connected since 2024 (heat pumps,
 wallboxes, storage, air conditioning in the low voltage grid) choose a module:
@@ -123,7 +123,7 @@ are merged; a voltage level on which they disagree is dropped. `source_sha256` i
 | `zip_code_share` | share of all postcodes in `postcode_operators.csv` |
 
 The postcodes are assigned to their DSO of today (latest MaStR export), also for past
-years. Grid areas that changed hands are therefore counted for their current DSO.
+years: a grid area that changed hands counts for its current DSO.
 
 ## operators.csv
 
@@ -169,18 +169,9 @@ headers.
 
 ## Reading the MaStR
 
-`open-grid-fees mastr` reads the export with `open_grid_fees/mastr.py`, which streams the
-XML files and keeps only the few fields it needs. It does not use
-[open-mastr](https://github.com/OpenEnergyPlatform/open-MaStR), which builds a complete,
-cleansed database of the export: the right tool for working with the MaStR as a whole,
-but a detour for counting solar units per postcode and DSO. On the export of
-9 December 2026:
-
-| | time | result |
-|---|---|---|
-| `mastr.py` | 7.5 min | the two CSV files |
-| open-mastr 1.1.0, `data=["solar", "market", "grid"]`, default settings | stopped after 25 min at about 60 % | SQLite database of 5.4 GB so far |
-
-The price: field names of the export are maintained here, e.g. `LokationMaStRNummer`, which
-open-mastr normalises. `mastr` fails if no solar unit can be assigned to a DSO, so that a
-renamed field does not go unnoticed.
+`open-grid-fees mastr` streams the XML files of the export and keeps only the fields it
+needs (7.5 minutes for the export of December 2026).
+[open-mastr](https://github.com/OpenEnergyPlatform/open-MaStR) builds a complete
+database of the export instead, which is the better tool for other uses of the MaStR but
+takes much longer. The field names of the export are therefore maintained here; `mastr`
+fails if no solar unit can be assigned to a DSO, so that a renamed field is noticed.
