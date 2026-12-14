@@ -14,6 +14,8 @@ authors:
     orcid: "https://orcid.org/0009-0009-3615-4160"
   - name: "Open Grid Fees Contributors"
 license: CC-BY-4.0
+version: "0.1.0"
+date-released: "2026-12-14"
 repository-code: "https://github.com/open-energy-data-server/open-grid-fees"
 url: "https://github.com/open-energy-data-server/open-grid-fees"
 keywords:
