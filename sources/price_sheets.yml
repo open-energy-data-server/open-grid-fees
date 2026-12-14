@@ -63,6 +63,8 @@
     2023: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/20221219-bayernwerk-preisblaetter-strom-2023-gesamt.pdf
     2024: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/bayernwerk-preisblaetter-strom-2024-gesamt.pdf
     2025: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/bayernwerk-preisblatt-netzentgelte-2025.pdf
+    2026: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/bayernwerk-preisblatt-netzentgelte-2026.pdf
+    2027: https://www.bayernwerk-netz.de/content/dam/revu-global/bayernwerk-netz/files/netz/netzzugang/netzentgeltestrom/bayernwerk-preisblatt-netzentgelte-2027.pdf
 
 - mastr_number: SNB918516395612
   name: Bielefelder Netz GmbH
@@ -149,6 +151,7 @@
     2022: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20220101.pdf
     2023: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20230101.pdf
     2024: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20240101.pdf
+    2025: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20250101.pdf
     2026: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20260101.pdf
     2027: https://www.e-dis-netz.de/content/dam/revu-global/e-dis-netz/dokumente/Preisblaetter_Netzentgelte_Strom_20270101.pdf
 
@@ -402,6 +405,8 @@
   note: blocks automated downloads (Cloudflare); sheets are imported by hand
   manual: true
   price_sheets:
+    2025: https://www.lew-verteilnetz.de/media/kqhnfsjc/20250310_lvn_netzentgelte-strom-ab-01012025.pdf
+    2026: https://www.lew-verteilnetz.de/media/0c0hvoxn/20251006_lvn_netzentgelte-strom-ab-01012026.pdf
     2027: https://www.lew-verteilnetz.de/media/r30neyj5/20261203-lvn_netzentgelte-strom-ab-01012027.pdf
 
 - mastr_number: SNB977443469322
@@ -677,6 +682,8 @@
     2023: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2023_netzentgelte/SHNG_finale%20Netzentgelte%20Strom%20ab%2001.01.2023.pdf
     2024: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2024_netzentgelte/sh-netz_finale_Netzentgelte_strom_ab_01012024.pdf
     2025: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2025_netzentgelt/finale_netzentgelte_strom_ab_01012025.pdf
+    2026: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2026_netzentgelte/finale_netzentgelte_strom_ab_20260101.pdf
+    2027: https://www.sh-netz.com/content/dam/revu-global/sh-netz/Documents/Schleswig-Holstein-Netz/Netzentgelte/Strom/Allgemeine-Netzentgelte/2027_netzentgelte/sh-netz_netzentgelte_strom_01012027.pdf
 
 - mastr_number: SNB980883363112
   name: Stadtnetze Münster GmbH
