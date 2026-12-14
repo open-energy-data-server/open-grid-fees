@@ -103,3 +103,20 @@ Every file needs licence information ([REUSE](https://reuse.software)): code is
 AGPL-3.0-or-later, data and documentation CC-BY-4.0 (see `REUSE.toml`).
 
 By contributing you agree that your contribution is published under these licences.
+
+## Releases (maintainers)
+
+A release archives the data files on Zenodo as a new version of one record (the code is
+not uploaded; it is linked by its tag):
+
+1. Set `version` and `date-released` in `CITATION.cff` and the date in `CHANGELOG.md`.
+2. Create a GitHub release with the tag `vX.Y.Z`. The workflow "Release dataset" uploads
+   `data/`, `docs/data.md`, `CITATION.cff` and the licences and publishes the version.
+3. After the first release, store the concept record id that the workflow prints as the
+   repository variable `ZENODO_CONCEPT_ID`; later releases become new versions of it.
+
+Secrets and variables: `ZENODO_TOKEN` (scopes `deposit:write`, `deposit:actions`), and
+optionally `ZENODO_COMMUNITY`. To try a release, start the workflow by hand: it uses
+sandbox.zenodo.org (`ZENODO_SANDBOX_TOKEN`, `ZENODO_SANDBOX_CONCEPT_ID`) and leaves a
+draft unless "publish" is set. Locally: `ZENODO_TOKEN=... open-grid-fees zenodo 0.1.0
+--sandbox`.

@@ -22,5 +22,7 @@ SPDX-License-Identifier: CC-BY-4.0
   automated downloads are downloaded in a browser and imported. The seven E.ON DSOs
   (Bayernwerk, Westnetz, SH Netz, E.DIS, LEW, Avacon, Syna) are imported so, with sheets
   from 2017 on.
+- `open-grid-fees zenodo` and the workflow "Release dataset": each release archives the
+  data files on Zenodo as a new version of one record.
 - A column `carrier` (`electricity`) in the data files, so that gas grid fees can be
   added without changing the format.

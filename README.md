@@ -24,7 +24,9 @@ postcodes, and grows with contributions.
 ## The dataset
 
 All files are in [`data/`](data/), as CSV (UTF-8, comma-separated). See
-[docs/data.md](docs/data.md) for every column.
+[docs/data.md](docs/data.md) for every column. `main` holds the latest reviewed state;
+each release is also archived on Zenodo with a DOI (data files only), which is the
+version to cite and to use in models.
 
 | file | content | licence |
 |---|---|---|
@@ -215,5 +217,5 @@ code. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The grid fees are published by the DSOs. This project only collects them; the price sheet
 of the DSO is binding. Each row names the SHA-256 of its sheet, and `price_sheets.csv` its
-URL. The project complies with [REUSE](https://reuse.software). To cite it, see
-[CITATION.cff](CITATION.cff).
+URL. The project complies with [REUSE](https://reuse.software). To cite it, use the DOI
+of the Zenodo version you used, or see [CITATION.cff](CITATION.cff).
