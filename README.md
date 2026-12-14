@@ -6,6 +6,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Open Grid Fees
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200694.svg)](https://doi.org/10.5281/zenodo.25200694)
 [![CI](https://github.com/open-energy-data-server/open-grid-fees/actions/workflows/ci.yml/badge.svg)](https://github.com/open-energy-data-server/open-grid-fees/actions/workflows/ci.yml)
 [![REUSE](https://img.shields.io/badge/REUSE-compliant-green)](https://reuse.software)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](LICENSES/CC-BY-4.0.txt)
@@ -22,7 +23,8 @@ collection of them. This is one.
 ## Data
 
 The files are in [`data/`](data/), described column by column in
-[docs/data.md](docs/data.md). Each release is archived on Zenodo.
+[docs/data.md](docs/data.md). Each release is archived on
+[Zenodo](https://doi.org/10.5281/zenodo.25200694).
 
 | file | content | licence |
 |---|---|---|
@@ -175,4 +177,5 @@ Adding a price sheet takes one entry in `sources/price_sheets.yml` and no code. 
 - Code: [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt).
 
 The price sheets of the DSOs are binding; every value names the SHA-256 of its sheet.
-Please cite the Zenodo version you used, see [CITATION.cff](CITATION.cff).
+Please cite the Zenodo version you used; [10.5281/zenodo.25200694](https://doi.org/10.5281/zenodo.25200694)
+resolves to the latest. See also [CITATION.cff](CITATION.cff).

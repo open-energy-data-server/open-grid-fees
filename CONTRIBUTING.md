@@ -88,7 +88,7 @@ A GitHub release `vX.Y.Z` publishes the data files as a new version of the Zenod
 2. Create the release on GitHub.
 
 Repository settings: secret `ZENODO_TOKEN` (scopes `deposit:write`, `deposit:actions`),
-variable `ZENODO_CONCEPT_ID` (printed by the first release), optionally
+variable `ZENODO_CONCEPT_ID` (`25200694`), optionally
 `ZENODO_COMMUNITY`. Started by hand, the workflow uses sandbox.zenodo.org
 (`ZENODO_SANDBOX_TOKEN`, `ZENODO_SANDBOX_CONCEPT_ID`) and leaves a draft unless
 "publish" is set.
